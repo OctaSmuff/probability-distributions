@@ -335,3 +335,22 @@ details.more-practice>.toy-step{margin:10px 12px;}
 /* Calculation rungs carry "WORK IT OUT" in their text (tools/migrate.py 9e2); the
    original stylesheet appended it a second time. */
 .concept-toy-ladder .toy-step[data-math="true"] .toy-rung::after{content:none!important;display:none!important}
+
+/* True stories (src/data/stories.json, woven in by tools/build.py). They sit in the
+   lesson's own flow: same text column and type, set apart only by a thin rule and a
+   dateline, and followed by an ordinary paragraph that ties them back to the lesson. */
+.lesson-story{max-width:72ch;margin:30px 0 18px;padding:2px 0 2px 20px;border-left:3px solid var(--course-gold-line);}
+.lesson-story .ls-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:6px;
+  font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;}
+.lesson-story .ls-kicker{display:inline-flex;align-items:center;gap:6px;color:var(--course-gold);}
+.lesson-story .ls-kicker .ico{width:15px;height:15px;vertical-align:0;}
+.lesson-story .ls-dateline{color:var(--ink-tertiary);font-weight:600;letter-spacing:.06em;}
+.lesson-story .ls-title{font-family:var(--font-display);font-size:21px;line-height:1.25;font-weight:600;
+  color:var(--ink-reading);margin:0 0 12px;}
+.lesson-story p{margin-bottom:14px;}
+.lesson-story .ls-source{font-size:13px;line-height:1.45;color:var(--ink-tertiary);margin:6px 0 0;}
+.module p.ls-turn{margin-top:0;}
+@media (max-width:600px){
+  .lesson-story{padding-left:14px;margin:24px 0 14px;}
+  .lesson-story .ls-title{font-size:19px;}
+}

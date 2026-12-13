@@ -1,0 +1,394 @@
+[
+ {
+  "lesson": "mod-f0/02-start-with-a-random-experiment.html",
+  "after": "A random experiment is any repeatable situation",
+  "dateline": "Washington, D.C. · 1 December 1969",
+  "title": "The draft lottery",
+  "body": [
+   "If you were an American man born in 1950, you probably spent the evening of 1 December 1969 near a television or a radio. In a room at Selective Service headquarters, officials were drawing blue plastic capsules from a glass jar, one for each of the 366 possible birthdays. The order in which they came out would set the order in which men were called up to fight in Vietnam.",
+   "The first capsule, drawn by Congressman Alexander Pirnie, held 14 September. Every man born on that date between 1944 and 1950 was now number 1. Families sat with pencils and wrote down numbers as the dates were read out, one by one, through the night.",
+   "Within weeks, people who looked at the full list noticed something odd. Birthdays late in the year had come out early far more often than they should have. The capsules had been filled month by month, January first, and December's had gone in last, on top, with little mixing. A man born in December was noticeably more likely to be called than a man born in January.",
+   "For the next year's draw the Selective Service used two drums, one of dates and one of numbers, and the procedure was redesigned to make the mixing thorough."
+  ],
+  "turn": "A random experiment needs more than an uncertain result. The 1969 draw was uncertain, but it did not give every birthday the same chance, which was the one thing everyone watching assumed it did. Keep that in mind as this lesson defines trials and outcomes: the model only describes the real procedure if the procedure behaves the way the model says.",
+  "source": "S. E. Fienberg, “Randomization and Social Affairs: The 1970 Draft Lottery”, Science 171 (1971)."
+ },
+ {
+  "lesson": "mod-f0/03-the-sample-space-depends-on-the-question-you-are.html",
+  "after": "Suppose we inspect a light bulb",
+  "dateline": "Paris · 1754",
+  "title": "D'Alembert's coin",
+  "body": [
+   "As a newborn in 1717, Jean le Rond d'Alembert was left on the steps of the Paris church of Saint-Jean-le-Rond, which gave him his name. By the 1750s he was one of the most admired mathematicians in Europe and co-editor of the Encyclopédie. In 1754 he wrote its entry “Croix ou pile”, heads or tails, on a question that could be settled at a café table: toss a fair coin twice; what is the chance of at least one head?",
+   "D'Alembert reasoned that the game stops as soon as a head appears. So there are three ways it can go: a head first time; a tail and then a head; two tails. Two of the three are wins. His answer was 2 in 3.",
+   "Every case on his list can really happen. The trouble is that the three cases are not equally likely. “Head first time” covers two of the four equally likely sequences, HH and HT, so it carries half the probability on its own. Counted properly, the chance is 3 in 4. Readers objected in print within a few years; d'Alembert kept returning to the question in later essays and never fully gave way."
+  ],
+  "turn": "Both of d'Alembert's lists, three cases or four sequences, are legitimate sample spaces for the same two tosses. Only one of them has outcomes that are equally likely, and counting favourable cases only gives a probability on that one. Choosing the sample space is a decision, and it has consequences.",
+  "source": "J. d'Alembert, “Croix ou pile”, Encyclopédie, vol. 4 (1754)."
+ },
+ {
+  "lesson": "mod-f0/07-why-we-stop-listing-outcomes-once-problems-get-l.html",
+  "after": "For three coin flips, there are only",
+  "dateline": "Paris and Toulouse · 1654",
+  "title": "Fermat's imaginary games",
+  "body": [
+   "Two gamblers have each staked the same money on a match: first to win a set number of rounds takes the pot. Play is interrupted. One needs 2 more wins, the other needs 3. A coin toss for the whole pot is unfair to the leader; an even split is unfair too. What is the right division? Gamblers and mathematicians had argued about it for more than a century.",
+   "In the summer of 1654 Blaise Pascal in Paris and Pierre de Fermat in Toulouse argued it out by letter. Fermat's method was to list everything. At most 4 more rounds would settle the match, so he wrote out all 16 ways those 4 rounds could fall and counted: 11 give the pot to the first player, 5 to the second. Split it 11 to 5.",
+   "Pascal showed the method to the mathematicians who met in Paris, and Gilles de Roberval objected at once. Many of Fermat's 16 sequences describe rounds nobody would ever play, because the match would be over before them. How could imaginary games decide a real split? Pascal answered him: playing on past the finish changes nobody's result, and it makes every sequence equally likely, which is what allows the counting.",
+   "Pascal could also see the method's limit. With more rounds to go, the list grows too fast to write out. He counted the cases instead, with the triangle of numbers that now carries his name."
+  ],
+  "turn": "Listing works for 16 outcomes and fails for a million. The way out is the one Pascal took, and the one the rest of this lesson takes: stop tracking every sequence and count only the thing that decides the question.",
+  "source": "Letters between Pascal and Fermat, July to August 1654."
+ },
+ {
+  "lesson": "mod-f1/03-where-do-probabilities-come-from.html",
+  "after": "Symmetry. For a carefully balanced six-sided die",
+  "dateline": "Geneva and Paris · 1770s–1780s",
+  "title": "Thirty girls from Geneva",
+  "body": [
+   "In the 1770s the French crown, deep in debt, borrowed by selling life annuities. A buyer paid a lump sum, and the treasury paid a fixed sum every year for as long as a named person, the “head”, stayed alive. The price was the same whoever was named, a grandfather or a child.",
+   "Bankers in Geneva knew what any parish register could tell them. A child who has already come through smallpox, from a healthy family, is likely to live for decades. An annuity on that life was worth far more than one on an old man's, yet it cost exactly the same.",
+   "So they chose young girls from healthy families, old enough to have survived the childhood diseases, and bought annuities on their lives. They pooled thirty girls together, so that one early death would not ruin the investment, and sold shares in the pools to investors. The girls were checked on regularly to prove they were still alive. The French treasury paid out for decades, and the annuities became one of the costly debts of the years leading to the Revolution."
+  ],
+  "turn": "The crown's price came from no probability at all. The bankers' came from data: what records of births and deaths showed about who lives long. Two parties priced the same contract, and the side with the better-founded probability won. That is why it matters where a probability comes from, which is the subject of this lesson.",
+  "source": "F. Velde and D. Weir, “The Financial Market and Government Debt Policy in France, 1746–1793”, Journal of Economic History 52 (1992)."
+ },
+ {
+  "lesson": "mod-f1/04-watching-a-probability-reveal-itself-through-rep.html",
+  "after": "Important distinction Probability is not the same as observed frequency",
+  "dateline": "Internment camp, Denmark · 1940–45",
+  "title": "Ten thousand tosses",
+  "body": [
+   "John Kerrich, a mathematician from South Africa, was in Copenhagen when Germany invaded Denmark in April 1940. He spent the rest of the war interned, with a great deal of time and nothing to spend it on.",
+   "So, with a fellow internee, Eric Christensen, he tossed a coin 10,000 times and recorded every result, keeping a running count of the proportion of heads as he went. Early on it swung about, as small samples do: a run of heads, then a run of tails. Over the thousands it settled.",
+   "After all 10,000 tosses he had 5,067 heads, a proportion of 0.5067. Kerrich published the full record after the war, and his tables are still used to teach exactly this point."
+  ],
+  "turn": "Notice what the count did and did not do. The proportion of heads came close to one half. The number of heads ended 67 away from 5,000. Frequency approaches probability as a proportion; it does not force the counts to even out. That is the distinction the box above draws, and the one to watch for in the demo.",
+  "source": "J. E. Kerrich, An Experimental Introduction to the Theory of Probability (1946)."
+ },
+ {
+  "lesson": "mod-f1/07-a-probability-near-1-is-not-a-guarantee.html",
+  "after": "If an event has probability 0.99, the event is very likely",
+  "dateline": "New Jersey · 1985–86",
+  "title": "Winning twice",
+  "body": [
+   "In October 1985 Evelyn Adams, who worked at a convenience store in Point Pleasant Beach, New Jersey, won \\$3.9 million in the state lottery. In February 1986, four months later, she won again: \\$1.4 million. The New York Times put her on the front page, reporting the odds of one person winning both as about 1 in 17 trillion.",
+   "The number made the story sound miraculous. It was correct for a narrow question: the chance that this particular woman, holding tickets for those two draws, would win both.",
+   "Two statisticians at Purdue University, Stephen Samuels and George McCabe, asked the question the headline had skipped. Millions of Americans bought lottery tickets every week, many of them several. What was the chance that someone, somewhere in the country, would win twice? Over a four-month window, they found, it was about 1 in 30. Over seven years it was better than even."
+  ],
+  "turn": "Every ticket Evelyn Adams bought was almost certain to lose. Across millions of tickets, “almost certain” still left room for a great many winners, and over a few years for someone to win twice. A probability near 1 leaves its complement in play, and enough repetitions will find it.",
+  "source": "P. Diaconis and F. Mosteller, “Methods for Studying Coincidences”, Journal of the American Statistical Association 84 (1989)."
+ },
+ {
+  "lesson": "mod-f1b/04-and-multiply-along-a-route.html",
+  "after": "Using the formula: the product rule",
+  "dateline": "Los Angeles · 1964–68",
+  "title": "Trial by multiplication",
+  "body": [
+   "Imagine you are on a jury in Los Angeles in 1964. An elderly woman, Juanita Brooks, was pushed over in an alley in San Pedro and her purse was taken. A witness saw a young white woman with a blond ponytail run from the alley and get into a yellow car driven by a Black man with a beard and a moustache. The couple in the dock, Malcolm and Janet Collins, fit that description. The other evidence against them is thin.",
+   "Then the prosecutor calls a mathematics instructor and asks him to assume some figures: a partly yellow car, 1 in 10; a man with a moustache, 1 in 4; a girl with a ponytail, 1 in 10; a girl with blond hair, 1 in 3; a Black man with a beard, 1 in 10; an interracial couple in a car, 1 in 1,000. Multiply them, and the chance that an innocent couple would match is 1 in 12 million. You and the other jurors convict.",
+   "In 1968 the Supreme Court of California reversed the verdict. The figures had no evidence behind them, it said, and multiplying them assumed the traits were independent when they plainly were not: a man with a beard is far more likely than most men to have a moustache too. The court went further. Even granting 1 in 12 million, in an area the size of Los Angeles the chance that at least one other couple matched was roughly 4 in 10."
+  ],
+  "turn": "The rule above is $P(A\\cap B)=P(A)\\,P(B\\mid A)$: each step is taken among the cases that survived the step before. The prosecutor multiplied by $P(B)$ where he needed $P(B\\mid A)$, the chance of a beard among all men rather than among men with moustaches. That shortcut is safe only when the events are independent, which is the next lesson.",
+  "source": "People v. Collins, 68 Cal. 2d 319 (1968)."
+ },
+ {
+  "lesson": "mod-f1b/07-repeated-independent-trials-create-powers.html",
+  "after": "If the probability of success is",
+  "dateline": "RAF Bomber Command · 1943–45",
+  "title": "Thirty operations",
+  "body": [
+   "If you were a young navigator in an RAF Lancaster crew in 1943, your tour of duty was 30 operations over enemy territory. On an average night, about 4 aircraft in every 100 sent out did not come back. Four per cent sounds like a risk a person can live with. You were told that the first few trips were the most dangerous, and that once you had learned the job your chances would improve.",
+   "Freeman Dyson, nineteen years old and working as an analyst in Bomber Command's operational research section, did the arithmetic the crews were not shown. If each operation is survived with probability 0.96, the chance of surviving 30 in a row is $0.96^{30}$, about 0.29. Fewer than one man in three could expect to finish a tour.",
+   "Dyson then tested the promise about experience. He split the losses by how many operations each crew had flown. By 1944 the experienced crews were being shot down at the same rate as the new ones. Whatever was killing them did not care how much they had learned. The finding was never accepted by the Command, and Dyson later wrote that he blamed himself for not pressing it harder."
+  ],
+  "turn": "Dyson's finding is what makes the formula above an honest model of a tour: the same probability on every trial, each trial independent of the last. It also shows why repeated trials create powers. A risk that looks small once becomes large when it has to be survived thirty times.",
+  "source": "F. Dyson, Disturbing the Universe (1979); “A Failure of Intelligence”, Technology Review (2006)."
+ },
+ {
+  "lesson": "mod-f2/03-why-bother-translating-to-numbers.html",
+  "after": "Numbers can be summarised",
+  "dateline": "London · 1662",
+  "title": "A haberdasher reads the death lists",
+  "body": [
+   "In seventeenth-century London anyone could buy, each week, a printed Bill of Mortality: a list of the christenings and burials in every parish, with the causes of death as reported by “searchers”, usually elderly women paid to view each body. Most readers bought it for one reason, to see whether plague was rising.",
+   "John Graunt, a haberdasher in the City, read the bills differently. He gathered decades of them and turned the lists into tables of counts, then asked what the counts could tell him that no single week could. He found that christenings showed about 14 boys for every 13 girls, year after year. He compared deaths in London with deaths in a country parish. And although the bills recorded no ages, he used the causes of death to estimate how many of 100 newborns would still be alive at each age: the first life table.",
+   "His Natural and Political Observations appeared in 1662. The Royal Society elected him a fellow that year, with the backing of King Charles II."
+  ],
+  "turn": "None of this was possible while each death was an entry in a list. Once each record became a number, the records could be added, averaged and compared across years, which is exactly what the steps above say numbers make possible.",
+  "source": "J. Graunt, Natural and Political Observations … upon the Bills of Mortality (1662)."
+ },
+ {
+  "lesson": "mod-f2b/05-why-p-x-x-0-does-not-mean-exact-values-are-impos.html",
+  "after": "In practice, instruments also have finite precision",
+  "dateline": "Brussels · 1830s–40s",
+  "title": "The men who shrank",
+  "body": [
+   "Adolphe Quetelet trained as an astronomer, where measurement error is a daily companion, and then turned his instruments on people. He became convinced that human measurements, gathered in large numbers, behave as predictably as the errors in an astronomer's readings.",
+   "One of his test cases was the heights of young Frenchmen measured for military conscription. Men below a set minimum height were excused from service, so for each man a fraction of an inch could decide the next several years of his life. Quetelet compared the recorded heights with the smooth bell-shaped curve he expected, height band by height band.",
+   "The counts fitted everywhere except one place. There were too few men recorded just above the minimum height and too many just below it. Nothing in nature puts a dent in the curve at exactly the height that keeps a man out of the army. Quetelet concluded that a good number of men had found ways to be measured shorter than they were."
+  ],
+  "turn": "Quetelet never needed the chance of a man being exactly the minimum height; in a continuous model that chance is zero. What he compared were bands of height, each with a positive probability given by the area under the curve, and one band held fewer men than its area said it should. A recorded height is an interval in disguise, which is the point of the paragraph above.",
+  "source": "S. M. Stigler, The History of Statistics (1986), on Quetelet's study of French conscripts."
+ },
+ {
+  "lesson": "mod-f3/02-expectation-a-probability-weighted-average.html",
+  "after": "the symbol ∑ means “add over all relevant values.” for expectation",
+  "dateline": "Paris · 1729",
+  "title": "Voltaire buys the lottery",
+  "body": [
+   "In 1729 the French government, short of money and struggling to sell its city bonds, attached a lottery to them. Bondholders could buy a ticket for each bond, priced at a small fraction of the bond's face value, and every ticket had the same chance at a large monthly prize. To make the scheme attractive the government added money to the prizes.",
+   "At a dinner in Paris, the mathematician Charles-Marie de La Condamine explained to the company what that meant. A cheap bond bought a ticket exactly as good as an expensive bond's, and the prizes on offer were worth more than all the tickets put together. Anyone who bought up enough cheap bonds, and with them nearly all the tickets, would win more each month than they spent.",
+   "Voltaire, in his mid-thirties and not yet rich, joined La Condamine in a syndicate that did exactly that, month after month. When the authorities realised and took them to court, the court found they had broken no rule. Voltaire's share is usually put at about half a million livres, and it paid for the independence of the rest of his writing life."
+  ],
+  "turn": "For one ticket the outcome was luck. For a syndicate holding almost every ticket every month, the result was close to the expected value: each prize weighted by its chance, summed. When that sum is larger than the price and you can play many times, the gamble stops being a gamble. That weighted sum is the formula above.",
+  "source": "Smithsonian Magazine, “Voltaire: Enlightenment Philosopher and Lottery Scammer” (2017); accounts in Voltaire's biographies."
+ },
+ {
+  "lesson": "mod-f3/03-variance-spread-cannot-be-measured-by-ordinary-s.html",
+  "after": "If you average the raw distances from the mean",
+  "dateline": "Wright Air Development Center, Ohio · 1950–52",
+  "title": "The average pilot",
+  "body": [
+   "In 1950 the US Air Force measured 4,063 of its airmen on well over a hundred body dimensions, to update the sizes used for cockpits, seats and equipment. Cockpits were built for the average pilot: seat height, pedal distance and the reach to every switch all set to the middle of the range.",
+   "Gilbert Daniels, a young physical anthropologist on the project, asked a simple question of the data. Take ten dimensions that matter for fitting a man to a cockpit, such as height, chest, sleeve length and thigh. Call a man average on a dimension if he falls in the middle 30 per cent of the range. How many of the 4,063 men are average on all ten? Make a guess before reading on.",
+   "None. Not one man in four thousand fitted the average on every measurement that mattered. A cockpit built for the average pilot was built for nobody. Daniels's 1952 report argued for designing to the spread of real bodies instead, with equipment that adjusts across most of the range on each dimension."
+  ],
+  "turn": "An average says where the centre is. It says nothing about how far real cases sit from it, and that distance was the whole problem in the cockpit. To design for the spread you need a number for it, and the first idea anyone tries, averaging the distances from the mean, gives zero every time.",
+  "source": "G. S. Daniels, The “Average Man”?, Wright Air Development Center technical note (1952)."
+ },
+ {
+  "lesson": "mod-f3/04-standard-deviation-put-the-spread-back-in-origin.html",
+  "after": "standard deviation is the square root of the variance",
+  "dateline": "Major League Baseball · 1941 onwards",
+  "title": "Why nobody hits .400",
+  "body": [
+   "On the last day of the 1941 season Ted Williams of the Boston Red Sox was batting .3995, which would have been rounded up to .400. His manager offered to let him sit out the final doubleheader and keep the mark. Williams played both games, got six hits in eight at-bats, and finished at .406. No major-league hitter has reached .400 over a full season since.",
+   "Fans explained the drought as decline: the giants of the past had no modern equals. Stephen Jay Gould, a palaeontologist who had grown up watching baseball in New York, argued the opposite. The league's typical batting average had stayed roughly level for a century, partly because the rules were adjusted whenever pitchers or hitters gained the upper hand. What had changed was the spread. As play improved everywhere, the gap between the best and the worst players narrowed, and the standard deviation of batting averages shrank.",
+   "A .400 season sits several standard deviations above the league mean. When the standard deviation shrinks, the same number of standard deviations above the mean is a lower batting average. The best hitters were still as far above the pack as ever, measured in spread; the pack had closed up."
+  ],
+  "turn": "Gould's argument only works because standard deviation is in the original units, here points of batting average, so it can be laid directly against the distance from the league's typical average to .406. Variance, in squared batting points, could not be read that way.",
+  "source": "S. J. Gould, Full House (1996)."
+ },
+ {
+  "lesson": "mod-f3/08-variance-adds-for-independent-sources-of-uncerta.html",
+  "after": "for independent variables, the variance of their sum is the sum of their variances",
+  "dateline": "Westminster · from the 1200s",
+  "title": "The Trial of the Pyx",
+  "body": [
+   "For about eight centuries the Royal Mint in London has had its coins judged by outsiders. As each batch is struck, a few coins are set aside in a box called the pyx. Every so often a jury of goldsmiths opens the box, weighs the coins and assays the metal, to check that the Master of the Mint has not been keeping gold for himself. A Master whose coins failed the trial could be heavily fined, or worse.",
+   "No mint can make every coin perfect, so the Master was allowed a tolerance for each coin, the “remedy”. For the whole box, the rule used for centuries simply multiplied: if one coin may be off by $r$, a box of $n$ coins may be off by $n \\times r$ in total.",
+   "That rule assumes every coin's error pushes the same way. Honest errors do not. Some coins come out heavy and some light, and they partly cancel. In 1977 the statistician Stephen Stigler pointed out what this meant: the allowance grew far faster than honest random error ever would, so a Master could strike coins consistently a little light, keep the difference, and still pass the trial. Stigler also asked whether Isaac Newton, Master for nearly thirty years, had understood the gap. There is no evidence that he used it."
+  ],
+  "turn": "This lesson's formula says why. Independent errors add in variance, so for $n$ coins the variance of the total grows like $n$ and its standard deviation only like $\\sqrt n$. A tolerance that grows like $n$ leaves room for deliberate cheating that a $\\sqrt n$ tolerance would catch.",
+  "source": "S. M. Stigler, “Eight Centuries of Sampling Inspection: The Trial of the Pyx”, Journal of the American Statistical Association 72 (1977)."
+ },
+ {
+  "lesson": "mod-f4/04-marginal-probability-means-keep-this-variable-su.html",
+  "after": "The word marginal comes from old probability tables",
+  "dateline": "Berkeley, California · 1973",
+  "title": "The admissions figures",
+  "body": [
+   "Graduate admissions, University of California, Berkeley, autumn 1973: 12,763 applications. Men admitted: 44 per cent. Women admitted: 35 per cent. On numbers that large a gap of nine points is not chance, and the obvious reading is discrimination against women. The university's administration wanted to know whether it was true.",
+   "The statistician Peter Bickel and two colleagues went back to where the decisions were made: each department admitted its own students. Department by department, the gap disappeared. In four of the six largest departments women were admitted at a higher rate than men, and overall the departments showed, if anything, a small bias in women's favour.",
+   "The explanation lay in where people applied. Women had applied in larger numbers to departments that turned away most applicants of either sex. Men had applied more often to departments that admitted most of their applicants. Adding the departments together mixed those two patterns into one misleading total."
+  ],
+  "turn": "Summing away a variable is exactly what a marginal does, and the arithmetic is always right. What it cannot tell you is what the variable you removed was doing. The campus-wide rates were true marginals; they answered a different question from “does this department favour men?”",
+  "source": "P. J. Bickel, E. A. Hammel and J. W. O'Connell, “Sex Bias in Graduate Admissions: Data from Berkeley”, Science 187 (1975)."
+ },
+ {
+  "lesson": "mod-f4/05-conditioning-means-keep-only-cases-that-match-th.html",
+  "after": "Start with the probability that both",
+  "dateline": "Los Angeles · 1995",
+  "title": "The question the defence asked",
+  "body": [
+   "At the 1995 murder trial of O. J. Simpson, the prosecution showed that he had beaten his wife, Nicole Brown Simpson, in the years before she was killed. His defence team had an answer ready. Alan Dershowitz said on television that this proved little: only about a tenth of one per cent of battered women go on to be murdered by their partners.",
+   "The figure answered the question “if a man beats his wife, how likely is he to go on to kill her?” That was not the question in front of the jury. Nicole Brown Simpson had already been murdered. The statistician I. J. Good, who had worked with Alan Turing at Bletchley Park, wrote to the journal Nature to point out that the evidence had to include that fact. Among battered women who are murdered, how often is the batterer the killer?",
+   "Using Dershowitz's own figure and national murder rates, Good estimated that probability at roughly one in three. That is not proof of anything, but it is nothing like one in a thousand. Later analyses with more detailed crime statistics put it higher still."
+  ],
+  "turn": "Conditioning means keeping every case that matches all the evidence, and only those. Dershowitz's figure kept the battered women and set aside the fact that mattered most. Restrict the world to battered women who were murdered, renormalise, and the answer changes completely.",
+  "source": "I. J. Good, “When Batterer Turns Murderer”, Nature 375 (1995)."
+ },
+ {
+  "lesson": "mod-f4/07-the-law-of-total-probability-adds-every-hidden-r.html",
+  "after": "This is marginalisation written with conditional probabilities",
+  "dateline": "North Atlantic · 1968",
+  "title": "Where the Scorpion lay",
+  "body": [
+   "In May 1968 the families of ninety-nine men waited at Norfolk, Virginia, for the nuclear submarine Scorpion to return from the Mediterranean. She never arrived. Ships and aircraft searched the Atlantic for weeks and found nothing.",
+   "John Craven, chief scientist of the Navy's Special Projects Office, tried another way. Underwater listening posts had recorded sounds that seemed to mark the submarine's end, which placed it somewhere in a wide stretch of ocean southwest of the Azores. Craven gathered submarine officers, salvage experts and engineers and asked each of them to describe how the boat might have been lost, then to bet on how likely each account was.",
+   "Every account implied where the wreck would lie if it were true. Weighting those places by the experts' belief in each account gave a probability for every square of a grid laid over the sea floor. As squares were searched and found empty, the map was recalculated. In October 1968 the research ship Mizar found Scorpion more than 10,000 feet down, about 400 miles southwest of the Azores, within 220 yards of the square Craven's map rated most likely."
+  ],
+  "turn": "Each square's probability was a sum over the scenarios: the chance of the scenario, times the chance the wreck lies in that square if the scenario is true. That is the law of total probability, with the scenarios as the hidden routes. Redrawing the map after each empty square went one step further, using new evidence to reweight the scenarios. That step is Bayes' theorem, the next lesson.",
+  "source": "S. B. McGrayne, The Theory That Would Not Die (2011); Naval History and Heritage Command, “Scorpion (SSN-589)”."
+ },
+ {
+  "lesson": "mod-f4/09-prior-likelihood-evidence-posterior.html",
+  "after": "Likelihood is not posterior probability",
+  "dateline": "Germany · 2006–07",
+  "title": "Nine in ten, or one in ten?",
+  "body": [
+   "Imagine a woman in her fifties sitting across from her gynaecologist after a routine mammogram has come back positive. Her first question is whether she has cancer, and the doctor's answer will shape the next weeks of her life.",
+   "The psychologist Gerd Gigerenzer put that situation, with the real screening figures, to 160 practising gynaecologists during training sessions. About 1 per cent of women screened have breast cancer. The test detects about 90 per cent of those cancers. About 9 per cent of women without cancer also test positive. A woman tests positive: what is the chance she has cancer?",
+   "The doctors chose from four answers. Only 21 per cent picked the right one, about 1 in 10. The most common answer was 90 per cent, and most of the group put it at 80 to 90 per cent. Gigerenzer then taught the same facts as counts: of 1,000 women, 10 have cancer and 9 of them test positive; of the 990 without cancer, about 89 also test positive. So 98 women test positive and 9 of them have cancer. After the session, 87 per cent got it right."
+  ],
+  "turn": "The doctors were reporting the likelihood, $P(\\text{positive}\\mid\\text{cancer})\\approx0.9$, when they had been asked for the posterior, $P(\\text{cancer}\\mid\\text{positive})$. The 1 per cent prior is what separates the two, which is the trap described just above.",
+  "source": "G. Gigerenzer et al., “Helping Doctors and Patients Make Sense of Health Statistics”, Psychological Science in the Public Interest 8 (2007)."
+ },
+ {
+  "lesson": "mod-bernoulli/09-bernoulli-is-not-the-distribution-of-a-coin.html",
+  "after": "A coin is merely the standard analogy",
+  "dateline": "Vienna · 1846–47",
+  "title": "Two maternity clinics",
+  "body": [
+   "If you were a pregnant woman in Vienna in the 1840s with nowhere else to give birth, you went to the General Hospital, which had two maternity clinics. Which one you entered depended on the day you arrived. Women in the city knew the difference between them, and some begged not to be admitted on the First Clinic's days.",
+   "They were right to. From 1840 to 1846, about 98 of every 1,000 mothers in the First Clinic died of childbed fever. In the Second Clinic it was about 36. Ignaz Semmelweis, a young assistant in the First Clinic, looked for what differed. The First Clinic was staffed by doctors and medical students, who came to the wards straight from performing autopsies. The Second was run by midwives, who did not.",
+   "In May 1847 Semmelweis made everyone wash their hands in a chlorinated lime solution before examining patients. Within months the First Clinic's death rate fell, and over the next year and a half it averaged about 2 in 100, close to the midwives' clinic."
+  ],
+  "turn": "A birth does not look anything like a coin toss. But each one in those wards was a single trial with two outcomes, and each clinic had its own probability $\\mu$ of the outcome nobody wanted. Treating the two values of $\\mu$ as numbers to compare, rather than as fate, is what made the cause findable.",
+  "source": "I. Semmelweis, The Etiology, Concept and Prophylaxis of Childbed Fever (1861)."
+ },
+ {
+  "lesson": "mod-binomial/06-probability-of-one-arrangement-number-of-arrange.html",
+  "after": "Exactly 8 free throws made out of 10",
+  "dateline": "London · 1710",
+  "title": "Eighty-two years of boys",
+  "body": [
+   "John Arbuthnot was physician to Queen Anne, the satirist who invented the character John Bull, and a capable mathematician. In 1710 he stood before the Royal Society with London's christening records for every year from 1629 to 1710. In each of those 82 years, more boys had been christened than girls.",
+   "His argument was short. If boys and girls were equally likely, then in any one year boys would come out ahead about half the time, so each year is like a coin toss. Boys ahead in all 82 years is a single particular sequence of outcomes, with probability $(1/2)^{82}$: about 1 in $4.8\\times10^{24}$.",
+   "Arbuthnot concluded that chance could not explain it. The steady surplus of boys, he argued, was the work of Providence, which sent more males because more of them died young. The paper is now counted among the first tests of statistical significance."
+  ],
+  "turn": "Arbuthnot needed only half of this lesson's formula. “Boys ahead every year” is one arrangement, so the count of arrangements is 1 and the probability is just $\\mu^{82}$. Had he asked about boys ahead in at least 75 of the 82 years, he would have needed the number of arrangements as well.",
+  "source": "J. Arbuthnot, “An Argument for Divine Providence, Taken from the Constant Regularity Observed in the Births of Both Sexes”, Philosophical Transactions 27 (1710)."
+ },
+ {
+  "lesson": "mod-beta/07-update-the-prior-with-real-observations.html",
+  "after": "update the Beta parameters by adding observed successes",
+  "dateline": "Paris · 1781",
+  "title": "How sure can we be about boys?",
+  "body": [
+   "Arbuthnot had shown that boys outnumbered girls at christening year after year. Pierre-Simon Laplace wanted something more precise. Given the births actually recorded, how sure could anyone be that a boy really is more likely than a girl, rather than the surplus being a fluke of the records?",
+   "He took the registers of Paris for 1745 to 1770: 251,527 boys and 241,945 girls. He treated the probability of a boy as unknown, gave every value between 0 and 1 the same starting weight, and updated that belief with the counts. In this lesson's terms he began with Beta(1, 1) and ended with Beta(251,528, 241,946).",
+   "The posterior left almost no room for doubt. The probability that a boy was no more likely than a girl came out at roughly 1 in $10^{42}$. Laplace concluded that the surplus of boys was a settled feature of human births, and went on to compare Paris with London."
+  ],
+  "turn": "Notice how little the prior mattered. Adding 1 to counts of a quarter of a million changes nothing you could see. With this much data the posterior is set by the observations; the prior matters when data are scarce, which is where the next lessons spend their time.",
+  "source": "P.-S. Laplace, “Mémoire sur les probabilités” (1781)."
+ },
+ {
+  "lesson": "mod-beta/09-turn-the-posterior-back-into-a-prediction.html",
+  "after": "$a+m$ and $b+\\ell$ — prior beta parameters plus observed",
+  "dateline": "Paris · 1814",
+  "title": "Will the sun rise tomorrow?",
+  "body": [
+   "In his 1814 book for the general reader, the Essai philosophique sur les probabilités, Laplace needed an example of past trials predicting the next. He picked sunrise.",
+   "Suppose, he wrote, that history goes back 5,000 years: 1,826,213 days, each with a sunrise. Start with no preference and update on that record. The probability that it rises tomorrow is then $(1{,}826{,}213+1)/(1{,}826{,}213+2)$, odds of 1,826,214 to 1.",
+   "Critics called the example absurd: surely we are more certain of sunrise than that. Laplace had said so himself, in the next sentence. The figure is what the record alone supports; anyone who understands the solar system has far stronger grounds. Few readers noticed the caveat."
+  ],
+  "turn": "This is Laplace's rule of succession: with a Beta(1, 1) prior and $m$ successes in $n$ trials, the next succeeds with probability $(m+1)/(n+2)$. It never reaches 1, because finitely many observations always leave room for failure.",
+  "source": "P.-S. Laplace, Essai philosophique sur les probabilités (1814)."
+ },
+ {
+  "lesson": "mod-multinomial/11-maximum-likelihood-gives-observed-category-propo.html",
+  "after": "multinomial mle $$\\widehat\\mu_k",
+  "dateline": "Brno · 1856–63",
+  "title": "Mendel's peas",
+  "body": [
+   "In the garden of the Augustinian abbey at Brno, the monk Gregor Mendel spent eight summers crossing pea plants by hand, opening each flower to move the pollen with a brush, then sorting and counting the seeds. In one experiment he sorted 556 peas into four heaps: 315 round and yellow, 108 round and green, 101 wrinkled and yellow, 32 wrinkled and green.",
+   "His theory of inheritance predicted those four kinds in the ratio 9 : 3 : 3 : 1, probabilities of 0.5625, 0.1875, 0.1875 and 0.0625. His heaps gave shares of 0.567, 0.194, 0.182 and 0.058.",
+   "Mendel published in 1866 and was largely ignored for 34 years. In 1936, long after his work had been rediscovered, the statistician Ronald Fisher went through all of Mendel's experiments and argued that, taken together, they matched the predicted ratios too well: honest random counts should scatter more. He put the chance of a fit that close at about 7 in 100,000 and suspected the data had been adjusted, perhaps by an assistant. The argument over what happened has never been settled."
+  ],
+  "turn": "Mendel's shares are exactly the estimate above, $\\hat\\mu_k = m_k/N$. Fisher's point concerned what comes next: estimates from a few hundred seeds should miss the true probabilities by a predictable amount, and across many experiments Mendel's missed by too little.",
+  "source": "G. Mendel, “Versuche über Pflanzen-Hybriden” (1866); R. A. Fisher, “Has Mendel's Work Been Rediscovered?”, Annals of Science 1 (1936)."
+ },
+ {
+  "lesson": "mod-multinomial/14-when-ordinary-multinomial-is-not-enough.html",
+  "after": "The ordinary model assumes independent trials",
+  "dateline": "New York, 1787–88 · Cambridge, Massachusetts, 1960s",
+  "title": "Who wrote the Federalist Papers?",
+  "body": [
+   "Twelve essays, two claimants, and both men dead. In 1787 and 1788 New York newspapers carried 85 essays urging ratification of the new Constitution, all signed “Publius”. The authors were Alexander Hamilton, James Madison and John Jay. Hamilton left a list of which essays were his; Madison later gave another. The lists disagreed about twelve.",
+   "In the 1960s the statisticians Frederick Mosteller and David Wallace tried to settle it by counting words rather than weighing ideas. The useful words were small ones that writers use without noticing. Hamilton wrote “upon” about three times in every thousand words; Madison hardly ever used it. Madison wrote “whilst” where Hamilton wrote “while”.",
+   "The simplest model treats every word as an independent draw with a fixed probability, which predicts how much a word's count should vary from one essay to the next. The real counts varied more: writers use a word like “upon” in bursts, more in some essays than others. Mosteller and Wallace used a model that let each essay have its own rate. Their verdict, published in 1964, was that Madison wrote all twelve disputed essays, most of them by overwhelming odds."
+  ],
+  "turn": "That extra variation is overdispersion, the failure this lesson describes. A model that ignored it would have treated ordinary swings in a writer's habits as evidence about who the writer was, and been far too confident about every essay.",
+  "source": "F. Mosteller and D. L. Wallace, Inference and Disputed Authorship: The Federalist (1964)."
+ },
+ {
+  "lesson": "mod-dirichlet/13-why-this-update-is-called-smoothing-and-where-it.html",
+  "after": "Signpost This lesson collects related ideas",
+  "dateline": "Bletchley Park · 1940s",
+  "title": "The species nobody had seen",
+  "body": [
+   "At Bletchley Park, Alan Turing and his young assistant I. J. Good spent the war on German naval codes. Part of the work was bookkeeping: tallies of the code groups they had intercepted, some seen many times, a great many seen only once. Again and again they needed the chance that the next group would be one they had never seen at all.",
+   "The raw tallies said that chance was zero, since no unseen group had been observed. That was obviously wrong: new groups turned up all the time. Turing's answer was to look at the groups seen exactly once. The fraction of all observations made up of once-seen groups, he reasoned, estimates the chance that the next observation is something new. Good worked out the details and, after the war, published the method in 1953, recast as a problem about counting species of animals.",
+   "In 1976 Bradley Efron and Ronald Thisted turned the same idea on Shakespeare. His known works contain 884,647 words, using 31,534 different ones, and thousands of those appear only once. From those counts they estimated that Shakespeare knew at least 35,000 words he never used in anything that survives."
+  ],
+  "turn": "Giving some probability to categories with a zero count is exactly what the Dirichlet update does when it adds $\\alpha_k$ to each count. Turing's estimate reaches the same principle by another road: a count of zero is a small sample, not proof of impossibility.",
+  "source": "I. J. Good, “The Population Frequencies of Species and the Estimation of Population Parameters”, Biometrika 40 (1953); B. Efron and R. Thisted, Biometrika 63 (1976)."
+ },
+ {
+  "lesson": "mod-gaussian/06-the-68-95-99-7-rule-converts-into-probability-in.html",
+  "after": "This rule is specific to Gaussian shape",
+  "dateline": "Hawthorne Works, Chicago · 1924",
+  "title": "A one-page memo",
+  "body": [
+   "Imagine running a machine at Western Electric's Hawthorne Works in the 1920s, turning out parts for the Bell telephone system. No two parts come out quite the same. Each time one looks a little off, you face the same choice: adjust the machine, or leave it alone? Adjust when nothing is wrong and you add variation of your own. Leave it when something has gone wrong and you make bad parts all day.",
+   "On 16 May 1924 Walter Shewhart, a physicist at the company, sent his manager a memo about a page long, a third of it a diagram. The diagram drew a line for the process average and two limits, three standard deviations above and below it. A measurement between the limits was ordinary variation: leave the machine alone. A point outside them meant a real cause, worth stopping to find.",
+   "That diagram was the first control chart. Over the following decades it spread through manufacturing, and versions of it are still in use in factories, laboratories and hospitals."
+  ],
+  "turn": "Why three? For a Gaussian process, 99.7 per cent of ordinary variation falls within three standard deviations, so a process that is running properly crosses the limits only about once in 370 points. Shewhart chose the limits as a practical balance: false alarms rare enough that people trust the chart, and real trouble still caught quickly.",
+  "source": "W. A. Shewhart, Economic Control of Quality of Manufactured Product (1931)."
+ },
+ {
+  "lesson": "mod-gaussian/07-why-the-gaussian-appears-so-often.html",
+  "after": "You already saw a special case in the Binomial module",
+  "dateline": "London · 1873",
+  "title": "Lead shot and pins",
+  "body": [
+   "Francis Galton wanted to show an audience, without any mathematics, why so many measurements fall into a bell shape. In 1873 he had the London instrument makers Tisley and Spiller build a device for him: a funnel at the top, rows of pins set in a staggered pattern below it, and a row of narrow compartments at the bottom.",
+   "Stand in front of it and pour in the lead shot. Each pellet strikes a pin and bounces left or right, then strikes another, again and again, before dropping into a compartment. Where it lands is the sum of many small random pushes. You cannot predict any single pellet. Yet the heap in the compartments builds into the same shape every time: highest in the middle, falling away evenly on both sides.",
+   "Galton called it the quincunx, after the pattern of the pins. He used it for more than demonstrations. He was studying how traits such as height pass from parents to children, and in Natural Inheritance (1889) he used versions of the board to work out how a population keeps the same spread from one generation to the next. The ideas of correlation and regression grew out of those questions."
+  ],
+  "turn": "The board below works exactly as Galton's did. Watch for what he saw: no single bounce is Gaussian, but the total of many is.",
+  "source": "F. Galton, Natural Inheritance (1889)."
+ },
+ {
+  "lesson": "mod-gaussian/13-why-squared-error-regression-is-gaussian-maximum.html",
+  "after": "Fitting a line to rover readings by least squares",
+  "dateline": "Palermo, Göttingen and Paris · 1801–09",
+  "title": "The lost planet and a quarrel",
+  "body": [
+   "On the first night of 1801 the astronomer Giuseppe Piazzi, in Palermo, noticed a faint point of light that moved against the stars. He followed it for about six weeks before it disappeared into the glare of the Sun. Every astronomer in Europe wanted to see Ceres again, but Piazzi's observations covered only a short arc of its path, and nobody could agree where it would reappear.",
+   "Carl Friedrich Gauss, then 24, worked out an orbit from Piazzi's measurements, choosing the orbit that made the total of the squared disagreements with the observations as small as possible. His prediction differed from everyone else's. In December 1801 Ceres was found again close to where he said it would be.",
+   "Gauss did not publish the method. In 1805 Adrien-Marie Legendre did, in an appendix on the orbits of comets, and named it the method of least squares. In 1809 Gauss published his own account, said he had been using the method since 1795, and added something Legendre had not: a reason. Least squares gives the best fit, Gauss showed, when the measurement errors follow the bell curve now called Gaussian. Legendre protested in print. Historians have since accepted Gauss's earlier use; Legendre keeps the credit for publishing first."
+  ],
+  "turn": "Gauss's reason is this lesson. Minimising squared error is not just a convenient choice: it is maximum likelihood when the noise is Gaussian. The same link explains the weakness the rover example points to. If the noise is not Gaussian, one wild reading counts for far more than it should.",
+  "source": "C. F. Gauss, Theoria Motus (1809); A.-M. Legendre, Nouvelles méthodes pour la détermination des orbites des comètes (1805)."
+ },
+ {
+  "lesson": "mod-gaussian/19-gaussian-gaussian-conjugacy-for-an-unknown-mean.html",
+  "after": "If the observation variance is known and",
+  "dateline": "NASA Ames Research Center, California · 1960",
+  "title": "Navigating to the Moon",
+  "body": [
+   "Put yourself in a spacecraft heading for the Moon. You have two ways of knowing where you are. One is a prediction from the laws of motion, which drifts as small errors pile up. The other is a stream of measurements, from instruments on board and from tracking stations on the ground, each with its own noise. Neither is right. You have to combine them, again and again, all the way there and back.",
+   "In 1960 Stanley Schmidt led a group at NASA's Ames Research Center working on exactly that problem for the planned Apollo missions. That year Rudolf Kálmán, a Hungarian-born engineer, visited Ames to present a new method for estimating a changing quantity from noisy measurements. Schmidt's group saw that it fitted their problem, extended it to the curved, non-linear paths of real spacecraft, and showed that it worked. The method, now called the Kalman filter, became part of Apollo's navigation.",
+   "At each step the filter does one thing. It treats the prediction and the new measurement as two Gaussian estimates of the same quantity and combines them, weighting each by its precision. A precise measurement pulls the estimate hard; a vague one barely moves it."
+  ],
+  "turn": "That step is the update in this lesson: posterior precision is the sum of the two precisions, and the posterior mean is their precision-weighted average. Run many times a second, it is how aircraft, phones and spacecraft still keep track of where they are.",
+  "source": "L. A. McGee and S. F. Schmidt, “Discovery of the Kalman Filter as a Practical Tool for Aerospace and Industry”, NASA TM-86847 (1985)."
+ },
+ {
+  "lesson": "mod-gaussian/21-when-gaussian-is-a-poor-model.html",
+  "after": "Gaussian is symmetric, unbounded, and light-tailed",
+  "dateline": "New York · August 2007",
+  "title": "Twenty-five standard deviations",
+  "body": [
+   "“We were seeing things that were 25-standard deviation moves, several days in a row.”",
+   "David Viniar, chief financial officer of Goldman Sachs, said this to the Financial Times in August 2007. In the second week of that month two of the bank's large hedge funds had lost more than a quarter of their value in a few days, and the bank put in about \\$3 billion to shore one of them up. Viniar's explanation was that the markets had done something the firm's models treated as all but impossible.",
+   "Under a Gaussian model, a single 25-standard-deviation day has a probability of roughly $10^{-137}$. If markets had been trading every day since the Big Bang, such a day would still be expected far less than once. Several in a row are beyond any meaningful odds. The economist Kevin Dowd and colleagues wrote a paper on the remark, “How Unlucky Is 25-Sigma?”. Their point was that it said less about the markets than about the model."
+  ],
+  "turn": "Financial returns have heavier tails than a Gaussian: extreme days are rare, but nowhere near as rare as the bell curve says. When a model calls something impossible and it keeps happening, the model has failed, and this lesson's list of warning signs applies.",
+  "source": "K. Dowd et al., “How Unlucky Is 25-Sigma?”, Journal of Portfolio Management 34 (2008)."
+ }
+]

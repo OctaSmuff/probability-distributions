@@ -518,6 +518,26 @@ def t_content_cleanups(browser, url):
         const dup = hs.filter((h, i) => hs.indexOf(h) !== i);
         return (dup.length || hs.includes(title)) ? a.dataset.lesson + ': ' + (dup[0] || title) : null; }).filter(Boolean); })()""")
     c.ok(not reps, f"headings repeated inside a lesson: {reps[:4]}")
+    # True stories sit in the lesson's own flow (top level of the lesson body, not inside
+    # a recap or practice box), each in the lesson it was written for, each followed by
+    # the paragraph that ties it back to the lesson.
+    files = {f"{m['id']}/{l['file']}": f"{m['id']}/{i}" for m in json.loads((ROOT / "src" / "modules.json")
+             .read_text(encoding="utf-8")) for i, l in enumerate(m["lessons"], 1)}
+    want = {files[s["lesson"]]: s["title"] for s in json.loads((ROOT / "src" / "data" / "stories.json").read_text(encoding="utf-8"))}
+    got = page.evaluate("""[...document.querySelectorAll('.lesson-story')].map(s => ({
+        lesson: s.closest('article.lesson').dataset.lesson,
+        title: s.querySelector('.ls-title').textContent,
+        top: s.parentElement.classList.contains('lesson-body') || s.parentElement.classList.contains('lb-section'),
+        nested: !!s.closest('details, .toy-ladder, .recap'),
+        turn: !!(s.nextElementSibling && s.nextElementSibling.matches('p.ls-turn')),
+        source: (s.querySelector('.ls-source') || {}).textContent || '',
+        escaped: (s.textContent + s.nextElementSibling.textContent).includes('\\\\$') }))""")
+    c.ok(not any(g["escaped"] for g in got), "a story shows a backslash before a dollar sign")
+    c.ok(len(got) == len(want), f"expected {len(want)} stories, found {len(got)}")
+    c.ok({g["lesson"]: g["title"] for g in got} == want, "a story is missing or in the wrong lesson")
+    c.ok(all(not g["nested"] and g["turn"] and g["source"].startswith("Source: ") for g in got),
+         "stories must sit in the lesson flow with a source line and a tie-back paragraph: "
+         + str([g["title"] for g in got if g["nested"] or not g["turn"] or not g["source"].startswith("Source: ")][:3]))
     rewritten = page.evaluate("document.querySelectorAll('[data-rewritten=\"notation\"]').length")
     c.ok(rewritten == 47, f"expected 47 rewritten notation questions, got {rewritten}")
     opt = page.evaluate("document.querySelectorAll('.lesson[data-optional=\"true\"]').length")

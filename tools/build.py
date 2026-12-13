@@ -6,7 +6,8 @@ Source layout (edit these):
     src/modules.json          module order, titles, groups, lesson list
     src/content/<module>/*.html   one file per lesson (HTML fragment)
     src/content/home.html     home page; src/content/skills.html  skills page
-    src/data/*.json           missions, daily puzzles, placement check, game
+    src/data/*.json           missions, daily puzzles, placement check, game,
+                              "Up next" previews, true stories woven into lessons
     src/styles/*.css          guide.css (lesson styling) + engage.css (layout)
     src/scripts/*.js          guide-runtime.js (charts/quizzes) + engage.js
 
@@ -128,6 +129,34 @@ def tidy_repeated_headings(fragment: str, lesson_title: str) -> str:
     return str(soup) if changed else fragment
 
 
+def _story_html(story: dict) -> str:
+    """A true account set into the lesson's flow: the story itself (marked by a thin
+    rule and a dateline), then a plain lesson paragraph that ties it back."""
+    # A backslash-dollar in a story is a currency sign. KaTeX's auto-render scans each text node for
+    # $…$ pairs, so the sign goes in an element of its own, where it can never pair.
+    esc = lambda t: html.escape(t, quote=False).replace("\\$", '<span class="cur">$</span>')
+    paras = "".join(f"<p>{esc(p)}</p>" for p in story["body"])
+    return (f'<section class="lesson-story" aria-label="True story: {html.escape(story["title"])}">'
+            f'<div class="ls-head"><span class="ls-kicker">{icons.use("book")}True story</span>'
+            f'<span class="ls-dateline">{esc(story["dateline"])}</span></div>'
+            f'<p class="ls-title">{esc(story["title"])}</p>{paras}'
+            f'<p class="ls-source">Source: {esc(story["source"])}</p></section>'
+            f'<p class="ls-turn">{esc(story["turn"])}</p>')
+
+
+def weave_story(fragment: str, story: dict) -> str:
+    """Insert a story after the one top-level element of the lesson whose text
+    contains story["after"]."""
+    soup = BeautifulSoup(fragment, "html.parser")
+    want = _norm(story["after"])
+    hits = [el for el in soup.find_all(recursive=False) if want in _norm(el.get_text(" "))]
+    if len(hits) != 1:
+        raise SystemExit(f"story {story['title']!r}: anchor {story['after']!r} matches "
+                         f"{len(hits)} elements in {story['lesson']}, expected 1")
+    hits[0].insert_after(BeautifulSoup(_story_html(story), "html.parser"))
+    return str(soup)
+
+
 def lesson_meta(mod_id, fragment):
     vis = visible_soup(fragment)
     words = len(vis.get_text(" ", strip=True).split())
@@ -156,6 +185,7 @@ def main():
     data = {name: json.loads((SRC / "data" / f"{name}.json").read_text(encoding="utf-8"))
             for name in ("missions", "puzzles", "placement", "game")}
     previews = json.loads((SRC / "data" / "previews.json").read_text(encoding="utf-8"))
+    stories = {s["lesson"]: s for s in json.loads((SRC / "data" / "stories.json").read_text(encoding="utf-8"))}
 
     module_html = []
     guide_modules = []
@@ -178,6 +208,9 @@ def main():
         last_core = core_idx[-1] if core_idx else len(mod["lessons"])
         for i, lesson in enumerate(mod["lessons"], 1):
             frag = lesson_cache[(mid, i)]
+            story = stories.pop(f"{mid}/{lesson['file']}", None)
+            if story:
+                frag = weave_story(frag, story)
             meta = lesson_meta(mid, frag)
             # "Up next" on the win card previews the lesson with a hand-written line
             # (src/data/previews.json); a lesson's own first sentence is not a preview.
@@ -228,6 +261,8 @@ def main():
                              | {"badge": icons.use(mod["badge"]), "lessons": lessons_out})
     if previews:
         raise SystemExit(f"previews for lessons that do not exist: {sorted(previews)}")
+    if stories:
+        raise SystemExit(f"stories for lessons that do not exist: {sorted(stories)}")
 
     home =(SRC / "content" / "home.html").read_text(encoding="utf-8")
     skills = (SRC / "content" / "skills.html").read_text(encoding="utf-8")
