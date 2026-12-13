@@ -139,14 +139,6 @@ def lesson_meta(mod_id, fragment):
         takeaways.append(first_sentence(plain_text(card), 200))
         if len(takeaways) == 3:
             break
-    teaser = ""
-    for p in full.find_all("p"):
-        if p.find_parent(class_=["recap", "toy-ladder", "chart-panel", "mission-card", "anki-review"]):
-            continue
-        t = plain_text(p)
-        if len(t.split()) >= 8:
-            teaser = first_sentence(t)
-            break
     tools = []
     if mod_id not in CONTENT_SKIP_TOOLS:
         scores = []
@@ -156,13 +148,14 @@ def lesson_meta(mod_id, fragment):
                 scores.append((n, tid, label))
         tools = [{"id": tid, "label": label} for n, tid, label in sorted(scores, reverse=True)[:3]]
     return {"words": words, "questions": questions, "minutes": minutes,
-            "takeaways": takeaways, "teaser": teaser, "tools": tools}
+            "takeaways": takeaways, "tools": tools}
 
 
 def main():
     modules = json.loads((SRC / "modules.json").read_text(encoding="utf-8"))
     data = {name: json.loads((SRC / "data" / f"{name}.json").read_text(encoding="utf-8"))
             for name in ("missions", "puzzles", "placement", "game")}
+    previews = json.loads((SRC / "data" / "previews.json").read_text(encoding="utf-8"))
 
     module_html = []
     guide_modules = []
@@ -186,6 +179,11 @@ def main():
         for i, lesson in enumerate(mod["lessons"], 1):
             frag = lesson_cache[(mid, i)]
             meta = lesson_meta(mid, frag)
+            # "Up next" on the win card previews the lesson with a hand-written line
+            # (src/data/previews.json); a lesson's own first sentence is not a preview.
+            meta["teaser"] = previews.pop(f"{mid}/{lesson['file']}", "")
+            if i > 1 and not meta["teaser"]:
+                raise SystemExit(f"no preview for {mid}/{lesson['file']}: add one to src/data/previews.json")
             for t in meta["tools"]:
                 t["lesson"] = tool_lessons.get(t["id"], 1)
             lid = f"{mid}/{i}"
@@ -228,8 +226,10 @@ def main():
                            + "\n".join(parts) + "\n</section>")
         guide_modules.append({k: mod[k] for k in ("id", "label", "group", "kind")}
                              | {"badge": icons.use(mod["badge"]), "lessons": lessons_out})
+    if previews:
+        raise SystemExit(f"previews for lessons that do not exist: {sorted(previews)}")
 
-    home = (SRC / "content" / "home.html").read_text(encoding="utf-8")
+    home =(SRC / "content" / "home.html").read_text(encoding="utf-8")
     skills = (SRC / "content" / "skills.html").read_text(encoding="utf-8")
     extras = (SRC / "content" / "_page-extras.html").read_text(encoding="utf-8")
 

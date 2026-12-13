@@ -603,6 +603,22 @@ def t_recommendations(browser, url):
     page.evaluate("window.__guide.finishLesson('mod-binomial', 2)")
     nxt = G["modules"][[m["id"] for m in G["modules"]].index("mod-binomial")]["lessons"][2]
     c.ok(nxt["title"] in page.inner_text(".module.active > .lesson:not([hidden]) .win-next"), "win card does not preview the next lesson")
+    c.ok(nxt["teaser"] and nxt["teaser"][:40] in page.inner_text(".module.active > .lesson:not([hidden]) .win-next"),
+         "win card does not show the next lesson's preview")
+    # Each preview is written for the card, not lifted from the lesson's own text.
+    lesson_soup = BeautifulSoup(html, "lxml")
+    copied, missing = [], []
+    for m in G["modules"]:
+        for l in m["lessons"][1:]:
+            if not l["teaser"]:
+                missing.append(l["id"])
+                continue
+            el_ = lesson_soup.select_one(f"#lesson-{m['id']}-{l['n']}")
+            body = re.sub(r"\s+", " ", el_.get_text()) if el_ else ""
+            if re.sub(r"\s+", " ", l["teaser"])[:60] in body:
+                copied.append(l["id"])
+    c.ok(not missing, f"lessons with no 'Up next' preview: {missing[:5]}")
+    c.ok(not copied, f"'Up next' previews copied from the lesson text: {copied[:5]}")
     # E. Going deeper is offered but optional.
     target = next(((m["id"], l["n"]) for m in core_mods for l in m["lessons"][:-1]
                    if not l["optional"] and m["lessons"][l["n"]]["optional"]
