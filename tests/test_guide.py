@@ -765,7 +765,11 @@ def t_recommendations(browser, url):
     scripts = soup.find_all("script")
     c.ok(len(scripts) == 3 and scripts[0].get("id") == "guide-data", f"unexpected scripts: {[s.get('id') for s in scripts]}")
     report = json.loads((ROOT / "tools" / "build-report.json").read_text(encoding="utf-8"))
-    c.ok(report["core_words"] <= 0.6 * 152000, f"core path is {report['core_words']} words, expected at least 40% fewer than ~152k")
+    # The teaching text stays at least 40% shorter than the original ~152k words; the true
+    # stories asked for on top of it are counted on their own line.
+    c.ok(report["core_words"] <= 0.6 * 152000, f"core teaching text is {report['core_words']} words, expected at least 40% fewer than ~152k")
+    c.ok(0 < report["core_story_words"] < report["core_words"] / 3,
+         f"story words ({report['core_story_words']}) should be reported and stay well below the teaching text")
     c.ok(not errors, "console errors: " + "; ".join(errors[:5]))
     ctx.close()
 

@@ -150,12 +150,24 @@ def _story_html(story: dict) -> str:
             f'<p class="ls-turn">{esc(story["turn"])}</p>')
 
 
+def story_words(story: dict) -> int:
+    """Visible words a story adds to its lesson: the story block and its tie-back."""
+    return len(visible_soup(_story_html(story)).get_text(" ", strip=True).split())
+
+
 def weave_story(fragment: str, story: dict) -> str:
     """Insert a story after the one top-level element of the lesson whose text
     contains story["after"]."""
     soup = BeautifulSoup(fragment, "html.parser")
     want = _norm(story["after"])
-    hits = [el for el in soup.find_all(recursive=False) if want in _norm(el.get_text(" "))]
+    # A toolkit lesson is one big section; its stories go between that section's blocks.
+    blocks = []
+    for el in soup.find_all(recursive=False):
+        if el.name == "section" and "math-tool-section" in el.get("class", []):
+            blocks.extend(el.find_all(recursive=False))
+        else:
+            blocks.append(el)
+    hits = [el for el in blocks if want in _norm(el.get_text(" "))]
     if len(hits) != 1:
         raise SystemExit(f"story {story['title']!r}: anchor {story['after']!r} matches "
                          f"{len(hits)} elements in {story['lesson']}, expected 1")
@@ -252,7 +264,9 @@ def main():
                 for m in re.finditer(r'id="(math-[a-z-]+)"', frag):
                     tool_lessons.setdefault(m.group(1), i)
 
-    totals = {"core_words": 0, "core_lessons": 0, "optional_lessons": 0, "core_minutes": 0}
+    # core_words is the teaching text; the true stories set into lessons are counted
+    # separately (core_story_words). Both count towards each lesson's minutes.
+    totals = {"core_words": 0, "core_story_words": 0, "core_lessons": 0, "optional_lessons": 0, "core_minutes": 0}
     for mod in modules:
         mid = mod["id"]
         lessons_out = []
@@ -280,7 +294,9 @@ def main():
                      **meta}
             lessons_out.append(entry)
             if mod["kind"] == "core" and not entry["optional"]:
-                totals["core_words"] += meta["words"]
+                told = story_words(story) if story else 0
+                totals["core_words"] += meta["words"] - told
+                totals["core_story_words"] += told
                 totals["core_lessons"] += 1
                 totals["core_minutes"] += meta["minutes"]
             elif entry["optional"]:

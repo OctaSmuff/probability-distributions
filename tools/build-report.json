@@ -1,9 +1,10 @@
 {
-  "bytes": 4484991,
+  "bytes": 4578715,
   "modules": 18,
   "lessons": 161,
-  "core_words": 89682,
+  "core_words": 81983,
+  "core_story_words": 18989,
   "core_lessons": 125,
   "optional_lessons": 23,
-  "core_minutes": 854
+  "core_minutes": 924
 }

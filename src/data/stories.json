@@ -390,5 +390,707 @@
   ],
   "turn": "Financial returns have heavier tails than a Gaussian: extreme days are rare, but nowhere near as rare as the bell curve says. When a model calls something impossible and it keeps happening, the model has failed, and this lesson's list of warning signs applies.",
   "source": "K. Dowd et al., “How Unlucky Is 25-Sigma?”, Journal of Portfolio Management 34 (2008)."
+ },
+ {
+  "lesson": "mod-f0/01-start-here.html",
+  "after": "Vocabulary before arithmetic",
+  "dateline": "Athens · 4th century BC",
+  "title": "The allotment machine",
+  "body": [
+   "If you were an Athenian citizen called for jury duty, you would arrive at dawn carrying a small bronze ticket with your name on it. You slotted it into a tall stone slab cut with rows and columns of narrow slots, one column for each tribe. The slab was called a kleroterion, an allotment machine.",
+   "Down its side ran a tube. An official poured in a handful of black and white cubes and released them one at a time. Each cube decided a whole row of tickets: white, and everyone in that row served on a jury that day; black, and that row went home. Nobody could bribe a jury that had not yet been chosen.",
+   "Aristotle's account of the Athenian constitution describes the procedure step by step, and broken pieces of these slabs survive in the museum of the Athenian Agora."
+  ],
+  "turn": "Notice how carefully the Athenians fixed what could happen before anything did: each release of a cube was one trial, and white or black were the only two outcomes. That vocabulary, trial, outcome and the full list of possibilities, is exactly what this module sets up before any number is attached.",
+  "source": "Aristotle, Constitution of the Athenians, 63–66; S. Dow, “Aristotle, the Kleroteria, and the Courts”, Harvard Studies in Classical Philology 50 (1939)."
+ },
+ {
+  "lesson": "mod-f0/04-an-event-is-a-group-of-outcomes.html",
+  "after": "from one exact outcome to a collection defined by a rule",
+  "dateline": "Florence · around 1620",
+  "title": "Nine or ten?",
+  "body": [
+   "Gamblers throwing three dice had noticed something that seemed to break the rules. A total of 9 can be made in six ways: 1+2+6, 1+3+5, 1+4+4, 2+2+5, 2+3+4 and 3+3+3. A total of 10 can also be made in six ways. Yet over long evenings of play, 10 turned up more often than 9.",
+   "Galileo Galilei, then mathematician to the Grand Duke of Tuscany, was asked to explain it. His short note, later titled “On a discovery concerning dice”, does the job by refusing to count the six recipes as six equal cases. Throw three dice that can be told apart, say red, green and blue, and there are 216 equally likely results. The recipe 1+2+6 can arrive in six of them, since any of the three dice can show the 6; 1+4+4 in only three; 3+3+3 in just one.",
+   "Count every way, and a total of 10 collects 27 of the 216 results while 9 collects 25. The gamblers' tables had been right all along."
+  ],
+  "turn": "“The total is 9” and “the total is 10” are events, each a group of exact outcomes. Galileo's whole answer was to list the right outcomes and see how many belong to each group. The probability of an event comes from what is inside it, which is why the lesson insists on writing that collection out.",
+  "source": "G. Galilei, “Sopra le scoperte dei dadi” (written c. 1613–1623), in Opere, vol. 8."
+ },
+ {
+  "lesson": "mod-f0/05-mutually-exclusive-and-exhaustive-answer-two-dif.html",
+  "after": "Keep the questions separate",
+  "dateline": "Scutari and London · 1854–1858",
+  "title": "Three wedges of colour",
+  "body": [
+   "Florence Nightingale came home from the Crimean War with a conviction and a pile of numbers. Most of the British soldiers who died in the military hospitals she had worked in had not been killed by Russian guns. They had died of cholera, typhus and dysentery, diseases spread by crowding, filth and bad drains.",
+   "Working with the statistician William Farr, she sorted every recorded death into one of three classes: deaths from preventable or mitigable diseases, deaths from wounds, and deaths from all other causes. Then she drew them, month by month, as wedges radiating from a centre, blue for disease, red for wounds, black for everything else. The blue wedges dwarfed the others.",
+   "The diagrams went into a report to the government and a privately printed pamphlet sent to people with influence. Sanitary reform of army hospitals followed."
+  ],
+  "turn": "The diagram only worked because of the two checks this lesson separates. No death sat in two classes, so the wedges did not overlap. And “all other causes” guaranteed that no death was left out, so the three classes covered everything. Mutually exclusive and exhaustive together are what let the parts add up to the whole.",
+  "source": "F. Nightingale, Notes on Matters Affecting the Health, Efficiency, and Hospital Administration of the British Army (1858)."
+ },
+ {
+  "lesson": "mod-f0/06-four-pieces-of-set-notation-you-will-keep-seeing.html",
+  "after": "Flip a coin twice.",
+  "dateline": "Cambridge · 1880 and 1909",
+  "title": "Mr Venn's circles",
+  "body": [
+   "John Venn was a clergyman's son who became a Cambridge lecturer in logic and wrote one of the first English books on probability as long-run frequency, The Logic of Chance (1866). In 1880 he published a paper on how to draw logical statements, using overlapping circles whose regions show every combination of “in” and “out”. Euler had drawn circles for logic a century earlier; Venn's version, which marks every possible region even when it is empty, is the one that took his name.",
+   "He was also a practical man who liked machines. He built one for bowling cricket balls, powered by a sprung throwing arm. When the touring Australian team visited Cambridge in 1909, Venn's machine bowled out one of their star batsmen, usually said to be Victor Trumper, four times.",
+   "In 2024 Cambridge engineers rebuilt the bowling machine from a photograph and Venn's patent."
+  ],
+  "turn": "Each region of a Venn diagram is one of the combinations this lesson names: in A and in B, in A but not B, in B but not A, in neither. The four symbols in the table are four ways of shading those regions.",
+  "source": "J. Venn, “On the Diagrammatic and Mechanical Representation of Propositions and Reasonings”, Philosophical Magazine 10 (1880); University of Cambridge, “Venn's bowling machine recreated” (2024)."
+ },
+ {
+  "lesson": "mod-f1/01-start-here.html",
+  "after": "That settling is the difference between a probability and an observed frequency",
+  "dateline": "Los Angeles and Los Alamos · 1946",
+  "title": "Solitaire in a sickbed",
+  "body": [
+   "In 1946 the mathematician Stanisław Ulam was recovering from a sudden and serious illness, encephalitis, that had put him in hospital. To pass the weeks he played solitaire, a version called Canfield, and found himself asking a mathematician's question: what is the chance that a shuffled deck lays out into a game you can win?",
+   "He tried to work it out by pure counting and got nowhere. The number of possible deals was too vast and the rules too tangled. Then, as he later recalled, a more practical thought arrived: lay the game out a hundred times, count how many come out, and read the answer from the fraction.",
+   "Back at Los Alamos he took the idea to John von Neumann, and the two saw that the new electronic computers could play a game like this thousands of times. Their colleague Nicholas Metropolis named the method after the casino where Ulam's uncle used to gamble: Monte Carlo."
+  ],
+  "turn": "Ulam never found the exact number for solitaire. He did not need to: the fraction of wins over many games settles near it, just as the running fraction of heads in the demo above settles near $\\mu$. Simulation is still how much of modern probability gets computed.",
+  "source": "R. Eckhardt, “Stan Ulam, John von Neumann, and the Monte Carlo Method”, Los Alamos Science 15 (1987)."
+ },
+ {
+  "lesson": "mod-f1/02-one-quantity-four-common-ways-of-writing-it.html",
+  "after": "The notation changes, but the quantity does not",
+  "dateline": "United Kingdom · October 1995",
+  "title": "Twice the risk",
+  "body": [
+   "In October 1995 the UK's Committee on Safety of Medicines sent an urgent letter to doctors and pharmacists. Newer “third-generation” contraceptive pills, it said, carried around twice the risk of dangerous blood clots compared with older ones. The warning reached newspapers and television almost at once, and the headline everywhere was the same: twice the risk.",
+   "Written another way, the same finding said that about 1 woman in 7,000 taking the older pills would have a clot in a year, and about 2 in 7,000 taking the newer ones. A pregnancy carried a higher risk than either.",
+   "Many women stopped taking the pill at once. Abortions in England and Wales rose sharply over the following months; the psychologist Gerd Gigerenzer, who has written about the episode, puts the cost at roughly 13,000 additional abortions the next year."
+  ],
+  "turn": "“Twice”, “from 1 in 7,000 to 2 in 7,000” and “an extra 0.014 percentage points” describe the same change. They feel completely different. Converting between forms is not just arithmetic: choosing one that shows the actual size of the numbers is part of saying what a probability means.",
+  "source": "G. Gigerenzer, Risk Savvy (2014); “Third-generation oral contraceptives”, House of Commons written answers, December 1995."
+ },
+ {
+  "lesson": "mod-f1b/03-or-add-routes-but-do-not-double-count-overlap.html",
+  "after": "Two clubs with shared members",
+  "dateline": "Paris · 1708",
+  "title": "The game of thirteen",
+  "body": [
+   "The dealer shuffles a pack, then turns cards face up one at a time, counting aloud: one, two, three, up to thirteen. If the card turned matches the number called, an ace on “one” or a seven on “seven”, the dealer wins. If thirteen cards go by with no match, the player wins.",
+   "The French game was called treize, thirteen, and Pierre Rémond de Montmort set out to find the dealer's chance in his Essay d'analyse sur les jeux de hazard of 1708. Montmort was a wealthy nobleman who preferred mathematics to the law he had studied; he died of smallpox in Paris in 1719, aged forty.",
+   "The trouble is that matches overlap. The ace can match on “one” in the same deal as the seven matches on “seven”. Montmort added the chances of each single match, took away the chances of every pair, added back every triple, and so on. The dealer's chance comes out at about 63%, and, remarkably, it barely changes if the game is played with more cards."
+  ],
+  "turn": "Montmort's add-subtract-add pattern is the rule in this lesson, applied over and over. With two events you subtract one overlap; with thirteen, you correct the corrections. The game is still taught as the matching problem.",
+  "source": "P. R. de Montmort, Essay d'analyse sur les jeux de hazard (1708; 2nd ed. 1713)."
+ },
+ {
+  "lesson": "mod-f1b/06-trees-make-the-product-and-sum-rules-visible.html",
+  "after": "Overall defect probability is 1.8%",
+  "dateline": "Washington, D.C. and Pennsylvania · 1975–1979",
+  "title": "A tree for a reactor",
+  "body": [
+   "1975. A study led by Norman Rasmussen of MIT, known as WASH-1400, is published. It tries something new: to put a number on the chance of a serious accident at a nuclear power station. Its tools are trees. Start from an initiating event, such as a small pipe leaking coolant, then branch: does the backup pump start, yes or no? Do the operators respond correctly, yes or no? Each route through the tree is a sequence of failures and successes, and its probability is the product along the branches.",
+   "1977. Critics attack the figures, and the regulator appoints a review panel under the physicist Harold Lewis.",
+   "January 1979. The panel praises the method but finds the report's summary far too confident. The Nuclear Regulatory Commission withdraws its endorsement of that summary.",
+   "28 March 1979. At Three Mile Island, a stuck valve lets coolant escape and operators misread the plant. The reactor core partly melts. It is the kind of sequence, a small leak plus human error, that the report's trees had flagged as a major contributor to the risk."
+  ],
+  "turn": "The method outlived the doubts about its numbers. Multiply down each route, add across routes: the tree in this lesson's factory example is the same tool, now called probabilistic risk assessment and used for reactors, aircraft and spacecraft.",
+  "source": "US Nuclear Regulatory Commission, “The Reactor Safety Study: The Birth, Death and Rebirth of PRA”; WASH-1400 (1975)."
+ },
+ {
+  "lesson": "mod-f2/04-the-support-is-the-set-of-values-the-random-vari.html",
+  "after": "Checking the support can quickly reveal a poor model choice",
+  "dateline": "Western Australia · January 1697",
+  "title": "A black swan",
+  "body": [
+   "For more than a thousand years Europeans had a saying for something that could not exist: a black swan. The Roman poet Juvenal used it around the year 100 for a thing as rare as a perfect wife, and the phrase stuck. Every swan anyone in Europe had ever seen was white.",
+   "In January 1697 a Dutch expedition under Willem de Vlamingh, searching the coast of what is now Western Australia for a lost ship, rowed up a river and found it full of black swans. De Vlamingh named it the Swan River; the city of Perth now stands on its banks.",
+   "The saying survived anyway, with its meaning turned round. A black swan now means the event your picture of the world said could not happen, until it did."
+  ],
+  "turn": "In this lesson's language, Europe's model of swan colour had a support of one value: white. No number of white swans could ever test that, because a model gives zero probability to anything outside its support and learns nothing until it is contradicted. Leaving a value out of the support is a stronger claim than calling it unlikely.",
+  "source": "Juvenal, Satires 6.165; G. Schilder, Voyage to the Great South Land: Willem de Vlamingh 1696–1697 (1985)."
+ },
+ {
+  "lesson": "mod-f2/05-indicator-variables-turn-events-into-arithmetic.html",
+  "after": "Indicator variables make counting easy",
+  "dateline": "United States · 1880–1890",
+  "title": "Holes in a card",
+  "body": [
+   "If you were a clerk in the Census Office in the 1880s, your job was to count America by hand. Each household's answers were copied onto tally sheets, and you made marks, man or woman, native or foreign born, column after column, for years. The census of 1880 took close to eight years to tabulate, and the population was growing so fast that the next count threatened to run into the one after.",
+   "Herman Hollerith, a young engineer who had worked on the 1880 census, had watched train conductors punch tickets to record a passenger's description. He applied the idea to people. Each person became a card. A hole in a given position meant yes, female, say, or born abroad; no hole meant no. His machine pressed pins against the card, and wherever a pin passed through a hole into a cup of mercury, it closed a circuit and moved a dial on by one.",
+   "The 1890 census used his machines, and a first count of the population came out within weeks. Hollerith's company later became part of IBM."
+  ],
+  "turn": "Every hole was an indicator variable: 1 if the person had the property, 0 if not. The dial did nothing but add them up, and the total was the count. That is exactly the move in this lesson: turn each yes-or-no into a 1 or a 0, and counting becomes adding.",
+  "source": "US Census Bureau, “The Hollerith Machine”; G. Austrian, Herman Hollerith: Forgotten Giant of Information Processing (1982)."
+ },
+ {
+  "lesson": "mod-f2/06-now-a-distribution-has-something-to-distribute-p.html",
+  "after": "A distribution is not a free-floating bell curve or table",
+  "dateline": "Breslau and London · 1687–1693",
+  "title": "The pastor's dangerous years",
+  "body": [
+   "Caspar Neumann was a Lutheran pastor in Breslau, now Wrocław in Poland, and he was tired of a superstition. Many of his congregation believed in “climacteric” years, ages such as 49 and 63, multiples of seven and nine, when a person was supposed to be in special danger of dying.",
+   "Neumann had access to what few people did: the parish registers of births and burials, with the age at death of everyone buried. For five years, from 1687 to 1691, he gathered them and tabulated how many people died at each age. The climacteric years showed no special peak. Deaths at 49 and 63 looked just like deaths at 48 and 62.",
+   "His tables reached the Royal Society in London, and Edmund Halley, the astronomer later famous for his comet, used them in 1693 to build one of the first proper life tables: out of a thousand babies, how many could be expected to reach each age."
+  ],
+  "turn": "Neumann's tables are a distribution in exactly the sense this lesson means: a defined quantity, age at death, and how the total is shared out across its possible values. Once the distribution is written down, claims about particular values, such as “63 is dangerous”, can be checked against it.",
+  "source": "E. Halley, “An Estimate of the Degrees of the Mortality of Mankind”, Philosophical Transactions 17 (1693)."
+ },
+ {
+  "lesson": "mod-f2/07-transformations-create-new-random-variables.html",
+  "after": "This matters constantly in statistics",
+  "dateline": "Brussels, 1830s · Minnesota, 1972",
+  "title": "Weight divided by height squared",
+  "body": [
+   "In the 1830s the Belgian astronomer Adolphe Quetelet, measuring men for his studies of the “average man”, noticed that among adults of normal build, weight grew roughly in proportion to the square of height rather than to height itself. So the quantity weight ÷ height² stayed about the same across short and tall people. He published it as a curiosity.",
+   "It sat in the literature for 140 years. In 1972 the American physiologist Ancel Keys, the man behind the wartime K-ration and the Minnesota starvation experiment, compared several ways of turning height and weight into a single measure of fatness. Quetelet's ratio did best, and Keys gave it the name it has had since: the body mass index.",
+   "Keys was clear that it suited studies of populations, not the diagnosis of individuals. Within a few decades it was printed on medical charts everywhere."
+  ],
+  "turn": "BMI is a transformation: take two random quantities, weight $W$ and height $H$, and define a new one, $W/H^2$. It has its own distribution, its own range of typical values and its own unusual cases, all inherited from $W$ and $H$ through the formula. That inheritance is what this lesson is about.",
+  "source": "A. Keys et al., “Indices of relative weight and obesity”, Journal of Chronic Diseases 25 (1972)."
+ },
+ {
+  "lesson": "mod-f2b/01-start-here.html",
+  "after": "The test is about the values the model allows, not about decimals",
+  "dateline": "Paris · 1889",
+  "title": "A chord chosen at random",
+  "body": [
+   "Draw a circle and an equilateral triangle inside it. Now pick a chord of the circle “at random”. What is the chance that the chord is longer than a side of the triangle?",
+   "Joseph Bertrand, permanent secretary of the French Academy of Sciences, posed the question in his textbook of 1889 and then gave three answers. Choose two random points on the circle and join them: the chance is 1/3. Choose a random radius and a random point along it, and draw the chord through that point at right angles: 1/2. Choose a random point anywhere inside the circle and draw the chord with that point as its midpoint: 1/4.",
+   "Each method is a perfectly reasonable way to choose a chord at random. They spread the chance across the possible chords differently, so they give different answers. Bertrand's point was that “at random”, on its own, does not define a probability."
+  ],
+  "turn": "This is the continuous version of the question this module opens with. When the possible values form a continuum, you cannot just give each one an equal share; you must say how the probability is spread along the scale. Bertrand's three answers are three different spreadings, and the rest of this module is about describing them precisely.",
+  "source": "J. Bertrand, Calcul des probabilités (1889), ch. 1."
+ },
+ {
+  "lesson": "mod-f2b/02-the-can-i-list-the-possible-values-test.html",
+  "after": "The notation on the spreadsheet does not decide",
+  "dateline": "Eugene, Oregon · June 2012",
+  "title": "11.068 seconds",
+  "body": [
+   "The women's 100 metres final at the US Olympic trials, 23 June 2012. Three places on the team for London. Allyson Felix and her training partner Jeneba Tarmoh cross the line almost together behind the two leaders. Tarmoh is announced in third. She takes a lap of honour.",
+   "Then the officials study the photo-finish images, frame by frame. They can find no difference. Both women are timed at 11.068 seconds, to the thousandth. The result becomes a dead heat for third.",
+   "USA Track & Field had no rule for this. Within days it wrote one: the athletes could choose a run-off or a coin toss. A run-off was scheduled for 2 July. Before it could be run, Tarmoh withdrew, and Felix took the place."
+  ],
+  "turn": "The time it takes to run 100 metres is continuous: there was surely some tiny difference between the two runners. But the recorded time can only take values on a grid of thousandths, so it is discrete, and two runners can land on exactly the same value. That is the trap in this lesson: what a variable can be and how it is written down are separate questions.",
+  "source": "Associated Press and NPR reports, 23 June to 2 July 2012."
+ },
+ {
+  "lesson": "mod-f2b/03-discrete-variables-exact-values-can-have-positiv.html",
+  "after": "The word mass is helpful",
+  "dateline": "Prussia · 1875–1894",
+  "title": "Kicked by a horse",
+  "body": [
+   "Ladislaus Bortkiewicz, a Russian-born statistician working in Germany, wanted to show how rare events behave when you count them. He found his data in the records of the Prussian army: the number of soldiers in each cavalry corps killed by a kick from a horse, year by year, over twenty years.",
+   "In the ten corps he used, that made 200 corps-years. In 109 of them nobody was killed by a horse. In 65, one man was. In 22, two. In 3, three. In one corps-year, four men died. There was never a year with five.",
+   "Bortkiewicz published the table in 1898, in a short book called The Law of Small Numbers, and showed that a simple formula predicted these frequencies almost exactly. The horses became the most famous example in the statistics of counts."
+  ],
+  "turn": "The number of deaths in a corps in a year is discrete, so each exact value carries its own visible share: 109 of 200 corps-years had exactly 0, so exactly 0 deserves a probability of about 0.55. Bars like these, one per value, are what a PMF draws.",
+  "source": "L. von Bortkiewicz, Das Gesetz der kleinen Zahlen (1898)."
+ },
+ {
+  "lesson": "mod-f2b/06-density-can-be-greater-than-1.html",
+  "after": "A density is probability per unit of the horizontal axis",
+  "dateline": "Portsmouth to Jamaica · 1761–1762",
+  "title": "Four locks on a watch",
+  "body": [
+   "John Harrison was a carpenter from Lincolnshire, largely self-taught, who spent most of his life building clocks that could keep time at sea, because a ship that knew the exact time at its home port could work out its longitude. In November 1761 his fourth timekeeper, a large silver watch known now as H4, sailed from Portsmouth aboard HMS Deptford, in the care of his son William.",
+   "To stop anyone tampering with it, the watch was kept in a box with four locks. The four keys were held by William, the captain, the captain's lieutenant and the governor of Jamaica, who was travelling on board, and all four had to be present each day to wind it.",
+   "When the ship reached Jamaica after 81 days, H4 was found to be just 5.1 seconds slow, an error of little more than a nautical mile in longitude. The Board of Longitude disputed the result and ordered a second trial, and Harrison spent years fighting for his reward."
+  ],
+  "turn": "H4's gain or loss each day was a random quantity squeezed into a range of small fractions of a second. Measure that quantity in seconds and its density has to be large: if the daily error is spread across a tenth of a second, the density averages 10 per second. Narrow precision, measured in big units, means density well above 1.",
+  "source": "Royal Museums Greenwich, “Longitude found: John Harrison”; D. Sobel, Longitude (1995)."
+ },
+ {
+  "lesson": "mod-f3/01-start-here.html",
+  "after": "move probability and watch centre/spread react",
+  "dateline": "Basel and Paris · 1760",
+  "title": "Three more years, on average",
+  "body": [
+   "In the eighteenth century smallpox killed or scarred a large share of every generation. There was a protection, inoculation: deliberately infecting a healthy person with a mild case, scraped from a sufferer. Most inoculated people became immune. A small number, perhaps one in two hundred, caught a full case and died.",
+   "In 1760 Daniel Bernoulli, from the great Swiss family of mathematicians, read a paper to the Academy of Sciences in Paris that tried to settle the matter with arithmetic. Using life tables, he estimated that if smallpox were removed as a cause of death, average life expectancy at birth would rise from about 26 years and 7 months to about 29 years and 9 months. Inoculation, he concluded, should be encouraged for everyone.",
+   "Jean d'Alembert replied that this missed what a parent actually faced. Three extra years on average, spread over an unknown future, is one thing; a one-in-two-hundred chance of losing a healthy child this month is another. Who would trade one for the other just because the average said so?"
+  ],
+  "turn": "Both men were right, and this module is the reason. Bernoulli computed a mean. D'Alembert was pointing at the spread: how the outcomes behind that mean are scattered, including the rare terrible one. A decision usually needs both numbers, and the demo above shows them moving separately.",
+  "source": "D. Bernoulli, “Essai d'une nouvelle analyse de la mortalité causée par la petite vérole” (read 1760, published 1766); J. d'Alembert, Opuscules mathématiques, vol. 2 (1761)."
+ },
+ {
+  "lesson": "mod-f3/05-variance-is-expected-squared-distance-from-the-m.html",
+  "after": "Two distributions with the same mean",
+  "dateline": "Cambridge and Harpenden · 1914–1920",
+  "title": "The astronomer and the young statistician",
+  "body": [
+   "In 1914 Arthur Eddington, already one of the most famous astronomers in Britain, wrote in a book on the motions of stars that astronomers should measure the scatter of their observations with the mean absolute deviation, the average distance from the mean, ignoring sign. It was simpler than squaring, he argued, and in practice it worked better.",
+   "Ronald Fisher, then a young and almost unknown statistician, thought this was wrong and set out to prove it. In a paper published in 1920 he compared the two measures for errors that follow the usual bell-shaped pattern. Estimated from the same data, the squared measure was more precise: to match it, the absolute-deviation method needed roughly 14% more observations.",
+   "Along the way Fisher noticed something deeper: for that error pattern, the sum of squared deviations captured everything the sample had to say about the spread. Nothing was left over. He would later build a whole theory on that idea, which he called sufficiency."
+  ],
+  "turn": "Eddington had a fair point: absolute distances are easier to explain, and they hold up better when there are wild outliers. But squared distances, the ones this lesson averages, fit the algebra of probability and use the data most efficiently when errors are well behaved. That is why variance became the standard.",
+  "source": "R. A. Fisher, “A mathematical examination of the methods of determining the accuracy of an observation”, Monthly Notices of the Royal Astronomical Society 80 (1920)."
+ },
+ {
+  "lesson": "mod-f3/07-the-computational-identity-for-variance.html",
+  "after": "This is not a different definition. It is the same quantity after algebraic expansion",
+  "dateline": "Dhahran, Saudi Arabia · 25 February 1991",
+  "title": "A third of a second",
+  "body": [
+   "The Patriot missile battery at Dhahran had been running without a restart for more than 100 hours. Its computer counted time in tenths of a second and stored numbers in 24 binary digits. One tenth has no exact binary form, so every tick of the clock carried a tiny rounding error, about a ten-millionth of a second.",
+   "Over 100 hours those ticks added up to about a third of a second. To track an incoming missile, the system predicted where it should appear next, and that prediction depended on the time. A Scud travels over 1,600 metres a second. A third of a second meant looking in the wrong place by more than half a kilometre.",
+   "That night a Scud came in, the Patriot looked where it should have been, saw nothing, and did not fire. The missile hit a barracks and killed 28 American soldiers. A software fix for the problem was already on its way and arrived the next day."
+  ],
+  "turn": "Nothing was wrong with the mathematics. The error came from how many digits a computer keeps. The computational identity above has the same weak spot: when $\\mathbb E[X^2]$ and $(\\mathbb E[X])^2$ are large and nearly equal, subtracting them can wipe out the digits that held the answer. On paper the two formulas are identical; in software, the definition's form is often the safer one.",
+  "source": "US General Accounting Office, Patriot Missile Defense: Software Problem Led to System Failure at Dhahran, Saudi Arabia, GAO/IMTEC-92-26 (1992)."
+ },
+ {
+  "lesson": "mod-f4/01-start-here.html",
+  "after": "Conditioning in one sentence",
+  "dateline": "New York · 1943",
+  "title": "The planes that came back",
+  "body": [
+   "If you were a bomber crewman in 1943, the aircraft that brought you home was often full of holes. Military staff studied that damage closely, to decide where to add armour. Armour is heavy, so it had to go where it would save the most planes.",
+   "The question reached the Statistical Research Group, a team of mathematicians working for the US military out of an apartment near Columbia University. One of them, Abraham Wald, who had fled Austria after the Nazi takeover in 1938, saw the flaw in the obvious approach. Every plane in the study had survived. The damage they showed was the damage a plane could take and still return. The planes hit somewhere else had not come back to be counted.",
+   "Wald's memoranda worked out how to estimate, from the survivors alone, how vulnerable each part of the aircraft was. The parts where returning planes showed few hits were the dangerous ones."
+  ],
+  "turn": "The engineers had been looking at a conditional distribution without knowing it: damage given that the plane returned. Conditioning keeps only the cases that match the evidence, which is exactly right when you mean to, and badly misleading when you forget the filter was there.",
+  "source": "A. Wald, “A Method of Estimating Plane Vulnerability Based on Damage of Survivors” (1943), reprinted by the Center for Naval Analyses (1980)."
+ },
+ {
+  "lesson": "mod-f4/02-joint-probability-a-complete-route-through-the-t.html",
+  "after": "A joint distribution describes combinations",
+  "dateline": "Stanford and Vancouver · 1983",
+  "title": "Linda",
+  "body": [
+   "Read this description, written in the early 1980s by the psychologists Amos Tversky and Daniel Kahneman: Linda is 31, single, outspoken and very bright. She studied philosophy. As a student she was deeply concerned with discrimination and social justice, and took part in anti-nuclear demonstrations.",
+   "Which is more probable? (a) Linda is a bank teller. (b) Linda is a bank teller and is active in the feminist movement.",
+   "In one version of their study, 85% of the people asked chose (b). Many had training in statistics. When the result was explained to them, some still felt (b) was right. The description fits a feminist so well that the longer story sounds more likely."
+  ],
+  "turn": "It cannot be. Every bank teller who is a feminist is also a bank teller, so the joint event (b) is a slice of the single event (a). In a joint table, the cell for “teller and feminist” can never hold more than the whole “teller” row. Tversky and Kahneman called the error the conjunction fallacy, and a joint distribution is the cure.",
+  "source": "A. Tversky and D. Kahneman, “Extensional versus intuitive reasoning: the conjunction fallacy in probability judgment”, Psychological Review 90 (1983)."
+ },
+ {
+  "lesson": "mod-f4/03-marginal-probability-add-every-route-that-gives.html",
+  "after": "Adding across both boxes for one fruit gives that fruit",
+  "dateline": "South London · 1854",
+  "title": "Which water company?",
+  "body": [
+   "In the cholera epidemic of 1854, two private companies piped water to the same streets of south London. The Southwark and Vauxhall Company drew its water from the Thames downstream of the city's sewer outlets. The Lambeth Company had recently moved its intake upstream, above them. Their pipes ran side by side; one house might take one company's water and its neighbour the other's.",
+   "The physician John Snow saw that this was an experiment nobody would dare to design. He went from door to door asking which company supplied each house where someone had died. Many tenants did not know, so he tested their water: the sewage-laden supply was saltier, and a drop of silver nitrate showed the difference.",
+   "His table for the first seven weeks of the epidemic showed 1,263 cholera deaths in 40,046 houses supplied by Southwark and Vauxhall, and 98 deaths in 26,107 houses supplied by Lambeth: a death rate per house more than eight times higher."
+  ],
+  "turn": "Add the two rows and you get the marginal: 1,361 deaths in 66,153 houses, the figure for the district as a whole. That total is correct and almost useless, because adding across the companies sums away the very variable that mattered. Marginals answer “how many altogether?”; keeping the joint table answers “where?”",
+  "source": "J. Snow, On the Mode of Communication of Cholera, 2nd ed. (1855), Table IX."
+ },
+ {
+  "lesson": "mod-f4/06-the-product-rule-comes-from-rearranging-the-cond.html",
+  "after": "Read it in two stages",
+  "dateline": "Reno and Lake Tahoe · 1961–1962",
+  "title": "The professor at the blackjack table",
+  "body": [
+   "Edward Thorp was a young mathematics instructor at MIT when he realised that blackjack is not like roulette. In roulette every spin starts afresh. In blackjack the cards already played are gone, so the odds on the next card change with every hand.",
+   "He worked out, on an early computer, how much the player's edge shifted as particular cards left the deck. When many low cards had been played, the remaining deck was rich in tens and aces, which favour the player. Thorp's rule was simple: keep a running count, bet small most of the time and bet big when the count says the deck has turned in your favour.",
+   "Backed with \\$10,000 from a wealthy gambler, he tested the system in the casinos of Reno and Lake Tahoe and came out ahead. His book Beat the Dealer (1962) became a bestseller, and casinos responded by dealing from several decks shuffled together and reshuffling more often."
+  ],
+  "turn": "Card counting is the product rule in practice. The chance that the next two cards are both tens is the chance the first is a ten, times the chance the second is a ten given the first was. With one deck that is $\\tfrac{16}{52}\\times\\tfrac{15}{51}$, not $\\left(\\tfrac{16}{52}\\right)^2$: the second factor is conditional, and the condition is what Thorp was tracking.",
+  "source": "E. O. Thorp, Beat the Dealer (1962); E. O. Thorp, A Man for All Markets (2017)."
+ },
+ {
+  "lesson": "mod-bernoulli/01-start-here.html",
+  "after": "We usually code the outcome as 1 for the result we are counting",
+  "dateline": "Naples · 5 June 1968",
+  "title": "Tails, in the dressing room",
+  "body": [
+   "Italy and the Soviet Union had played 120 minutes of a European Championship semi-final in Naples without a goal. There were no penalty shoot-outs yet. The rules said a tied semi-final was settled by tossing a coin.",
+   "So while the crowd waited in the stadium, the two captains, Giacinto Facchetti of Italy and Albert Shesternyov of the Soviet Union, went down to the dressing rooms with the referee. Facchetti later remembered the referee producing an old coin, and himself calling tails. It came down tails, and Italy were through.",
+   "Italy went on to win the final and the championship. Within a few years football replaced the coin toss with the penalty shoot-out."
+  ],
+  "turn": "One toss, two possible results, and a whole tournament hanging on which one came up: this is the smallest random experiment there is. Code “Italy goes through” as 1 and “the Soviet Union goes through” as 0, and the toss is a single Bernoulli trial with $\\mu$ close to 0.5.",
+  "source": "UEFA, “Coin toss takes Italy to EURO 1968 final after USSR stalemate”; G. Facchetti's recollections, quoted by UEFA."
+ },
+ {
+  "lesson": "mod-bernoulli/05-mean-and-variance.html",
+  "after": "The average of many 0/1 observations is exactly the fraction of 1s",
+  "dateline": "New York · October 1936",
+  "title": "Two million ballots",
+  "body": [
+   "LANDON, 1,293,669; ROOSEVELT, 972,897. So read the cover of the Literary Digest on 31 October 1936. The magazine had mailed some ten million mock ballots, drawn largely from telephone directories and car registrations, and nearly 2.4 million came back. It forecast that the Republican Alf Landon would take 57% of the vote and win the presidency.",
+   "A young pollster named George Gallup, using a far smaller sample chosen to reflect the whole electorate, said Roosevelt would win. He had even predicted, months in advance, roughly what the Digest's own poll would show, and why it would be wrong.",
+   "On election day Roosevelt took about 61% of the popular vote and every state but two. The Digest, which had called several earlier elections correctly, never recovered its reputation and closed within two years."
+  ],
+  "turn": "Each returned ballot was a 0/1 observation, and the Digest's forecast was simply the fraction of 1s, exactly the Bernoulli mean this lesson derives. Two million observations made that fraction very stable. It was stable around the wrong $\\mu$, because the people who answered were not a fair draw from the voters. A precise average of the wrong group is still wrong.",
+  "source": "P. Squire, “Why the 1936 Literary Digest Poll Failed”, Public Opinion Quarterly 52 (1988)."
+ },
+ {
+  "lesson": "mod-bernoulli/07-from-probability-to-likelihood-now-is-the-unknow.html",
+  "after": "That extreme answer is mathematically correct but illustrates why one data point is weak evidence",
+  "dateline": "Siedlce, Poland · January 2002",
+  "title": "King Albert's head",
+  "body": [
+   "A few days after euro coins went into circulation, two Polish statisticians, Tomasz Gliszczyński and Wacław Zawadowski, had their students spin a Belgian one-euro coin on a table 250 times. King Albert II's head came up 140 times.",
+   "The story spread quickly across Europe. Newspapers asked whether the Belgian euro was unfair, and some suggested its two faces might differ slightly in weight. Statisticians who looked at the numbers were calmer. A perfectly fair coin produces a result at least as lopsided as 140 out of 250 more than 6% of the time. New Scientist spun Belgian euros in its own Brussels office and got slightly more tails than heads."
+  ],
+  "turn": "Here the data were fixed, 140 heads in 250 spins, and the open question was $\\mu$. Treat the Bernoulli formula as a function of $\\mu$ and it peaks at $140/250=0.56$. But the curve is broad: 0.5 is not far down it. The likelihood tells you which values fit best and, by its width, how much better they fit, which here was not much.",
+  "source": "Reuters and New Scientist reports, January 2002."
+ },
+ {
+  "lesson": "mod-bernoulli/08-many-bernoulli-observations-lead-naturally-to-th.html",
+  "after": "for independent observations, multiply the Bernoulli likelihood contribution from every data point",
+  "dateline": "St Petersburg · January 1913",
+  "title": "Twenty thousand letters of Pushkin",
+  "body": [
+   "Andrey Markov was a famously combative mathematician, and in 1913 he was in the middle of a quarrel. A rival in Moscow had claimed that the law of averages needed independent events: without independence, he suggested, long-run averages need not settle down. Markov thought this was wrong, and he decided to prove it with poetry.",
+   "He took the first 20,000 letters of Pushkin's verse novel Eugene Onegin and went through them by hand, marking each as a vowel or a consonant. Overall, 43% were vowels. But letters are not independent. After a vowel, the next letter was a vowel only about 13% of the time; after a consonant, about 66%. Russian, like any language, alternates.",
+   "Even so, the share of vowels in long stretches settled steadily near 43%. Markov had introduced these chains of dependent trials a few years earlier; the Onegin count was their first test on real data. Markov chains now run inside everything from search engines to weather models."
+  ],
+  "turn": "Multiplying one Bernoulli factor per observation, as this formula does, is only correct when the observations are independent. Markov's letters are a clear case where they are not: whether one letter is a vowel changes the chances for the next. Before you multiply, ask whether each outcome really carries no information about the others.",
+  "source": "A. A. Markov, “An Example of Statistical Investigation of the Text Eugene Onegin” (1913; English translation, Science in Context 19, 2006)."
+ },
+ {
+  "lesson": "mod-binomial/01-start-here.html",
+  "after": "A row of the same light switch, flipped independently",
+  "dateline": "Boston · 1868",
+  "title": "Thirty downstrokes",
+  "body": [
+   "When Sylvia Ann Howland, a whaling heiress of New Bedford, died in 1865, her niece Hetty Robinson produced a second page to the will that left her almost the entire estate. The executors said the signature on it was traced from a genuine one, and the case went to court.",
+   "The defence called two mathematicians from Harvard, Benjamin Peirce and his son Charles. Charles had compared 42 of Sylvia Howland's undisputed signatures, two at a time, 861 pairs in all. Each signature had 30 downstrokes, and when two genuine signatures were laid one over the other, about one downstroke in five lined up exactly. On the disputed page, all 30 coincided with a genuine signature.",
+   "Benjamin Peirce treated each downstroke as an independent trial with a one-in-five chance of matching, so that all thirty would match with probability one in five multiplied by itself thirty times. He told the court that such a coincidence would come about once in 2,666 millions of millions of millions. The case was decided on other grounds. Hetty Robinson, later Hetty Green, became the richest woman in America anyway."
+  ],
+  "turn": "Peirce's model was the one this module builds: a fixed number of trials, each with the same success chance, independent of the others, and a count of the successes. Thirty successes out of thirty was the far tail of that count. Whether the downstrokes really were independent was, of course, the weak point.",
+  "source": "P. Meier and S. Zabell, “Benjamin Peirce and the Howland Will”, Journal of the American Statistical Association 75 (1980)."
+ },
+ {
+  "lesson": "mod-binomial/02-factorial-comes-from-repeated-counting-choices.html",
+  "after": "If four distinct people line up",
+  "dateline": "Norwich · 2 May 1715",
+  "title": "Five thousand and forty changes",
+  "body": [
+   "Stand in the ringing chamber of an English church tower and you will see a circle of people, each holding a rope to one bell. They do not play tunes. They ring the bells in order, one-two-three-four-five-six-seven, then swap neighbours to produce a new order, then another, a pattern called a change. The art, known as change ringing, is to run through as many different orders as possible without repeating one.",
+   "In 1677 Fabian Stedman, a printer from Cambridge, published Campanalogia, a book on how to generate every possible order of the bells by a system of swaps. With seven bells there are 7 × 6 × 5 × 4 × 3 × 2 × 1 = 5,040 orders. Ringing all of them without a single repeat takes about three hours of unbroken concentration.",
+   "On 2 May 1715 the ringers of St Peter Mancroft in Norwich did it: the first full peal of 5,040 changes known to have been rung true. Ringers still call a performance of 5,000 or more changes a peal."
+  ],
+  "turn": "The ringers' arithmetic is this lesson's: seven choices for which bell sounds first, six for the second, and so on down to one. Seven bells give 5,040 orders; eight would give 40,320, which takes most of a day. Factorials grow fast enough to tire out a church tower.",
+  "source": "F. Stedman, Campanalogia (1677); Central Council of Church Bell Ringers, peal records."
+ },
+ {
+  "lesson": "mod-binomial/03-n-choose-m-counts-positions-for-the-successes.html",
+  "after": "The formula reproduces that count",
+  "dateline": "Rothamsted, Hertfordshire · 1920s",
+  "title": "Milk first",
+  "body": [
+   "At an afternoon tea at the Rothamsted agricultural research station, the statistician Ronald Fisher drew a cup of tea for a colleague, the algae scientist Muriel Bristol. She declined it. She preferred milk poured into the cup first, she said, and could taste the difference.",
+   "Fisher doubted it, and a colleague, William Roach, suggested testing her on the spot. Years later Fisher turned the scene into the opening example of his book The Design of Experiments (1935). Make eight cups, four with milk first and four with tea first, and present them in random order. She knows there are four of each and must pick out the four milk-first cups.",
+   "Why eight cups and not two? Because there are 70 ways to choose 4 cups from 8, so a person merely guessing would pick exactly the right four only once in 70 tries. Fewer cups make lucky guessing too easy. According to Roach, who later married her, Muriel Bristol got every cup right."
+  ],
+  "turn": "Fisher's 70 is the number in this lesson: 8 choose 4, the count of ways to place four marked items among eight positions. The count is not a probability yet. It becomes one when each of the 70 choices is equally likely, which is what a guesser's choices would be.",
+  "source": "R. A. Fisher, The Design of Experiments (1935), ch. 2; J. Fisher Box, R. A. Fisher: The Life of a Scientist (1978)."
+ },
+ {
+  "lesson": "mod-binomial/05-put-the-pieces-together-the-full-binomial-formul.html",
+  "after": "number of qualifying sequences times the probability of one such sequence",
+  "dateline": "London · 1894–1900",
+  "title": "Twenty-six thousand throws",
+  "body": [
+   "Walter Weldon was a zoologist who wanted to see whether chance behaved as the textbooks said. So he had twelve dice thrown together 26,306 times, and after each throw recorded how many of the twelve showed a 5 or a 6. He sent the results to Francis Galton in a letter in February 1894.",
+   "For a fair die, a 5 or a 6 has probability 1/3, so the number of fives and sixes among twelve dice should follow the Binomial distribution with $N=12$ and $\\mu=1/3$. Weldon's counts were close, but not quite close enough. High counts came up a little too often.",
+   "In 1900 Karl Pearson used Weldon's dice as a test case for a new method of measuring how far data stray from a model, now called the chi-squared test. The verdict: the dice were very probably biased. Across all the throws, a 5 or 6 came up about 33.8% of the time instead of 33.3%, probably because the pips were drilled out of the faces and made the 5 and 6 sides slightly lighter."
+  ],
+  "turn": "Weldon's tally is a direct test of the formula above. For each count $m$ from 0 to 12, the Binomial PMF predicts what share of the 26,306 throws should land there, and the predictions can be laid against the data bar by bar. The mismatch was small, and with that many throws even a small mismatch was enough to show.",
+  "source": "K. Pearson, “On the criterion that a given system of deviations…”, Philosophical Magazine 50 (1900); Weldon to Galton, 2 February 1894."
+ },
+ {
+  "lesson": "mod-binomial/07-at-least-at-most-problems-are-sums-unless-a-comp.html",
+  "after": "refer to several mutually exclusive counts",
+  "dateline": "London and Cambridge · November–December 1693",
+  "title": "Mr Pepys asks Mr Newton",
+  "body": [
+   "Samuel Pepys, the diarist and former naval administrator, wrote to Isaac Newton in November 1693 with a question that a schoolmaster friend had put to him. Three men throw dice. A must throw at least one six with 6 dice. B must throw at least two sixes with 12 dice. C must throw at least three sixes with 18 dice. Who has the best chance?",
+   "Pepys's instinct, and most people's, was that C had the advantage, or that all three were the same, since each needs one six per six dice. Newton replied that A had the best chance and C the worst. Pepys was not satisfied, wrote back, and Newton sent a fuller explanation with the calculation laid out.",
+   "The exact chances are about 66.5% for A, 61.9% for B and 59.7% for C. Each extra six demanded costs a little more than the extra dice give back."
+  ],
+  "turn": "Each of the three is an “at least” question. For A the complement is quickest: one minus the chance of no sixes at all, $1-(5/6)^6$. For C you need the chance of 0, 1 or 2 sixes among 18 dice, three Binomial terms, and then subtract from 1. That is exactly the choice this lesson is about.",
+  "source": "Letters of Pepys and Newton, November–December 1693; S. M. Stigler, “Isaac Newton as a Probabilist”, Statistical Science 21 (2006)."
+ },
+ {
+  "lesson": "mod-binomial/09-mean-and-variance-from-the-bernoulli-building-bl.html",
+  "after": "Planning around expected variation",
+  "dateline": "Evart, Michigan · 2003–2012",
+  "title": "The kitchen-table lottery",
+  "body": [
+   "Jerry Selbee had a maths degree and had spent years running a convenience store in a small town in Michigan. In 2003, in retirement, he read the rules of a new state lottery game called Winfall and noticed something odd. When the jackpot grew past a set amount without a winner, it “rolled down”: the money was paid out to players who had matched fewer numbers.",
+   "He worked through it at his kitchen table. In a roll-down week, the average payout on a ticket was more than the ticket cost. A single ticket was still almost certain to lose. But a ticket is a trial with a known chance of each prize, and a lot of tickets add up.",
+   "Jerry and his wife Marge started buying tickets by the hundred thousand in roll-down weeks, first in Michigan and then in Massachusetts, which ran a similar game. Over nine years their group collected about \\$26 million in prizes, comfortably more than it spent. A state inspector general's report in 2012 found that what they had done was legal."
+  ],
+  "turn": "With $N$ tickets each winning with chance $\\mu$, the number of winners has mean $N\\mu$ and spread $\\sqrt{N\\mu(1-\\mu)}$. The mean grows like $N$ while the spread grows only like $\\sqrt N$, so with hundreds of thousands of tickets the total settled close to its average. That gap between $N$ and $\\sqrt N$ is what turned a losing ticket into a winning business.",
+  "source": "J. Fagone, “Jerry and Marge Go Large”, HuffPost Highline (2018); Massachusetts Inspector General, report on Cash WinFall (2012)."
+ },
+ {
+  "lesson": "mod-binomial/10-what-if-the-success-probability-is-unknown.html",
+  "after": "but the likelihood derivation proves why it is the optimiser",
+  "dateline": "United States · 1954–1955",
+  "title": "The Polio Pioneers",
+  "body": [
+   "If you were a second-grader in many American towns in the spring of 1954, you lined up at school for an injection and went home with a card naming you a Polio Pioneer. Nobody in the room knew whether your syringe held Jonas Salk's new vaccine or a salt-water placebo. Only a code number recorded it.",
+   "The trial, run by Thomas Francis of the University of Michigan, was the largest medical experiment the country had seen. In the placebo-controlled areas, 200,745 children received the vaccine and 201,229 received the placebo. Over the following polio season, 33 vaccinated children developed paralytic polio, against 115 in the placebo group.",
+   "On 12 April 1955 Francis announced the results in Ann Arbor: the vaccine worked. Church bells rang in some towns."
+  ],
+  "turn": "Each group gives a Binomial count with an unknown success probability, and the estimate is the observed fraction: about 16 cases per 100,000 vaccinated children and 57 per 100,000 on placebo. The cases were so rare that only an enormous $N$ could tell those two small values of $\\mu$ apart.",
+  "source": "T. Francis Jr et al., “An Evaluation of the 1954 Poliomyelitis Vaccine Trials”, American Journal of Public Health 45 (1955)."
+ },
+ {
+  "lesson": "mod-binomial/11-reading-comparison-charts-how-and-n-each-reshape.html",
+  "after": "Two facts do most of the work in reading charts like these",
+  "dateline": "Atlanta and Washington, D.C. · 1973–1978",
+  "title": "How small can a jury be?",
+  "body": [
+   "In 1973 Claude Ballew, the manager of an adult cinema in Atlanta, was charged with showing an obscene film. Georgia law allowed misdemeanour cases to be tried by a jury of five, and a five-person jury convicted him. He appealed all the way to the US Supreme Court, arguing that five was too few.",
+   "The Court had already accepted juries of six in 1970. In Ballew v. Georgia (1978), Justice Harry Blackmun's opinion drew on research about small groups and on simple probability. A smaller jury is less likely to include members of minority groups, more likely to reach an error, and its verdicts vary more from one jury to the next. The Court held that five was below the constitutional minimum.",
+   "Not every justice welcomed the arithmetic. One separate opinion complained of “numerology derived from statistical studies”."
+  ],
+  "turn": "Suppose 10% of the people who could be called for jury service belong to some group. The chance that a randomly drawn jury contains none of them is $0.9^N$: about 0.28 for twelve jurors, but 0.53 for six and 0.59 for five. Changing $N$ reshapes the whole distribution of the count, and the tail that matters here, zero, swells as $N$ shrinks.",
+  "source": "Ballew v. Georgia, 435 U.S. 223 (1978)."
+ },
+ {
+  "lesson": "mod-beta/01-start-here.html",
+  "after": "Real problems are rarely that convenient",
+  "dateline": "Chicago · December 2007",
+  "title": "Learn more",
+  "body": [
+   "In December 2007 Dan Siroker took leave from Google to join Barack Obama's presidential campaign, and his first project was the campaign's home page. Visitors saw a large image and a red button asking for an email address. Every address mattered: supporters on the list later volunteered and donated.",
+   "Siroker's team ran an experiment. They tried four button labels and six images or videos, 24 combinations in all, and showed each visitor one at random. Over the test, about 310,000 people saw the page, roughly 13,000 per version. The original version signed up 8.26% of its visitors. The best, a family photograph with a button reading “Learn more”, signed up 11.6%.",
+   "By the campaign's own later estimate, the winning page brought in about 2.9 million more email addresses over the campaign, and with them some \\$60 million in donations."
+  ],
+  "turn": "Behind each version of the page was an unknown sign-up probability $\\mu$, and 13,000 visitors gave only an estimate of it. Was 11.6% really better than 10.9%, or just luckier? To answer that you need a distribution over $\\mu$ itself, wide when visitors are few and narrowing as they arrive. That distribution is what this module builds.",
+  "source": "D. Siroker, “How Obama Raised \\$60 Million by Running a Simple Experiment” (2010)."
+ },
+ {
+  "lesson": "mod-beta/02-there-are-now-two-layers-of-uncertainty.html",
+  "after": "Do not mix the two random objects",
+  "dateline": "Amsterdam · 2022–2023",
+  "title": "350,757 coin tosses",
+  "body": [
+   "In 2007 the statistician Persi Diaconis and two colleagues published a physical model of coin tossing. A flipped coin precesses, wobbling as it spins, and the model predicted that it should land on the side it started on slightly more often than half the time: about 51%.",
+   "Nobody had tested it properly, so František Bartoš, then a doctoral student at the University of Amsterdam, organised a test. He and 47 other volunteers spent many hours flipping coins of 46 different currencies, recording which side faced up before each toss and which side landed up, and filming the sessions. They made 350,757 tosses.",
+   "Same-side landings came out at 50.8%, with a plausible range from about 50.6% to 50.9%. The bias varied a lot between flippers: some were close to fair and a few were well above 51%. Heads and tails overall were exactly balanced."
+  ],
+  "turn": "This is the two-layer picture of this lesson. Each toss is a Bernoulli outcome, 0 or 1. The probability behind it is itself uncertain, a value near 0.508 that the data pin down only to a range, and that differs from one person's thumb to another's. One layer is about outcomes, the other about the probability that generates them.",
+  "source": "F. Bartoš et al., “Fair Coins Tend to Land on the Same Side They Started: Evidence from 350,757 Flips” (2023; Journal of the American Statistical Association, 2025)."
+ },
+ {
+  "lesson": "mod-beta/06-a-useful-intuition-for-a-and-b-evidence-weights.html",
+  "after": "A scoreboard that starts with imagined games",
+  "dateline": "Pittsburgh and Stanford · 1970–1975",
+  "title": "Clemente's first 45 at-bats",
+  "body": [
+   "By late April 1970, Roberto Clemente of the Pittsburgh Pirates had come to bat 45 times and made 18 hits, an average of .400. Nobody seriously expected him to hit .400 for the season. But why not, if that was the data?",
+   "Two statisticians, Bradley Efron and Carl Morris, used the start of that season to test an idea. They took Clemente and 17 other players who had all batted exactly 45 times and asked how best to predict each man's average for the rest of the season. Their method pulled every player's early average part of the way toward the average of the whole group. Clemente's .400 was pulled down a long way, and so was the group's lowest.",
+   "For the rest of the season, the pulled-in predictions beat the players' own early averages for most of the players, and by a wide margin overall. Clemente kept hitting very well, but nowhere near .400."
+  ],
+  "turn": "Pulling toward the group average is what a Beta prior does with its evidence weights. A prior worth around two hundred at-bats, centred on a typical average, barely moves when 45 real at-bats are added: the data shift it, but they do not take over. How many imagined games the scoreboard starts with decides how far 45 real ones can move it.",
+  "source": "B. Efron and C. Morris, “Data Analysis Using Stein's Estimator and its Generalizations”, Journal of the American Statistical Association 70 (1975)."
+ },
+ {
+  "lesson": "mod-beta/08-posterior-variance-quantifies-how-much-uncertain.html",
+  "after": "The observed rate is 70% every time",
+  "dateline": "Seattle and Pennsylvania · 2000s",
+  "title": "The trouble with small schools",
+  "body": [
+   "In the late 1990s, people looking at school test results noticed that small schools were heavily over-represented among the very best. The finding helped launch an expensive reform. The Bill & Melinda Gates Foundation, among others, put large sums into breaking big high schools into smaller ones; by one count its grants for the effort came to about \\$1.7 billion.",
+   "The statistician Howard Wainer and a colleague looked again, using test results from schools in Pennsylvania. Small schools were indeed over-represented among the top 50. They were also over-represented among the bottom 50. A small school averages over fewer pupils, so its average jumps around more from year to year, and it lands at both extremes more often than a large school does.",
+   "In a 2007 article Wainer called the formula behind this “the most dangerous equation”, because of what ignoring it costs. The Gates Foundation later acknowledged that its small-schools investments had mostly not improved achievement."
+  ],
+  "turn": "The posterior SD in the table above shrinks roughly like $1/\\sqrt N$, and so does the variability of any average. A school with 30 pupils taking a test is a small $N$; extreme results there say less about the school than the same result from 300. Variance tells you how much an extreme number deserves to be believed.",
+  "source": "H. Wainer, “The Most Dangerous Equation”, American Scientist 95 (2007)."
+ },
+ {
+  "lesson": "mod-beta/10-map-mle-and-posterior-mean-answer-subtly-differe.html",
+  "after": "Three summaries of one hill",
+  "dateline": "London and Washington · 1941–1945",
+  "title": "Counting tanks by their serial numbers",
+  "body": [
+   "The Allies badly wanted to know how many tanks Germany was building. Intelligence reports, built from spies, aerial photographs and interrogations, put production at well over a thousand a month.",
+   "Statisticians in Britain and the United States tried a different source: the serial numbers stamped on captured and destroyed German tanks, and even on their gearboxes and wheels. Numbers ran in sequence. If the highest serial number seen in a sample is $m$, the factory has made at least $m$, and the gaps between the numbers seen suggest how many more there are likely to be.",
+   "After the war the German records were checked. For August 1942, intelligence had estimated 1,550 tanks a month. The statistical estimate was 327. The true figure was 342."
+  ],
+  "turn": "The largest serial number seen is the maximum-likelihood estimate of the total, and it is always too low, since you are unlikely to have seen the very last tank built. The statisticians' estimate added an allowance for the unseen gap above $m$. As in this lesson, two sensible summaries of the same data answer slightly different questions and give different numbers.",
+  "source": "R. Ruggles and H. Brodie, “An Empirical Approach to Economic Intelligence in World War II”, Journal of the American Statistical Association 42 (1947)."
+ },
+ {
+  "lesson": "mod-multinomial/01-start-here.html",
+  "after": "A weighted, many-sided die",
+  "dateline": "Monte Carlo · late nineteenth century",
+  "title": "The clerks at the roulette tables",
+  "body": [
+   "As the story is usually told, Joseph Jagger was an engineer from the mill towns of Yorkshire, a man who knew that machines are never perfect. Spindles wobble; bearings wear unevenly. A roulette wheel, he reasoned, was a machine like any other.",
+   "He travelled to the casino at Monte Carlo and hired clerks to sit at the six roulette tables and write down every number that came up. After days of recording, the tallies for five wheels looked unremarkable. On the sixth, a handful of numbers had come up noticeably more often than their 1 in 37 share.",
+   "Jagger bet on those numbers and, by most accounts, won a fortune before the casino worked out what was happening and began moving its wheels between tables. Accounts differ on the date and the sum, but the method is the part everyone agrees on."
+  ],
+  "turn": "A roulette spin is one trial with 37 categories, and the clerks' tally was a count vector, one count per number. A fair wheel gives each category probability 1/37. Jagger's question was whether the counts fitted that vector or some other one, and that is a Multinomial question.",
+  "source": "A. Fletcher, From the Mill to Monte Carlo: How a Yorkshire Engineer Broke the Bank (2018)."
+ },
+ {
+  "lesson": "mod-multinomial/03-start-with-one-trial-the-categorical-distributio.html",
+  "after": "For a three-class classifier the outcomes might be cat, dog, bird",
+  "dateline": "Washington, 1881 · Schenectady, 1938",
+  "title": "The dirty first pages",
+  "body": [
+   "Before calculators, anyone who needed a logarithm looked it up in a printed book of tables. The astronomer Simon Newcomb noticed in 1881 that the library's copies were filthy at the front and clean at the back. The pages for numbers beginning with 1 had been thumbed far more than those for numbers beginning with 8 or 9.",
+   "Newcomb concluded that in the numbers people actually work with, the first digit is not equally likely to be anything from 1 to 9. He worked out the shares and published a two-page note. It was forgotten.",
+   "In 1938 Frank Benford, a physicist at General Electric, noticed the same thing and checked it on 20,229 numbers: river areas, populations, physical constants, street addresses. About 30% began with 1, about 18% with 2, and under 5% with 9. The pattern now carries Benford's name and is used to flag invented figures in tax returns and accounts, since people making up numbers tend to spread first digits too evenly."
+  ],
+  "turn": "The first digit of a number is one Categorical trial with nine categories. Benford's law is a particular probability vector for it, $(0.301, 0.176, \\ldots, 0.046)$, adding to 1 and far from uniform. Choosing the vector is the modelling decision; the Categorical form stays the same.",
+  "source": "S. Newcomb, “Note on the Frequency of Use of the Different Digits in Natural Numbers”, American Journal of Mathematics 4 (1881); F. Benford, “The Law of Anomalous Numbers”, Proceedings of the American Philosophical Society 78 (1938)."
+ },
+ {
+  "lesson": "mod-multinomial/06-repeat-the-categorical-trial-n-times-and-keep-on.html",
+  "after": "records only totals",
+  "dateline": "Chartley Hall, Staffordshire · 1586",
+  "title": "Letters in a beer barrel",
+  "body": [
+   "Mary, Queen of Scots, had been a prisoner in England for eighteen years when, in 1586, a secret channel opened to her. Her letters were smuggled in and out of Chartley Hall in a waterproof case inside the bung of a beer barrel. She wrote in cipher, each letter of the alphabet replaced by a symbol, with extra symbols for common words.",
+   "She did not know that the channel had been set up by Queen Elizabeth's spymaster, Francis Walsingham. Every letter was copied before it reached her. Walsingham's cipher expert, Thomas Phelippes, broke the code in the oldest way there is: he counted how often each symbol appeared. In English, e is the most common letter, then t and a, and the most common symbols gave themselves away.",
+   "When Mary replied to Anthony Babington's plan to free her and kill Elizabeth, Phelippes read her answer within days, and is said to have drawn a small gallows on the copy he passed on. Mary was tried and executed in February 1587."
+  ],
+  "turn": "Phelippes threw away the order of the symbols and kept only how many times each appeared, a count vector. For a long enough letter those counts are stable enough to match against the known letter frequencies of English. Keeping only the counts is exactly the step this lesson takes, and it is enough to read a queen's mail.",
+  "source": "J. Guy, My Heart Is My Own: The Life of Mary Queen of Scots (2004); S. Singh, The Code Book (1999), ch. 1."
+ },
+ {
+  "lesson": "mod-multinomial/07-derive-the-multinomial-coefficient-by-undoing-ov.html",
+  "after": "Anagrams of BANANA",
+  "dateline": "Padua and Prague · 1610",
+  "title": "Galileo's scrambled letters",
+  "body": [
+   "In the summer of 1610 Galileo saw something odd through his telescope: Saturn seemed to have two smaller companions, one on each side. He wanted credit for the discovery but was not ready to publish, so he did what scientists of his day did. He sent a string of scrambled letters to colleagues, including Johannes Kepler: smaismrmilmepoetaleumibunenugttauiras.",
+   "Kepler spent a long time on it and arrived at a Latin sentence that seemed to announce two moons of Mars. Galileo then revealed the real message: Altissimum planetam tergeminum observavi, “I have observed the highest planet threefold.” Kepler had been wrong, though Mars does have two moons, found in 1877.",
+   "Galileo's own reading was wrong too. What he had seen, with a telescope too weak to show it clearly, were Saturn's rings."
+  ],
+  "turn": "An anagram is safe only if the letters can be rearranged in a huge number of ways. Galileo's 37 letters include repeats, several a's, i's, m's and so on, and the number of distinct arrangements is 37! divided by the factorial of each letter's count: the Multinomial coefficient. It is so large that Kepler could only guess, which is what made the scramble a seal.",
+  "source": "A. Van Helden, “Saturn and his Anses”, Journal for the History of Astronomy 5 (1974); J. Kepler, Dioptrice (1611), preface."
+ },
+ {
+  "lesson": "mod-multinomial/08-assemble-the-multinomial-pmf.html",
+  "after": "and the Multinomial is the Binomial, because the second count is forced by the first",
+  "dateline": "Cambridge and Stuttgart · 1908",
+  "title": "A problem passed on at cricket",
+  "body": [
+   "In 1908 the geneticist Reginald Punnett was stuck. At one of his talks, the statistician Udny Yule had raised an objection: if a trait is dominant, why does it not spread until three-quarters of the population show it? Punnett felt the argument was wrong but could not say why.",
+   "He took the problem to G. H. Hardy, a pure mathematician who regularly played cricket with him. Hardy disliked applied mathematics, but the question took him only a short time. If a fraction $p$ of gene copies in a population are of one type and $q=1-p$ of the other, and partners pair at random, the three genotypes appear in proportions $p^2$, $2pq$ and $q^2$, and those proportions stay the same in every later generation. Nothing pushes a dominant trait towards three-quarters.",
+   "Hardy's short letter in the journal Science opens with an apology for intruding on a subject he knew little about. That same year, the German physician Wilhelm Weinberg had independently reached the same result. The rule is now called the Hardy–Weinberg principle."
+  ],
+  "turn": "Sample $N$ people from such a population and count the three genotypes. The counts follow a Multinomial distribution with probability vector $(p^2, 2pq, q^2)$, assembled exactly as in this lesson. Geneticists still check real counts against it to see whether a population is mating at random.",
+  "source": "G. H. Hardy, “Mendelian Proportions in a Mixed Population”, Science 28 (1908); R. C. Punnett's recollection, in J. F. Crow, Genetics 119 (1988)."
+ },
+ {
+  "lesson": "mod-dirichlet/09-posterior-predictive-probabilities-are-smoothed.html",
+  "after": "A restaurant that has never sold fish",
+  "dateline": "Cambridge, Massachusetts · August 2002",
+  "title": "A plan for spam",
+  "body": [
+   "By 2002 junk email was swamping inboxes, and the filters of the day worked by hand-written rules: block messages that mention certain words or come from certain places. Spammers simply changed their wording.",
+   "Paul Graham, a programmer and essayist, published an essay called “A Plan for Spam” that took a different approach. Collect a pile of spam and a pile of good mail. For every word, count how often it appears in each. A new message gets a score from the words in it: “click” and “free” push towards spam, words from your own projects and friends push the other way. In his own mail, he reported, the filter caught over 99.5% of spam with almost no false alarms.",
+   "One detail mattered more than it looked. Some words in a new message have never been seen before, and their raw count in both piles is zero. Graham gave such words a fixed, slightly-innocent score rather than letting a zero decide anything."
+  ],
+  "turn": "That fixed score is a hand-made version of this lesson's smoothing. A zero count should not mean zero probability; adding prior pseudo-counts gives every word, seen or unseen, a sensible share. Spam filters soon moved to exactly the Dirichlet-style smoothed counts shown above.",
+  "source": "P. Graham, “A Plan for Spam” (August 2002)."
+ },
+ {
+  "lesson": "mod-gaussian/10-learning-and-from-data.html",
+  "after": "an elegant way to update the fitted mean",
+  "dateline": "Annapolis, Maryland · 1879",
+  "title": "A hundred measurements of light",
+  "body": [
+   "Albert Michelson's family had emigrated from Prussian Poland when he was a small child and settled in the gold-rush towns of California and Nevada. At sixteen he wanted to go to the Naval Academy, failed to get a place, and travelled to Washington to ask President Ulysses Grant for one himself. Grant found him an appointment.",
+   "By 1879 he was an instructor at the Academy, and he set out to measure the speed of light. Light from a source bounced off a rapidly spinning mirror, travelled to a fixed mirror about 600 metres away and came back; in that time the spinning mirror had turned slightly, and the tiny shift in the returning beam gave the speed.",
+   "Michelson made 100 separate measurements in June and July, in groups. No two agreed exactly. He combined them into one estimate, about 299,940 kilometres per second in a vacuum, within 0.05% of today's value, and stated its uncertainty alongside it. In 1907 he became the first American to win a Nobel Prize in science."
+  ],
+  "turn": "Michelson's 100 readings are the situation in this lesson: many noisy measurements of one quantity. The sample mean of the readings estimates $\\mu$, and their scatter around it estimates $\\sigma$, which is what made his “plus or minus” possible.",
+  "source": "A. A. Michelson, “Experimental Determination of the Velocity of Light” (1880); US Naval Academy, Nimitz Library, Michelson collection."
+ },
+ {
+  "lesson": "mod-gaussian/11-maximum-likelihood-estimate-of-why-the-sample-me.html",
+  "after": "Where to put a bus stop",
+  "dateline": "Plymouth · 1906",
+  "title": "The weight of an ox",
+  "body": [
+   "At the West of England Fat Stock and Poultry Exhibition in 1906, visitors could pay sixpence to guess what a particular ox would weigh once it had been slaughtered and dressed. The best guesses won prizes. Francis Galton, then 84, got hold of the 787 legible tickets afterwards.",
+   "Most of the entrants were not experts. Galton expected the crowd to do badly, but the middle guess, the one with as many guesses above it as below, was 1,207 pounds. The ox weighed 1,198. He published the result in Nature in 1907 under the title “Vox Populi”, the voice of the people, and argued that the middle value was the fairest summary of a crowd's opinion: one vote, one value.",
+   "A reader, R. H. Hooker, soon wrote in to point out that the ordinary average of the same guesses was even closer: about 1,196 pounds."
+  ],
+  "turn": "Galton's crowd behaved like the model in this lesson: many independent estimates scattered around a true value. Under that model the average is the maximum-likelihood estimate, and it beat the median here. The median has its own virtue, it resists wild guesses, but when the scatter is bell-shaped the mean uses every guess most efficiently.",
+  "source": "F. Galton, “Vox Populi”, Nature 75 (1907); K. F. Wallis, “Revisiting Francis Galton's Forecasting Competition”, Statistical Science 29 (2014)."
+ },
+ {
+  "lesson": "mod-together/02-first-ask-what-exactly-is-the-random-quantity.html",
+  "after": "Distribution selection should begin before any formula is opened",
+  "dateline": "South London · 1944–1946",
+  "title": "Were the flying bombs aimed?",
+  "body": [
+   "In the summer of 1944 German V-1 flying bombs fell on London day and night. Londoners noticed that some districts seemed to be hit again and again while others were spared, and many concluded that the bombs were being aimed precisely, perhaps guided by spies on the ground. If that were true, it mattered where people sheltered.",
+   "After the war, R. D. Clarke, an actuary at the Prudential insurance company, tested the idea. He took a 144-square-kilometre area of south London and divided it into 576 squares of a quarter of a square kilometre each. Then he counted how many of the 537 flying bombs that fell there landed in each square.",
+   "If the bombs fell at random over the area, each would land in a given square with chance 1/576, and the number of bombs per square would follow a predictable pattern: most squares with none or one, a few with two or three, very few with more. The real counts matched that pattern almost exactly. The clusters people had noticed were what randomness produces."
+  ],
+  "turn": "Clarke's first move was the one this lesson asks for. Not “where do bombs fall?”, but “what is the random quantity?” He chose the number of bombs in one square: a count of 537 trials, each a hit or miss for that square with probability 1/576. Once that sentence was written, the model followed.",
+  "source": "R. D. Clarke, “An Application of the Poisson Distribution”, Journal of the Institute of Actuaries 72 (1946)."
+ },
+ {
+  "lesson": "mod-math-tools/01-exponents-e-and-logarithms.html",
+  "after": "A logarithm asks the inverse question",
+  "dateline": "Edinburgh · 1615",
+  "title": "A quarter of an hour in silence",
+  "body": [
+   "John Napier, laird of Merchiston Castle near Edinburgh, spent some twenty years computing tables that turned multiplication into addition. Astronomers and navigators multiplied long numbers all day, and every multiplication was a chance for error. With Napier's tables you looked up two numbers, added their entries, and looked the sum back up. He published them in 1614 and called the entries logarithms.",
+   "Henry Briggs, professor of geometry in London, was so taken with the book that he travelled to Scotland in 1615 to meet its author. According to the astrologer William Lilly, who heard the story from a friend present at the meeting, when Briggs was shown into the room the two men stood looking at each other in admiration for almost a quarter of an hour before either spoke.",
+   "Briggs suggested that the tables would be easier to use if they were based on 10. Napier agreed, and Briggs spent years computing them. Base-10 logarithm tables were used by engineers and scientists until pocket calculators replaced them in the 1970s."
+  ],
+  "turn": "Napier's whole invention is the rule in the box below: the log of a product is the sum of the logs. Probability uses it for the same reason he did. A likelihood is a product of many small numbers; its log is a sum, which is easier to handle and safer to compute.",
+  "source": "J. Napier, Mirifici Logarithmorum Canonis Descriptio (1614); W. Lilly, History of His Life and Times (1715)."
+ },
+ {
+  "lesson": "mod-math-tools/03-factorials-combinations-and-multinomial-counting.html",
+  "after": "Now imagine a row of slots",
+  "dateline": "New York, 1959 · Stanford, 1992",
+  "title": "Seven shuffles",
+  "body": [
+   "At fourteen, Persi Diaconis left home in New York to travel with Dai Vernon, one of the great sleight-of-hand magicians of the century. He spent about ten years on the road learning card magic, then went back to night school, discovered mathematics, and ended up a professor at Stanford.",
+   "His old life gave him a question. A deck of 52 cards can be arranged in 52! ways, a number with 68 digits, more than the number of seconds since the universe began many times over. A magician knows that a few casual shuffles leave a lot of the old order behind. How many shuffles does it take before every one of those 52! orders is close to equally likely?",
+   "In 1992 Diaconis and the mathematician Dave Bayer answered it for the ordinary riffle shuffle: about seven. Fewer than that, and patterns survive that a skilled player can exploit; more than that, and you gain little."
+  ],
+  "turn": "52! is the counting principle of this lesson with 52 slots: 52 choices for the top card, 51 for the next, and so on. The number is so large that every well-shuffled deck in history has almost certainly been in an order never seen before, which is why getting all those orders equally likely takes real work.",
+  "source": "D. Bayer and P. Diaconis, “Trailing the Dovetail Shuffle to its Lair”, Annals of Applied Probability 2 (1992)."
+ },
+ {
+  "lesson": "mod-math-tools/04-derivatives-and-optimisation.html",
+  "after": "the derivative rule is therefore",
+  "dateline": "London · 1712",
+  "title": "A committee of one",
+  "body": [
+   "By 1712 two men claimed to have invented calculus. Isaac Newton had worked out his method of “fluxions” in the 1660s but published little of it. Gottfried Leibniz, in Germany, had published his version, with its d's and long-S integral sign, in 1684 and 1686. Newton's supporters accused Leibniz of having seen Newton's papers and copied them.",
+   "Leibniz appealed to the Royal Society in London to settle the matter. The Society appointed a committee, which in 1712 found in Newton's favour. The President of the Royal Society at the time was Isaac Newton. He had chosen the committee, supplied its evidence, and largely written its report himself, and he followed it with an anonymous review praising its conclusions.",
+   "Historians now agree that the two men invented calculus independently. The quarrel soured relations between English and continental mathematicians for a century, and English mathematics, loyal to Newton's dots, fell behind."
+  ],
+  "turn": "Leibniz's notation won in the end. When this lesson writes a derivative as $df/dx$, a small change in $f$ per small change in $x$, it is using his symbols, chosen to show the slope as a ratio of tiny differences.",
+  "source": "A. R. Hall, Philosophers at War: The Quarrel between Newton and Leibniz (1980)."
+ },
+ {
+  "lesson": "mod-math-tools/05-definite-integrals-accumulated-area-and-the-fund.html",
+  "after": "Build an integral from rectangles",
+  "dateline": "Syracuse, 3rd century BC · Constantinople, 1906 · New York, 1998",
+  "title": "Mathematics under a prayer book",
+  "body": [
+   "In 1229 a monk in the Byzantine world needed parchment for a prayer book. He took an old manuscript, scraped off its text, cut the pages and wrote his prayers across them. The faded writing underneath was a copy, made around the year 950, of works by Archimedes.",
+   "In 1906 the Danish scholar Johan Ludvig Heiberg found the prayer book in a library in Constantinople, saw the ghostly Greek lines beneath the prayers, and recognised Archimedes. Among the texts was The Method, known from no other copy, in which Archimedes explains how he found areas and volumes by imagining a shape sliced into thin strips and weighing the strips against each other.",
+   "The book then disappeared, damaged by mould and by forged paintings added to raise its price, and resurfaced at a Christie's auction in New York in 1998, where it sold for about \\$2 million. Imaging with ultraviolet light and X-rays has since recovered much of the hidden text."
+  ],
+  "turn": "Slicing a region into thin strips and adding them up is exactly the picture in this lesson: an integral as a sum of very many very narrow rectangles. Archimedes used it more than 1,800 years before Leibniz and Newton gave it a notation.",
+  "source": "R. Netz and W. Noel, The Archimedes Codex (2007); The Archimedes Palimpsest Project."
+ },
+ {
+  "lesson": "mod-math-tools/07-partial-derivatives-double-integrals-and-jacobia.html",
+  "after": "A tiny double-integral example",
+  "dateline": "Paris, 1777 · Italy, 1901",
+  "title": "Needles on the floorboards",
+  "body": [
+   "Georges-Louis Leclerc, Comte de Buffon, was the most famous naturalist in France, the author of a vast natural history in thirty-six volumes. In an essay of 1777 he posed a puzzle about a floor made of parallel boards. Drop a needle at random onto it. What is the chance that the needle lands across one of the cracks?",
+   "The answer depends on two random quantities at once: how far the needle's centre lands from the nearest crack, and the angle at which it lies. Buffon's solution weighs every combination of the two. For a needle as long as the boards are wide, the chance comes out at $2/\\pi$, about 0.64. So dropping needles many times and counting crossings gives a way to estimate $\\pi$.",
+   "In 1901 an Italian mathematician, Mario Lazzarini, reported doing exactly that. From 3,408 throws he got 355/113, correct to six decimal places. Later readers noticed that the number of throws was just right to produce that famous fraction, and concluded the experiment had been stopped, or reported, at a very convenient moment."
+  ],
+  "turn": "Buffon's puzzle is a double integral: accumulate over every position and every angle, weighting each little patch of the two-dimensional grid. That is the calculation this lesson builds, height times tiny area, summed over the whole region.",
+  "source": "G.-L. L. de Buffon, Essai d'arithmétique morale (1777); L. Badger, “Lazzarini's Lucky Approximation of π”, Mathematics Magazine 67 (1994)."
  }
 ]
