@@ -538,6 +538,18 @@ def t_content_cleanups(browser, url):
     c.ok(all(not g["nested"] and g["turn"] and g["source"].startswith("Source: ") for g in got),
          "stories must sit in the lesson flow with a source line and a tie-back paragraph: "
          + str([g["title"] for g in got if g["nested"] or not g["turn"] or not g["source"].startswith("Source: ")][:3]))
+    # Short facts woven into lesson prose: each sits inside an ordinary paragraph or list
+    # item of the lesson it was written for, never in practice, worked examples or recaps.
+    weaves = json.loads((ROOT / "src" / "data" / "weaves.json").read_text(encoding="utf-8"))
+    want_w = sorted(files[w["lesson"]] for w in weaves)
+    got_w = page.evaluate("""[...document.querySelectorAll('.woven')].map(s => ({
+        lesson: s.closest('article.lesson').dataset.lesson,
+        inProse: s.parentElement.matches('p, li'),
+        nested: !!s.closest('details, .toy-ladder, .fx-set, .intuition-check, .mission-card, .notation-decoder'),
+        escaped: s.textContent.includes('\\\\$') }))""")
+    c.ok(sorted(g["lesson"] for g in got_w) == want_w, f"woven facts misplaced: expected {len(want_w)}, found {len(got_w)}")
+    c.ok(all(g["inProse"] and not g["nested"] and not g["escaped"] for g in got_w),
+         "a woven fact is outside lesson prose or shows an escaped dollar")
     rewritten = page.evaluate("document.querySelectorAll('[data-rewritten=\"notation\"]').length")
     c.ok(rewritten == 47, f"expected 47 rewritten notation questions, got {rewritten}")
     opt = page.evaluate("document.querySelectorAll('.lesson[data-optional=\"true\"]').length")

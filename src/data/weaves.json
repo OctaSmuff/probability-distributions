@@ -1,0 +1,290 @@
+[
+ {
+  "lesson": "mod-f0/02-start-with-a-random-experiment.html",
+  "after": "or predicting an image class.",
+  "text": "Dice are among the oldest of these. Long before cubes with numbered faces, people around the ancient Mediterranean threw astragali, the ankle bones of sheep and goats, which have four faces that land with quite different frequencies.",
+  "note": "Astragali as gaming pieces: standard histories of probability (e.g. F. N. David, Games, Gods and Gambling, 1962)."
+ },
+ {
+  "lesson": "mod-f1/03-where-do-probabilities-come-from.html",
+  "after": "under a fair six-sided die model, each face gets probability $1/6$.",
+  "text": "The first person known to reason this way in writing was Gerolamo Cardano, a sixteenth-century Italian physician and lifelong gambler, who counted the equally likely ways dice can fall. His Book on Games of Chance was published in 1663, almost ninety years after his death.",
+  "note": "Cardano, Liber de Ludo Aleae, written c. 1564, published 1663; Cardano died 1576."
+ },
+ {
+  "lesson": "mod-f1/03-where-do-probabilities-come-from.html",
+  "after": "These routes differ, but the resulting numbers must obey the same probability rules.",
+  "text": "Bruno de Finetti, the Italian mathematician who did most to develop probability as degree of belief, showed why even beliefs must obey them: anyone whose betting odds break the rules can be offered a set of bets, each fair by their own odds, that together lose money whatever happens.",
+  "note": "De Finetti's coherence (Dutch book) argument, 1931 and 1937."
+ },
+ {
+  "lesson": "mod-f1/04-watching-a-probability-reveal-itself-through-rep.html",
+  "after": "It does not say that the sequence must self-correct after every streak.",
+  "text": "The best-known demonstration came at the Monte Carlo Casino on 18 August 1913, when the ball fell on black 26 times in a row. Gamblers lost heavily backing red as the streak went on, convinced it was now due; the wheel had no memory of the spins before.",
+  "note": "Monte Carlo roulette, 18 August 1913, widely reported (e.g. D. Huff, How to Take a Chance, 1959)."
+ },
+ {
+  "lesson": "mod-f1/05-two-rules-every-probability-distribution-must-ob.html",
+  "after": "Normalisation checks that no probability is missing and none has been counted twice when the events form a complete partition.",
+  "text": "Modest as these rules look, they are the foundation of the subject. In a short book published in 1933, the Russian mathematician Andrey Kolmogorov built all of probability theory on them, together with one more rule for adding the probabilities of events that cannot happen together.",
+  "note": "A. N. Kolmogorov, Grundbegriffe der Wahrscheinlichkeitsrechnung (1933)."
+ },
+ {
+  "lesson": "mod-f1/06-calibration-a-practical-test-of-whether-probabil.html",
+  "after": "Calibration is assessed across many cases assigned similar probabilities.",
+  "text": "Weather forecasting is one of the few places this has been checked on a large scale. The US National Weather Service has issued percentage chances of rain to the public since 1965, and when Allan Murphy and Robert Winkler studied such forecasts in 1977 they found them reliable: across the days given a particular chance of rain, it rained on close to that share of them.",
+  "note": "R. L. Winkler and A. H. Murphy, J. Royal Statistical Society C 26 (1977); nationwide PoP programme from 1965 (Murphy and Winkler, 1984)."
+ },
+ {
+  "lesson": "mod-f1/07-a-probability-near-1-is-not-a-guarantee.html",
+  "after": "A tiny per-event risk can become substantial when there are many opportunities for it to occur.",
+  "text": "Richard Feynman made this point in his report on the 1986 Challenger disaster. NASA management had put the chance of losing a shuttle at about 1 in 100,000 per flight, which would mean launching one every day for some 300 years before expecting a loss. The engineers he spoke to put it nearer 1 in 100.",
+  "note": "R. P. Feynman, Appendix F to the Rogers Commission report (1986)."
+ },
+ {
+  "lesson": "mod-f1b/02-not-use-the-complement.html",
+  "after": "That becomes extremely useful for “at least one” Binomial questions.",
+  "text": "It settled one of the first recorded probability puzzles. In the 1650s the Chevalier de Méré, a French writer and gambler, knew that betting on at least one six in four rolls of a die paid off, and expected a bet on at least one double six in 24 rolls of two dice to do the same. Blaise Pascal used complements to show the difference: $1-(5/6)^4\\approx0.518$, but $1-(35/36)^{24}\\approx0.491$.",
+  "note": "Pascal's letter to Fermat, 29 July 1654."
+ },
+ {
+  "lesson": "mod-f1b/05-independence-when-given-a-changes-nothing.html",
+  "after": "Naive Bayes uses this shortcut deliberately; other models represent dependencies instead.",
+  "text": "Assuming independence where it fails can do real harm. At the 1999 trial of Sally Clark, accused of murdering her two baby sons, the jury heard that the chance of two cot deaths in a family like hers was 1 in 73 million: 1 in 8,543, squared. Squaring treats the deaths as independent, yet shared genetic and household factors make a second cot death far likelier in a family that has had one. The Royal Statistical Society publicly condemned the figure, and her convictions were quashed in 2003.",
+  "note": "Royal Statistical Society statement (2001); R v Clark, Court of Appeal, 2003."
+ },
+ {
+  "lesson": "mod-f2/05-indicator-variables-turn-events-into-arithmetic.html",
+  "after": "That makes counts easy: adding indicators counts how many times the event occurred.",
+  "text": "The idea is common enough to have its own notation in computing: the programming-language designer Kenneth Iverson wrote a condition in square brackets to mean 1 if it is true and 0 if not, and the “Iverson bracket” is still used in mathematics today.",
+  "note": "K. E. Iverson, A Programming Language (1962); popularised by D. E. Knuth."
+ },
+ {
+  "lesson": "mod-f2/07-transformations-create-new-random-variables.html",
+  "after": "Computing a sample mean creates a random variable because its value depends on which random sample happened to be observed.",
+  "text": "Temperature scales give the everyday example: Fahrenheit's scale (1724) and Celsius's (1742) are linked by $F=1.8C+32$, so a random temperature in Celsius becomes a random temperature in Fahrenheit, with its mean converted by the same rule and its spread multiplied by 1.8.",
+  "note": "Dates of the Fahrenheit and Celsius scales; linear conversion."
+ },
+ {
+  "lesson": "mod-f2b/07-the-cdf-one-language-that-works-for-both.html",
+  "after": "For a continuous variable with a smooth density, the CDF usually rises smoothly.",
+  "text": "Francis Galton drew curves like this for measurements of people in the 1870s and called the S-shaped result an ogive, a word borrowed from architecture.",
+  "note": "Galton's use of 'ogive' (1875), Oxford English Dictionary."
+ },
+ {
+  "lesson": "mod-f3/01-start-here.html",
+  "after": "variance and standard deviation tell you how far values tend to spread around that centre.",
+  "text": "The oldest of these ideas is the mean of a gamble: the Dutch scientist Christiaan Huygens set it out in 1657, in a short book on games of chance, as the way to price a bet fairly.",
+  "note": "C. Huygens, De ratiociniis in ludo aleae (1657)."
+ },
+ {
+  "lesson": "mod-f3/02-expectation-a-probability-weighted-average.html",
+  "after": "When probabilities differ, more probable outcomes get more weight.",
+  "text": "A single-number bet in European roulette pays 35 to 1 on a wheel of 37 pockets, so each unit staked returns $36/37\\approx0.973$ on average: the house keeps about 2.7% of every bet.",
+  "note": "European single-zero roulette payout table."
+ },
+ {
+  "lesson": "mod-f3/04-standard-deviation-put-the-spread-back-in-origin.html",
+  "after": "Taking the square root returns the spread to the original units of $X$, which makes it easier to interpret.",
+  "text": "The name is younger than the idea: Karl Pearson introduced the term “standard deviation” in the 1890s, when writers still described spread with several competing measures, such as the “probable error”.",
+  "note": "K. Pearson, lecture 1893, published Phil. Trans. 1894."
+ },
+ {
+  "lesson": "mod-f3/06-the-units-problem-variance-is-deliberately-in-sq.html",
+  "after": "while variance is often the more mathematically convenient one.",
+  "text": "That convenience is why the word exists. Ronald Fisher introduced “variance” in a 1918 paper on inheritance, because the variances of independent causes add, which made variance the natural quantity to divide into parts.",
+  "note": "R. A. Fisher, Trans. Royal Society of Edinburgh 52 (1918)."
+ },
+ {
+  "lesson": "mod-f3/07-the-computational-identity-for-variance.html",
+  "after": "there are stability considerations when very large numbers are subtracted.",
+  "text": "When values are large and close together, such as timestamps, $\\mathbb E[X^2]$ and $(\\mathbb E[X])^2$ can agree in every digit a computer stores, leaving their difference as rounding noise. In 1962 B. P. Welford published a one-pass method that avoids the subtraction, and versions of it are still used in statistical software.",
+  "note": "B. P. Welford, Technometrics 4 (1962)."
+ },
+ {
+  "lesson": "mod-f3/09-distribution-variance-versus-a-variance-estimate.html",
+  "after": "They do not replace the definition $\\operatorname{Var}(X)=\\mathbb E[(X-\\mu)^2]$.",
+  "text": "Dividing by $N-1$ is often called Bessel's correction, after the astronomer Friedrich Bessel, although Gauss had used it earlier.",
+  "note": "Standard attribution; Gauss used N-1 in 1823."
+ },
+ {
+  "lesson": "mod-f4/08-bayes-reverses-the-direction-of-the-question.html",
+  "after": "into “how plausible is the hypothesis after seeing this evidence?”",
+  "text": "The theorem is named after Thomas Bayes, an English Presbyterian minister whose essay on it was found among his papers after his death and published in 1763 by his friend Richard Price. Pierre-Simon Laplace found the same result independently in 1774 and did far more with it.",
+  "note": "T. Bayes, Phil. Trans. 53 (1763); P.-S. Laplace, 'Mémoire sur la probabilité des causes' (1774)."
+ },
+ {
+  "lesson": "mod-f4/08-bayes-reverses-the-direction-of-the-question.html",
+  "after": "It does this by using the shared joint event and a normalising denominator.",
+  "text": "Used carefully, it settles puzzles that defeat intuition. In 1990 the columnist Marilyn vos Savant answered the Monty Hall problem in Parade magazine: a car is behind one of three doors, you pick one, and the host, who knows where the car is, opens another to show a goat. Switching, she said, wins with probability 2/3. About 10,000 readers wrote in, nearly 1,000 of them with PhDs, most insisting she was wrong. Bayes' theorem, with the host's behaviour as the likelihood, agrees with her.",
+  "note": "Parade, 9 September 1990 and follow-ups; reader counts as reported by vos Savant."
+ },
+ {
+  "lesson": "mod-bernoulli/02-the-setup-one-trial-two-mutually-exclusive-outco.html",
+  "after": "The mathematics does not imply that 1 is desirable.",
+  "text": "The distribution is named after the Swiss mathematician Jacob Bernoulli, who spent some twenty years on the mathematics of repeated trials. His Ars Conjectandi, the Art of Conjecturing, appeared in 1713, eight years after his death, and contains the first proof that observed frequencies settle towards the underlying probability.",
+  "note": "J. Bernoulli, Ars Conjectandi (1713); Bernoulli died 1705."
+ },
+ {
+  "lesson": "mod-binomial/02-factorial-comes-from-repeated-counting-choices.html",
+  "after": "Therefore $4!=4\\times3\\times2\\times1=24$.",
+  "text": "The exclamation mark was introduced for this by the French mathematician Christian Kramp in 1808, perhaps fittingly, because factorials grow astonishingly fast. A deck of 52 cards can be ordered in $52!\\approx8\\times10^{67}$ ways, so a thoroughly shuffled deck is almost certainly in an order no deck has ever been in before.",
+  "note": "C. Kramp, Élémens d'arithmétique universelle (1808); 52! = 8.07e67."
+ },
+ {
+  "lesson": "mod-binomial/03-n-choose-m-counts-positions-for-the-successes.html",
+  "after": "It does not yet tell us how probable any of those placements is.",
+  "text": "Arranged in rows, these counts form what Europeans call Pascal's triangle, but the triangle is far older than Pascal. The Chinese mathematician Yang Hui published it in 1261, and mathematicians in India and Persia knew it earlier still.",
+  "note": "Yang Hui, Xiangjie Jiuzhang Suanfa (1261); earlier Halayudha and al-Karaji."
+ },
+ {
+  "lesson": "mod-binomial/09-mean-and-variance-from-the-bernoulli-building-bl.html",
+  "after": "Standard deviation gives the typical spread in the original unit—number of successes.",
+  "text": "The same formula is behind the “plus or minus 3 points” of opinion polls. Dividing by $N$ gives the spread of a sample proportion, $\\sqrt{\\mu(1-\\mu)/N}$; with about 1,000 respondents and support near 50%, that is about 0.016, and pollsters quote roughly twice it.",
+  "note": "sqrt(0.25/1000) = 0.0158; 1.96 x 0.0158 = 0.031."
+ },
+ {
+  "lesson": "mod-binomial/10-what-if-the-success-probability-is-unknown.html",
+  "after": "The value of $\\mu$ that makes the observed count most likely is exactly the empirical success rate.",
+  "text": "The method was named and championed by Ronald Fisher, who set it out in a 1922 paper that laid much of the groundwork of modern statistical estimation.",
+  "note": "R. A. Fisher, 'On the Mathematical Foundations of Theoretical Statistics', Phil. Trans. A 222 (1922)."
+ },
+ {
+  "lesson": "mod-beta/03-read-the-beta-formula-by-role-not-symbol-by-symb.html",
+  "after": "We need a distribution for an unknown probability $\\mu$, so $\\mu$ must stay between 0 and 1.",
+  "text": "Thomas Bayes met exactly this need in his 1763 essay. To give the unknown probability a starting distribution, he imagined a ball rolled across a level table, equally likely to stop anywhere along it, whose position marked the probability. That flat start is the Beta distribution with $a=b=1$.",
+  "note": "T. Bayes, Phil. Trans. 53 (1763), the table example."
+ },
+ {
+  "lesson": "mod-beta/04-gamma-extends-the-factorial-pattern-beyond-the-i.html",
+  "after": "We therefore need a function that continues the pattern smoothly.",
+  "text": "Leonhard Euler found one in 1729, in letters to Christian Goldbach about this very question; the symbol $\\Gamma$ came later, from Legendre. One famous value shows how far the idea reaches: $\\Gamma(1/2)=\\sqrt\\pi$.",
+  "note": "Euler-Goldbach correspondence, 1729-30; Legendre's notation, early 1800s."
+ },
+ {
+  "lesson": "mod-beta/08-posterior-variance-quantifies-how-much-uncertain.html",
+  "after": "an estimate of the probability and a measure of how uncertain that estimate still is.",
+  "text": "That second kind of information can be put to work. In 1933 William R. Thompson proposed choosing between two medical treatments by drawing a plausible success rate for each from its posterior and using whichever draw was higher: an uncertain treatment still gets tried, but less often as the evidence against it builds. Thompson sampling, as it is now called, is widely used to run online experiments.",
+  "note": "W. R. Thompson, Biometrika 25 (1933)."
+ },
+ {
+  "lesson": "mod-multinomial/12-softmax-classification-uses-this-one-hot-likelih.html",
+  "after": "Softmax is therefore a two-step machine: positive weights, then shares of the total.",
+  "text": "Physics had the same formula long before machine learning. In the 1870s Ludwig Boltzmann showed that the share of gas molecules in a state with energy $E$ is proportional to $e^{-E/kT}$, normalised over all states. The name “softmax” came from the engineer John Bridle around 1990.",
+  "note": "Boltzmann distribution (1877); J. S. Bridle (1990)."
+ },
+ {
+  "lesson": "mod-dirichlet/03-the-simplex-a-map-of-every-valid-probability-vec.html",
+  "after": "That constraint is why every valid three-category probability vector can be drawn inside a triangle called a simplex.",
+  "text": "Scientists elsewhere use the same picture. Soil scientists place every soil sample on a soil texture triangle by its shares of sand, silt and clay, each point one three-part mixture adding to 100%.",
+  "note": "USDA soil texture triangle."
+ },
+ {
+  "lesson": "mod-dirichlet/05-build-the-dirichlet-density-from-its-parts.html",
+  "after": "Dirichlet extends that same idea by giving each category probability $\\mu_k$ its own power term.",
+  "text": "The distribution takes its name from the German mathematician Peter Gustav Lejeune Dirichlet, who in 1839 worked out the many-variable integral that supplies its normalising constant.",
+  "note": "Dirichlet's integral (1839)."
+ },
+ {
+  "lesson": "mod-dirichlet/12-dirichlet-multinomial-as-a-model-of-extra-variab.html",
+  "after": "therefore produces more dispersion than a single fixed-probability Multinomial.",
+  "text": "The same two-stage idea powers topic models. In Latent Dirichlet Allocation, introduced by David Blei, Andrew Ng and Michael Jordan in 2003, each document draws its own mix of topics from a Dirichlet, and its words are then drawn according to that mix.",
+  "note": "D. Blei, A. Ng, M. Jordan, Journal of Machine Learning Research 3 (2003)."
+ },
+ {
+  "lesson": "mod-gaussian/03-build-the-gaussian-density-from-centre-and-sprea.html",
+  "after": "The factor in front rescales the curve so the total area remains 1 for any standard deviation.",
+  "text": "The formula was once printed on money: Germany's 10-mark banknote showed it beside a portrait of Gauss and a sketch of the curve, until the euro replaced the mark in 2002.",
+  "note": "Deutsche Bundesbank 10 DM note, 1989 series."
+ },
+ {
+  "lesson": "mod-gaussian/05-z-scores-put-different-gaussians-on-the-same-rul.html",
+  "after": "Standardisation shifts the mean to 0 and rescales standard deviation to 1.",
+  "text": "IQ scores work this way. A raw test score is converted into a z-score against a large reference group, then reported on a scale with mean 100 and standard deviation 15, so an IQ of 130 simply means $z=2$.",
+  "note": "Deviation IQ scaling (Wechsler)."
+ },
+ {
+  "lesson": "mod-gaussian/08-adding-many-small-effects-how-fast-the-bell-appe.html",
+  "after": "there are far more mixed ways to reach the middle.",
+  "text": "The first person to see this bell was Abraham de Moivre, a French Protestant refugee who made his living in London tutoring and solving gamblers' problems in coffee houses. In 1733 he showed that Binomial counts from many tosses follow the curve we now call Gaussian, decades before Gauss was born.",
+  "note": "A. de Moivre, Approximatio ad summam terminorum binomii (1733); Gauss born 1777."
+ },
+ {
+  "lesson": "mod-gaussian/09-two-variables-at-once-the-joint-gaussian.html",
+  "after": "The height of the surface gives the density assigned to that pair.",
+  "text": "Francis Galton found this shape in data before the mathematics was worked out. In 1886, tabulating the heights of nearly a thousand adult children against their parents' heights, he noticed that cells with equal counts in his table lay along concentric ellipses.",
+  "note": "F. Galton, 'Regression towards mediocrity in hereditary stature', J. Anthropological Inst. 15 (1886); 928 children."
+ },
+ {
+  "lesson": "mod-gaussian/11-maximum-likelihood-estimate-of-why-the-sample-me.html",
+  "after": "The sample mean is the value that minimises total squared distance to the observations and therefore maximises Gaussian likelihood.",
+  "text": "Averaging repeated measurements seems obvious now, but it had to be argued for. In 1755 the English mathematician Thomas Simpson wrote to the Royal Society urging astronomers to take the mean of several observations instead of picking the one they trusted most.",
+  "note": "T. Simpson, Phil. Trans. 49 (1755)."
+ },
+ {
+  "lesson": "mod-gaussian/12-maximum-likelihood-estimate-of-variance.html",
+  "after": "They have different optimisation/statistical properties and should not be silently conflated.",
+  "text": "The difference matters most when $N$ is small, the problem that occupied William Sealy Gosset, a chemist at the Guinness brewery in Dublin who worked with small samples of barley and yeast. Guinness let him publish in 1908 only under a pseudonym, so his t-distribution appeared under the name “Student”.",
+  "note": "'Student', Biometrika 6 (1908)."
+ },
+ {
+  "lesson": "mod-gaussian/17-gaussian-marginals-and-conditionals-stay-gaussia.html",
+  "after": "puts the shifted value back around $X$'s original centre.",
+  "text": "Because $|\\rho|<1$, the conditional mean moves less, in standard deviations, than the observed value did. Galton saw this in 1886: the children of unusually tall parents were tall, but on average less extreme than their parents. He called it regression towards mediocrity, and the word regression has stayed.",
+  "note": "F. Galton (1886), as above."
+ },
+ {
+  "lesson": "mod-gaussian/21-when-gaussian-is-a-poor-model.html",
+  "after": "Heavy-tailed data can also require another model.",
+  "text": "Benoit Mandelbrot showed this for markets in 1963: changes in cotton prices included far more extreme moves than any Gaussian allows.",
+  "note": "B. Mandelbrot, 'The Variation of Certain Speculative Prices', Journal of Business 36 (1963)."
+ },
+ {
+  "lesson": "mod-gaussian/23-differential-entropy-and-the-gaussian-maximum-en.html",
+  "after": "Therefore, among continuous distributions with the same mean and variance, the Gaussian has the greatest differential entropy.",
+  "text": "The physicist Edwin Jaynes made results like this into a general principle in 1957: when all you know are certain averages, use the distribution with the largest entropy that matches them, because any other choice claims knowledge you do not have.",
+  "note": "E. T. Jaynes, Physical Review 106 (1957)."
+ },
+ {
+  "lesson": "mod-together/05-conjugacy-is-a-convenience-not-a-law-of-nature.html",
+  "after": "but modern computational Bayesian methods can also use non-conjugate priors.",
+  "text": "The best known of them began far from statistics. Markov chain Monte Carlo was devised in 1953 at Los Alamos, where Nicholas Metropolis and colleagues used an early electronic computer to simulate molecules; statisticians took it up widely only around 1990, and it freed Bayesian analysis from needing conjugate pairs.",
+  "note": "N. Metropolis et al., J. Chemical Physics 21 (1953); A. Gelfand and A. Smith, JASA 85 (1990)."
+ },
+ {
+  "lesson": "mod-together/06-a-compact-modelling-workflow.html",
+  "after": "compare them with observed behaviour.",
+  "text": "The statistician George Box, who spent a career building such models, put the spirit of this check in a line still widely quoted: all models are wrong, but some are useful.",
+  "note": "G. E. P. Box (1976, 1979)."
+ },
+ {
+  "lesson": "mod-math-tools/02-summation-and-product-notation.html",
+  "after": "the notation is only compressing a repeated list of additions.",
+  "text": "The capital sigma, a Greek S for “sum”, was brought into use for this by Leonhard Euler in 1755.",
+  "note": "L. Euler, Institutiones calculi differentialis (1755)."
+ },
+ {
+  "lesson": "mod-math-tools/05-definite-integrals-accumulated-area-and-the-fund.html",
+  "after": "Adding all those tiny amounts from $a$ to $b$ gives $\\int_a^b r(t)dt$.",
+  "text": "The notation records the idea: Gottfried Leibniz drew the integral sign in 1675 as a long S, for summa, a sum of very many thin pieces.",
+  "note": "Leibniz manuscript of 29 October 1675."
+ },
+ {
+  "lesson": "mod-math-tools/08-constrained-optimisation-and-lagrange-multiplier.html",
+  "after": "not necessarily the highest point on the unrestricted hill.",
+  "text": "Joseph-Louis Lagrange developed the method for mechanics, where the trail is a physical constraint such as a bead threaded on a wire, and set it out in his Mécanique analytique of 1788.",
+  "note": "J.-L. Lagrange, Mécanique analytique (1788)."
+ },
+ {
+  "lesson": "mod-math-tools/10-surprise-entropy-and-kl-divergence.html",
+  "after": "it is zero when $p=1$ and grows as $p$ becomes small.",
+  "text": "Claude Shannon built this measure in 1948 while working on telephone and telegraph signals at Bell Labs. The same paper brought the word “bit” into print, a coinage Shannon credited to his colleague John Tukey.",
+  "note": "C. E. Shannon, Bell System Technical Journal 27 (1948)."
+ },
+ {
+  "lesson": "mod-math-tools/10-surprise-entropy-and-kl-divergence.html",
+  "after": "KL divergence is the extra expected log-loss paid for using $Q$ instead of the true $P$.",
+  "text": "It is named after Solomon Kullback and Richard Leibler, codebreakers at the US National Security Agency, who introduced it in 1951.",
+  "note": "S. Kullback and R. A. Leibler, Annals of Mathematical Statistics 22 (1951)."
+ }
+]

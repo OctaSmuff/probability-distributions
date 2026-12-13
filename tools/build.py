@@ -7,7 +7,8 @@ Source layout (edit these):
     src/content/<module>/*.html   one file per lesson (HTML fragment)
     src/content/home.html     home page; src/content/skills.html  skills page
     src/data/*.json           missions, daily puzzles, placement check, game,
-                              "Up next" previews, true stories woven into lessons
+                              "Up next" previews, true stories woven into lessons,
+                              short facts set into lesson paragraphs (weaves.json)
     src/styles/*.css          guide.css (lesson styling) + engage.css (layout)
     src/scripts/*.js          guide-runtime.js (charts/quizzes) + engage.js
 
@@ -129,12 +130,17 @@ def tidy_repeated_headings(fragment: str, lesson_title: str) -> str:
     return str(soup) if changed else fragment
 
 
+def _prose(text: str) -> str:
+    """Escape hand-written prose for HTML. A backslash-dollar is a currency sign: KaTeX's
+    auto-render scans each text node for $…$ pairs, so the sign goes in an element of its
+    own, where it can never pair."""
+    return html.escape(text, quote=False).replace("\\$", '<span class="cur">$</span>')
+
+
 def _story_html(story: dict) -> str:
     """A true account set into the lesson's flow: the story itself (marked by a thin
     rule and a dateline), then a plain lesson paragraph that ties it back."""
-    # A backslash-dollar in a story is a currency sign. KaTeX's auto-render scans each text node for
-    # $…$ pairs, so the sign goes in an element of its own, where it can never pair.
-    esc = lambda t: html.escape(t, quote=False).replace("\\$", '<span class="cur">$</span>')
+    esc = _prose
     paras = "".join(f"<p>{esc(p)}</p>" for p in story["body"])
     return (f'<section class="lesson-story" aria-label="True story: {html.escape(story["title"])}">'
             f'<div class="ls-head"><span class="ls-kicker">{icons.use("book")}True story</span>'
@@ -154,6 +160,44 @@ def weave_story(fragment: str, story: dict) -> str:
         raise SystemExit(f"story {story['title']!r}: anchor {story['after']!r} matches "
                          f"{len(hits)} elements in {story['lesson']}, expected 1")
     hits[0].insert_after(BeautifulSoup(_story_html(story), "html.parser"))
+    return str(soup)
+
+
+# Facts are woven only into the lesson's own running text, never into practice
+# questions, worked-example sets or the folded recaps.
+WEAVE_SKIP = "details, .toy-ladder, .fx-set, .intuition-check, .mission-card, .notation-decoder"
+
+
+def weave_facts(fragment: str, weaves: list) -> str:
+    """Set each short fact into the paragraph holding its anchor sentence, straight
+    after that sentence, as part of the lesson's own prose."""
+    soup = BeautifulSoup(fragment, "html.parser")
+    skip = set(soup.select(WEAVE_SKIP))
+    blocks = [el for el in soup.find_all(["p", "li"])
+              if not el.find(["p", "li"]) and not any(a in skip for a in el.parents) and el not in skip]
+    for w in weaves:
+        rx = re.compile(r"\s+".join(map(re.escape, w["after"].split())))
+        hits = [(el, m) for el in blocks for m in rx.finditer("".join(el.strings))]
+        if len(hits) != 1:
+            raise SystemExit(f"weave in {w['lesson']}: anchor {w['after']!r} found {len(hits)} times "
+                             "in lesson prose, expected 1")
+        el, m = hits[0]
+        # Find the text node in which the anchor ends; the fact goes right after it.
+        pos = 0
+        for node in el.strings:
+            if pos + len(node) >= m.end():
+                break
+            pos += len(node)
+        cut = m.end() - pos
+        if node.parent is not el:
+            raise SystemExit(f"weave in {w['lesson']}: anchor {w['after']!r} ends inside "
+                             f"<{node.parent.name}>; end it on text that belongs to the paragraph itself")
+        before, rest = soup.new_string(node[:cut]), node[cut:]
+        span = BeautifulSoup(f'<span class="woven"> {_prose(w["text"])}</span>', "html.parser").span
+        node.replace_with(before)
+        before.insert_after(span)
+        if rest:
+            span.insert_after(soup.new_string(rest))
     return str(soup)
 
 
@@ -186,6 +230,9 @@ def main():
             for name in ("missions", "puzzles", "placement", "game")}
     previews = json.loads((SRC / "data" / "previews.json").read_text(encoding="utf-8"))
     stories = {s["lesson"]: s for s in json.loads((SRC / "data" / "stories.json").read_text(encoding="utf-8"))}
+    weaves = {}
+    for w in json.loads((SRC / "data" / "weaves.json").read_text(encoding="utf-8")):
+        weaves.setdefault(w["lesson"], []).append(w)
 
     module_html = []
     guide_modules = []
@@ -208,6 +255,9 @@ def main():
         last_core = core_idx[-1] if core_idx else len(mod["lessons"])
         for i, lesson in enumerate(mod["lessons"], 1):
             frag = lesson_cache[(mid, i)]
+            woven = weaves.pop(f"{mid}/{lesson['file']}", [])
+            if woven:
+                frag = weave_facts(frag, woven)
             story = stories.pop(f"{mid}/{lesson['file']}", None)
             if story:
                 frag = weave_story(frag, story)
@@ -263,6 +313,8 @@ def main():
         raise SystemExit(f"previews for lessons that do not exist: {sorted(previews)}")
     if stories:
         raise SystemExit(f"stories for lessons that do not exist: {sorted(stories)}")
+    if weaves:
+        raise SystemExit(f"woven facts for lessons that do not exist: {sorted(weaves)}")
 
     home =(SRC / "content" / "home.html").read_text(encoding="utf-8")
     skills = (SRC / "content" / "skills.html").read_text(encoding="utf-8")
