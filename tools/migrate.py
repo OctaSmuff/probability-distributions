@@ -304,6 +304,7 @@ def clean_fragment(root: Tag, soup):
     #     questions), so "pick the first one" was a winning strategy. Reorder each
     #     question's options; data-index (the answer id grading uses) stays with its option.
     for step in root.select(".toy-step[data-correct]"):
+        capitalise_options(step)
         order_toy_options(step)
     # 9e2. Calculation questions were tagged twice: most rungs say "WORK IT OUT" in
     #      their text and a stylesheet rule appended " · work it out" again, giving
@@ -351,6 +352,23 @@ def _option_value(text: str):
         return None
     v = float(m.group(1).replace("\u2212", "-"))
     return v / float(m.group(2)) if m.group(2) else v
+
+
+def capitalise_options(step: Tag):
+    """Answer options written as sentence tails ("the random variable.") start with a
+    capital like every other option. Single symbols and short maths answers ("x is the
+    random variable ...", "cm²", "a+b", "n!") are left alone."""
+    for opt in step.select(".toy-options .toy-option"):
+        first = next((t for t in opt.find_all(string=True) if t.strip()), None)
+        if first is None or first.find_parent(class_="katex") is not None:
+            continue
+        text = str(first)
+        stripped = text.lstrip()
+        m = re.match(r"([a-z][a-z\-]*)(?=[\s,;:])", stripped)
+        if m is None or (len(m.group(1)) < 2 and m.group(1) != "a") or len(opt.get_text(" ", strip=True).split()) < 2:
+            continue
+        lead = text[: len(text) - len(stripped)]
+        first.replace_with(NavigableString(lead + stripped[0].upper() + stripped[1:]))
 
 
 def order_toy_options(step: Tag):

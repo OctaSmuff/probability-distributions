@@ -9,7 +9,7 @@
   },
   "mod-f1": {
     "hook": "A forecaster said “70% chance of rain” and it stayed dry. Was the forecast wrong?",
-    "options": ["Yes: it should have rained", "Not necessarily: one day can't tell you", "Yes, unless it rained somewhere nearby"],
+    "options": ["Yes: it should have rained", "Not necessarily: one dry day can't show the forecast was wrong", "Yes, unless it rained somewhere nearby"],
     "answer": 1,
     "solution": "A 70% forecast expects dry weather on about 3 days in 10. You judge a forecaster by collecting many days they called 70%: if it rained on roughly 70% of them, the forecasts are calibrated. One dry day is exactly the kind of result a 70% forecast allows.",
     "where": "Weather apps, credit scores and a classifier's confidence are all checked this way.",

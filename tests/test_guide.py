@@ -519,7 +519,7 @@ def t_content_cleanups(browser, url):
         return (dup.length || hs.includes(title)) ? a.dataset.lesson + ': ' + (dup[0] || title) : null; }).filter(Boolean); })()""")
     c.ok(not reps, f"headings repeated inside a lesson: {reps[:4]}")
     rewritten = page.evaluate("document.querySelectorAll('[data-rewritten=\"notation\"]').length")
-    c.ok(rewritten == 32, f"expected 32 rewritten notation questions, got {rewritten}")
+    c.ok(rewritten == 47, f"expected 47 rewritten notation questions, got {rewritten}")
     opt = page.evaluate("document.querySelectorAll('.lesson[data-optional=\"true\"]').length")
     c.ok(opt >= 20, f"expected 20+ optional lessons, got {opt}")
     c.ok(not errors, "console errors: " + "; ".join(errors[:5]))

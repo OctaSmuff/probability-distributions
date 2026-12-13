@@ -167,4 +167,81 @@ FIXES = {
         ["Describes the underlying process that generates the data",
          "Records the outcome we actually get to see",
          "Counts how many successes were observed"]),
+    # Second pass (2026-12-13): fifteen more symbol questions whose options were
+    # walkthrough fragments ("means 'add all the listed terms.'", "undoes the squaring…").
+    "ct-deep-f1-4-4-normalisation-all-possible-outcomes-must-add-t-4": (
+        r"In $\sum_{k=1}^{K}P(A_k)=1$, what does $\sum$ tell you to do?",
+        [r"Add up the probabilities $P(A_1)$ through $P(A_K)$",
+         r"Multiply the probabilities $P(A_1)$ through $P(A_K)$",
+         r"Take the probability of the $K$th outcome only"]),
+    "ct-deep-f3-3-3-variance-is-expected-squared-distance-from-the-4": (
+        r"In $\operatorname{Var}(X)=\mathbb E\big[(X-\mu)^2\big]$ with $\mu=\mathbb E[X]$, what is $\mu$?",
+        ["The mean: the centre of the distribution",
+         "How far one outcome lies from the centre",
+         "The average squared distance from the centre"]),
+    "ct-deep-f3-4-4-the-units-problem-variance-is-deliberately-in--4": (
+        r"In $\sigma=\sqrt{\operatorname{Var}(X)}$, what is $\sigma$?",
+        ["The standard deviation, in the same units as $X$",
+         "The variance, in squared units",
+         "The mean of $X$"]),
+    "ct-deep-f3-5-5-the-computational-identity-for-variance-4": (
+        r"In $\operatorname{Var}(X)=\mathbb E[X^2]-\big(\mathbb E[X]\big)^2$, what is $\mathbb E[X^2]$?",
+        ["The average of the squared values",
+         "The square of the mean",
+         "The variance itself"]),
+    "ct-deep-f3-6-6-variance-adds-for-independent-sources-of-uncer-4": (
+        r"In $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)$, what is $X+Y$?",
+        ["The combined random total of the two quantities",
+         "The covariance of $X$ and $Y$",
+         "The sum of the two variances"]),
+    "ct-deep-f4-2-2-marginal-probability-means-keep-this-variable--4": (
+        r"In $p_X(x)=\sum_y p_{X,Y}(x,y)$, what does $p_{X,Y}(x,y)$ give?",
+        [r"The probability that $X=x$ and $Y=y$ at the same time",
+         r"The probability that $X=x$, whatever $Y$ is",
+         r"The probability that $Y=y$ given $X=x$"]),
+    "ct-deep-f4-8-8-continuous-marginalisation-uses-integration-in-4": (
+        r"In $p_X(x)=\int p_{X,Y}(x,y)\,dy$, what does $p_{X,Y}(x,y)$ describe?",
+        [r"How densely probability sits near the pair $(x,y)$",
+         r"The marginal density of $X$ alone",
+         r"The exact probability that $X=x$ and $Y=y$"]),
+    "ct-deep-bernoulli-5-5-derive-variance-using-the-fact-that-x-2-x-for--4": (
+        r"In the Bernoulli variance $\operatorname{Var}(X)=\mu(1-\mu)$, what is $\mu$?",
+        [r"The probability that $X=1$",
+         r"The probability that $X=0$",
+         "The variance of one trial"]),
+    "ct-deep-beta-2-2-the-beta-density-and-what-each-factor-does-4": (
+        r"In the Beta density $f(\mu)\propto \mu^{a-1}(1-\mu)^{b-1}$, what is $\mu$?",
+        ["The unknown probability itself, treated as a variable between 0 and 1",
+         r"The shape parameters $a$ and $b$",
+         "The number of successes observed"]),
+    "ct-deep-beta-6-6-derive-conjugacy-from-multiplication-5": (
+        r"In $\mu^{a-1}(1-\mu)^{b-1}\cdot\mu^{m}(1-\mu)^{\ell}=\mu^{a+m-1}(1-\mu)^{b+\ell-1}$, what are $a-1$ and $b-1$?",
+        ["The exponents that come from the prior",
+         "The observed numbers of successes and failures",
+         "The exponents of the posterior"]),
+    "ct-deep-beta-7-7-posterior-variance-quantifies-how-much-uncerta-4": (
+        r"In the Beta variance $\dfrac{ab}{(a+b)^2(a+b+1)}$, what does the numerator $ab$ capture?",
+        ["How balanced the two sides are: it is largest when $a$ and $b$ are equal for a given total",
+         "The total concentration, which narrows the distribution as it grows",
+         r"The mean of $\mu$"]),
+    "ct-deep-multinomial-4-4-repeat-the-categorical-trial-n-times-and-keep--4": (
+        r"In $\sum_{k=1}^{K}M_k=N$, what does $M_k$ count before the sample is observed?",
+        [r"The random number of trials that will land in category $k$",
+         "The total number of trials",
+         r"The probability of category $k$"]),
+    "ct-deep-multinomial-5-5-derive-the-multinomial-coefficient-by-undoing--4": (
+        r"In $\dfrac{N!}{m_1!\cdots m_K!}$, what does $N!$ count?",
+        [r"Every ordering of the $N$ trials, before identical outcomes are treated as the same",
+         r"The orderings within category $k$ that are being removed",
+         "The number of distinct sequences with the given counts"]),
+    "ct-deep-dirichlet-3-3-the-parameter-vector-does-two-jobs-at-once-5": (
+        r"In the Dirichlet mean $\mathbb E[\mu_k]=\alpha_k/\alpha_0$, what is $\alpha_k$?",
+        [r"The concentration assigned to category $k$",
+         r"The total concentration $\alpha_0$",
+         r"The observed count for category $k$"]),
+    "ct-deep-dirichlet-4-4-read-the-density-as-a-multi-category-version-o-4": (
+        r"In $\operatorname{Dir}(\boldsymbol\mu\mid\boldsymbol\alpha)\propto\prod_k \mu_k^{\alpha_k-1}$, what is $\boldsymbol\mu$?",
+        ["A candidate vector of category probabilities",
+         "The vector of concentration parameters",
+         "The vector of observed counts"]),
 }

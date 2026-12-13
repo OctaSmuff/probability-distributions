@@ -9,7 +9,7 @@ mod-f1            1 core    271w  Start here
 mod-f1            2 core    442w  One quantity, four common ways of writing it
 mod-f1            3 core    556w  Where do probabilities come from?
 mod-f1            4 core   1286w  Watching a probability reveal itself through repetition
-mod-f1            5 core   1314w  Two rules every probability distribution must obey
+mod-f1            5 core   1313w  Two rules every probability distribution must obey
 mod-f1            6 OPT     654w  Calibration: a practical test of whether probability statements mean what they c
 mod-f1            7 core    887w  A probability near 1 is not a guarantee
 mod-f1b           1 core    146w  Start here
@@ -38,26 +38,26 @@ mod-f3            2 core   1438w  Expectation: a probability-weighted average
 mod-f3            3 core    988w  Variance: spread cannot be measured by ordinary signed distance
 mod-f3            4 core   1142w  Standard deviation: put the spread back in original units
 mod-f3            5 core    435w  Variance is expected squared distance from the mean
-mod-f3            6 core   1173w  The units problem: variance is deliberately in squared units
-mod-f3            7 core    557w  The computational identity for variance
-mod-f3            8 core    894w  Variance adds for independent sources of uncertainty
+mod-f3            6 core   1174w  The units problem: variance is deliberately in squared units
+mod-f3            7 core    548w  The computational identity for variance
+mod-f3            8 core    877w  Variance adds for independent sources of uncertainty
 mod-f3            9 OPT     593w  Distribution variance versus a variance estimated from data
 mod-f4            1 core    638w  Start here
 mod-f4            2 core    961w  Joint probability: a complete route through the tree
 mod-f4            3 core   1214w  Marginal probability: add every route that gives the value you care about
-mod-f4            4 core    769w  Marginal probability means “keep this variable, sum away the other one”
+mod-f4            4 core    758w  Marginal probability means “keep this variable, sum away the other one”
 mod-f4            5 core    637w  Conditioning means keep only cases that match the evidence, then renormalise
 mod-f4            6 core    485w  The product rule comes from rearranging the conditional formula
 mod-f4            7 core    980w  The law of total probability adds every hidden route
 mod-f4            8 core   1554w  Bayes reverses the direction of the question
 mod-f4            9 core   1003w  Prior × likelihood ÷ evidence = posterior
-mod-f4           10 OPT     929w  Continuous marginalisation uses integration instead of summation
+mod-f4           10 OPT     924w  Continuous marginalisation uses integration instead of summation
 mod-bernoulli     1 core    500w  Start here
 mod-bernoulli     2 core    683w  The setup: one trial, two mutually exclusive outcomes
 mod-bernoulli     3 core   1010w  The formula, unpacked piece by piece
 mod-bernoulli     4 core    414w  Normalisation can be checked in one line
 mod-bernoulli     5 core   1213w  Mean and variance
-mod-bernoulli     6 core    558w  Derive variance using the fact that X^2=X for 0/1 values
+mod-bernoulli     6 core    552w  Derive variance using the fact that X^2=X for 0/1 values
 mod-bernoulli     7 core    671w  From probability to likelihood: now μ is the unknown
 mod-bernoulli     8 core   1139w  Many Bernoulli observations lead naturally to the Binomial and to cross-entropy
 mod-bernoulli     9 core    872w  Bernoulli is not “the distribution of a coin”
@@ -76,12 +76,12 @@ mod-binomial     10 core   3111w  What if the success probability is unknown?
 mod-binomial     11 core    802w  Reading comparison charts: how μ and N each reshape the distribution
 mod-beta          1 core    645w  Start here
 mod-beta          2 core    867w  There are now two layers of uncertainty
-mod-beta          3 core   1184w  Read the Beta formula by role, not symbol by symbol
+mod-beta          3 core   1166w  Read the Beta formula by role, not symbol by symbol
 mod-beta          4 OPT     664w  Gamma extends the factorial pattern beyond the integers
 mod-beta          5 core    929w  Shape intuition: direction and concentration are different jobs
 mod-beta          6 core   1352w  A useful intuition for a and b: evidence weights that update like counts
-mod-beta          7 core   1168w  Update the prior with real observations
-mod-beta          8 core    964w  Posterior variance quantifies how much uncertainty remains
+mod-beta          7 core   1175w  Update the prior with real observations
+mod-beta          8 core    981w  Posterior variance quantifies how much uncertainty remains
 mod-beta          9 core   1513w  Turn the posterior back into a prediction
 mod-beta         10 OPT     819w  MAP, MLE, and posterior mean answer subtly different questions
 mod-beta         11 OPT     467w  More worked examples — learn the shapes through decisions
@@ -93,8 +93,8 @@ mod-multinomial   2 core   1310w  Build the Multinomial from one trial upward
 mod-multinomial   3 core    849w  Start with one trial: the Categorical distribution
 mod-multinomial   4 core   1247w  1-of-K coding: represent one categorical observation
 mod-multinomial   5 core    432w  The Categorical PMF uses 1-of-K exponents to select the observed category
-mod-multinomial   6 core   1127w  Repeat the categorical trial N times and keep only counts
-mod-multinomial   7 core   1161w  Derive the Multinomial coefficient by undoing over-counting
+mod-multinomial   6 core   1122w  Repeat the categorical trial N times and keep only counts
+mod-multinomial   7 core   1163w  Derive the Multinomial coefficient by undoing over-counting
 mod-multinomial   8 core    601w  Assemble the Multinomial PMF
 mod-multinomial   9 core    639w  Normalisation is the Multinomial theorem in probability clothing
 mod-multinomial  10 core   1027w  Mean, variance, and why category counts are negatively related
@@ -106,8 +106,8 @@ mod-multinomial  15 OPT    2954w  Lagrange multipliers, properly: deriving the M
 mod-dirichlet     1 core   1502w  Start here
 mod-dirichlet     2 core    923w  The random draw is not a class; it is a probability vector
 mod-dirichlet     3 core    819w  The simplex: a map of every valid probability vector
-mod-dirichlet     4 core    734w  The parameter vector α does two jobs at once
-mod-dirichlet     5 core   1184w  Build the Dirichlet density from its parts
+mod-dirichlet     4 core    738w  The parameter vector α does two jobs at once
+mod-dirichlet     5 core   1183w  Build the Dirichlet density from its parts
 mod-dirichlet     6 core   1174w  What happens when α values are below, equal to, or above 1?
 mod-dirichlet     7 core    677w  Dirichlet + Multinomial: the conjugate update
 mod-dirichlet     8 core   1172w  Derive conjugacy with the Multinomial
