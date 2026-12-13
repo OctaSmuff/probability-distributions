@@ -1,0 +1,53 @@
+<div class="specimen-header">
+<canvas aria-label="Small silhouette of a Beta density curve on the interval from 0 to 1." class="specimen-silhouette" height="180" id="silhouette-beta" role="img" style="max-width:100%;touch-action:pan-y" width="270"></canvas>
+<div>
+<div class="specimen-number">Distribution 03</div>
+<div class="specimen-name">The Beta distribution</div>
+<div class="specimen-meta">
+<div><span class="meta-label">Use it when</span>Uncertainty about an unknown probability itself</div>
+<div><span class="meta-label">Variable type</span>Continuous</div>
+<div><span class="meta-label">Parameters</span>a, b — positive shape parameters; observed counts add to them</div>
+</div>
+</div>
+</div>
+<p class="lede">Bernoulli and Binomial assume the success probability $\mu$ is known. Beta is what we use when $\mu$ itself is uncertain and must be learned from evidence.</p>
+<div class="lesson-goals"><div class="lesson-goals-label">By the end of this module, you should be able to</div><ul><li>explain why a probability parameter needs a distribution when it is unknown</li><li>interpret a and b as prior evidence strength and balance</li><li>update Beta beliefs after Bernoulli/Binomial observations</li><li>derive — not just quote — the Gamma recurrence and the Beta normalising constant</li></ul></div>
+<div class="anki-review"><div class="anki-head"><div class="anki-title">Spaced recall · previous concepts</div><div class="anki-sub">Recall before revealing. Self-grade honestly; “Again” lowers mastery and schedules this idea as still weak.</div></div><div class="anki-grid"><div class="anki-card" data-anki-id="mod-beta-0" data-concept="marginal"><div class="anki-q">What does it mean to marginalise a variable?</div><button class="btn btn-ghost anki-reveal">Reveal answer</button><div class="anki-answer">Sum or integrate over that variable so it is no longer explicitly conditioned on or reported.</div><div class="anki-actions"><button class="btn anki-grade" data-grade="again">Again</button><button class="btn anki-grade" data-grade="hard">Hard</button><button class="btn btn-gold anki-grade" data-grade="good">Good</button></div></div><div class="anki-card" data-anki-id="mod-beta-1" data-concept="variance"><div class="anki-q">If a Beta posterior becomes more concentrated around the same mean, what happens to its variance?</div><button class="btn btn-ghost anki-reveal">Reveal answer</button><div class="anki-answer">It decreases: the remaining plausible values of the unknown probability are less spread out.</div><div class="anki-actions"><button class="btn anki-grade" data-grade="again">Again</button><button class="btn anki-grade" data-grade="hard">Hard</button><button class="btn btn-gold anki-grade" data-grade="good">Good</button></div></div></div></div>
+<div class="question-first"><div><div class="qf-kicker">Use Beta when the question is</div><div class="qf-question">“I do not know the true yes/no probability $\mu$. Which values of $\mu$ are plausible?”</div></div><div class="qf-answer">uncertainty about one probability</div></div>
+<div class="bridge-box"><div class="bridge-label">Do not confuse Binomial and Beta</div><p><b>Binomial:</b> $\mu$ is treated as known and the count m is uncertain. <b>Beta:</b> observed success/failure information is used to describe uncertainty about the unknown $\mu$ itself. The horizontal axis has changed from “number of successes” to “possible probability values from 0 to 1.”</p></div>
+<div class="notation-decoder"><div class="notation-title">Symbols you need before the Beta formula</div>
+<div class="notation-row"><div class="notation-symbol">$\mu$</div><div class="notation-meaning">The unknown probability itself. A Beta distribution places density over possible values of $\mu$ from 0 to 1.</div></div>
+<div class="notation-row"><div class="notation-symbol">a, b</div><div class="notation-meaning">Positive shape parameters. In Beta–Bernoulli updating, observed success/failure counts add to them. Their ratio helps locate the distribution and their sum controls concentration; they need not represent literal past observations.</div></div>
+<div class="notation-row"><div class="notation-symbol">$\Gamma$</div><div class="notation-meaning">Gamma function. Here it is part of the normalising constant that makes total area equal 1. For whole numbers, $\Gamma$(n)=(n−1)!, so it is closely related to factorials.</div></div>
+</div>
+<div class="mission-card" data-concept="beta" data-correct="2" data-mission-id="mission-beta" data-xp="20">
+<div class="mission-top"><div class="mission-kicker">Guided challenge · same centre, different confidence</div><div class="mission-reward">+20 XP first try</div></div>
+<div class="mission-question">Beta(2,2) and Beta(20,20) both centre at 0.5. Which one should be much narrower?</div>
+<div class="mission-options"><button class="mission-option" data-index="1">They should have the same width because their means match</button><button class="mission-option" data-index="2">Beta(20,20), because it represents much larger total concentration, reflecting much more accumulated evidence in this example</button><button class="mission-option" data-index="0">Beta(2,2), because its numbers are smaller</button></div>
+<div class="mission-feedback" data-full-feedback="&lt;b&gt;Exactly.&lt;/b&gt; The ratio a:(a+b) controls the centre, while the total a+b controls concentration. Same proportion, larger total → same best guess but greater confidence."><b>Exactly.</b> The ratio a:(a+b) controls the centre, while the total a+b controls concentration. Same proportion, larger total → same best guess but greater confidence.</div>
+</div>
+<p>So far, $\mu$ has been treated as known. Real problems are rarely that convenient. A new coin's bias, a product's true click-through rate, or a population's true support rate must be inferred from data. Beta lets us represent the remaining uncertainty about a probability $\mu$, where 0≤$\mu$≤1.</p>
+<div class="analogy-box">
+<div class="box-label">Analogy · Judging a coin you can't see</div>
+<p>Imagine a friend flipping a coin behind a curtain. You see the results, but you never get to inspect the coin directly. The true bias $\mu$ is therefore not something you observe; it is something you infer.</p><p>Instead of pretending you know one exact value of $\mu$, keep a distribution over the plausible values. After a few flips that distribution may be broad. As evidence accumulates, it can shift and narrow.</p>
+</div>
+<div class="chart-panel play-first">
+<div class="chart-panel-title">Interactive · sequential Bayesian updating (Bishop's Figure 2.3, extended)</div>
+<div class="chart-canvas-wrap"><canvas aria-describedby="chart-readout-7" aria-label="Interactive · sequential Bayesian updating (Bishop's Figure 2.3, extended). Chart; the readout next to it gives the exact values." height="180" id="chart-beta-update" role="img" style="max-width:100%;touch-action:pan-y" width="270"></canvas></div>
+<div class="chart-controls">
+<div class="slider-row"><div class="slider-label"><span>Starting prior: $a_{0}$</span><b id="betau-a0-val">2</b></div><input aria-label="Starting prior: a₀ (slider)" id="betau-a0" max="10" min="0.5" step="0.5" type="range" value="2"/></div>
+<div class="slider-row"><div class="slider-label"><span>Starting prior: $b_{0}$</span><b id="betau-b0-val">2</b></div><input aria-label="Starting prior: b₀ (slider)" id="betau-b0" max="10" min="0.5" step="0.5" type="range" value="2"/></div>
+<div class="btn-row">
+<button class="btn btn-gold" id="betau-heads">Observe: Heads (+1)</button>
+<button class="btn btn-gold" id="betau-tails">Observe: Tails (+1)</button>
+<button class="btn btn-ghost" id="betau-reset">Reset to prior</button>
+</div>
+<div aria-live="polite" class="chart-readout" id="chart-readout-7">
+<div><span>Current a</span><b id="betau-a">2.0</b></div>
+<div><span>Current b</span><b id="betau-b">2.0</b></div>
+<div><span>Posterior mean</span><b id="betau-mean">0.500</b></div>
+<div><span>Real flips observed</span><b id="betau-n">0</b></div>
+</div>
+</div>
+</div>
+<p class="callout-try">Start with <span>$a_0=2$</span> and <span>$b_0=2$</span>, then record one head. The posterior becomes Beta(3,2). Add several more heads. The centre moves toward larger values of $\mu$, and the curve becomes narrower. The first change reflects the direction of the evidence. The second reflects the growing amount of evidence.</p>

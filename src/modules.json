@@ -1,0 +1,995 @@
+[
+  {
+    "id": "mod-f0",
+    "label": "Outcomes, events & sample spaces",
+    "group": "Foundations",
+    "kind": "core",
+    "badge": "die",
+    "classes": [],
+    "lessons": [
+      {
+        "file": "01-start-here.html",
+        "title": "Start here",
+        "optional": false
+      },
+      {
+        "file": "02-start-with-a-random-experiment.html",
+        "title": "Start with a random experiment",
+        "optional": false
+      },
+      {
+        "file": "03-the-sample-space-depends-on-the-question-you-are.html",
+        "title": "The sample space depends on the question you are asking",
+        "optional": false
+      },
+      {
+        "file": "04-an-event-is-a-group-of-outcomes.html",
+        "title": "An event is a group of outcomes",
+        "optional": false
+      },
+      {
+        "file": "05-mutually-exclusive-and-exhaustive-answer-two-dif.html",
+        "title": "Mutually exclusive and exhaustive answer two different questions",
+        "optional": false
+      },
+      {
+        "file": "06-four-pieces-of-set-notation-you-will-keep-seeing.html",
+        "title": "Four pieces of set notation you will keep seeing",
+        "optional": false
+      },
+      {
+        "file": "07-why-we-stop-listing-outcomes-once-problems-get-l.html",
+        "title": "Why we stop listing outcomes once problems get large",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "mod-f1",
+    "label": "What probability measures",
+    "group": "Foundations",
+    "kind": "core",
+    "badge": "measure",
+    "classes": [],
+    "lessons": [
+      {
+        "file": "01-start-here.html",
+        "title": "Start here",
+        "optional": false
+      },
+      {
+        "file": "02-one-quantity-four-common-ways-of-writing-it.html",
+        "title": "One quantity, four common ways of writing it",
+        "optional": false
+      },
+      {
+        "file": "03-where-do-probabilities-come-from.html",
+        "title": "Where do probabilities come from?",
+        "optional": false
+      },
+      {
+        "file": "04-watching-a-probability-reveal-itself-through-rep.html",
+        "title": "Watching a probability reveal itself through repetition",
+        "optional": false
+      },
+      {
+        "file": "05-two-rules-every-probability-distribution-must-ob.html",
+        "title": "Two rules every probability distribution must obey",
+        "optional": false
+      },
+      {
+        "file": "06-calibration-a-practical-test-of-whether-probabil.html",
+        "title": "Calibration: a practical test of whether probability statements mean what they claim",
+        "optional": true
+      },
+      {
+        "file": "07-a-probability-near-1-is-not-a-guarantee.html",
+        "title": "A probability near 1 is not a guarantee",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "mod-f1b",
+    "label": "NOT, OR, AND & independence",
+    "group": "Foundations",
+    "kind": "core",
+    "badge": "venn",
+    "classes": [],
+    "lessons": [
+      {
+        "file": "01-start-here.html",
+        "title": "Start here",
+        "optional": false
+      },
+      {
+        "file": "02-not-use-the-complement.html",
+        "title": "NOT: use the complement",
+        "optional": false
+      },
+      {
+        "file": "03-or-add-routes-but-do-not-double-count-overlap.html",
+        "title": "OR: add routes, but do not double-count overlap",
+        "optional": false
+      },
+      {
+        "file": "04-and-multiply-along-a-route.html",
+        "title": "AND: multiply along a route",
+        "optional": false
+      },
+      {
+        "file": "05-independence-when-given-a-changes-nothing.html",
+        "title": "Independence: when “given A” changes nothing",
+        "optional": false
+      },
+      {
+        "file": "06-trees-make-the-product-and-sum-rules-visible.html",
+        "title": "Trees make the product and sum rules visible",
+        "optional": false
+      },
+      {
+        "file": "07-repeated-independent-trials-create-powers.html",
+        "title": "Repeated independent trials create powers",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "mod-f2",
+    "label": "From outcomes to random variables",
+    "group": "Foundations",
+    "kind": "core",
+    "badge": "mapping",
+    "classes": [],
+    "lessons": [
+      {
+        "file": "01-start-here.html",
+        "title": "Start here",
+        "optional": false
+      },
+      {
+        "file": "02-the-capital-letter-lowercase-letter-convention-m.html",
+        "title": "The capital-letter/lowercase-letter convention matters",
+        "optional": false
+      },
+      {
+        "file": "03-why-bother-translating-to-numbers.html",
+        "title": "Why bother translating to numbers?",
+        "optional": false
+      },
+      {
+        "file": "04-the-support-is-the-set-of-values-the-random-vari.html",
+        "title": "The support is the set of values the random variable can actually take",
+        "optional": false
+      },
+      {
+        "file": "05-indicator-variables-turn-events-into-arithmetic.html",
+        "title": "Indicator variables turn events into arithmetic",
+        "optional": false
+      },
+      {
+        "file": "06-now-a-distribution-has-something-to-distribute-p.html",
+        "title": "Now a distribution has something to distribute probability over",
+        "optional": false
+      },
+      {
+        "file": "07-transformations-create-new-random-variables.html",
+        "title": "Transformations create new random variables",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "mod-f2b",
+    "label": "PMFs, PDFs & CDFs",
+    "group": "Foundations",
+    "kind": "core",
+    "badge": "cdf",
+    "classes": [],
+    "lessons": [
+      {
+        "file": "01-start-here.html",
+        "title": "Start here",
+        "optional": false
+      },
+      {
+        "file": "02-the-can-i-list-the-possible-values-test.html",
+        "title": "The “can I list the possible values?” test",
+        "optional": false
+      },
+      {
+        "file": "03-discrete-variables-exact-values-can-have-positiv.html",
+        "title": "Discrete variables: exact values can have positive probability",
+        "optional": false
+      },
+      {
+        "file": "04-continuous-variables-probability-belongs-to-inte.html",
+        "title": "Continuous variables: probability belongs to intervals, not exact points",
+        "optional": false
+      },
+      {
+        "file": "05-why-p-x-x-0-does-not-mean-exact-values-are-impos.html",
+        "title": "Why P(X=x)=0 does not mean exact values are impossible",
+        "optional": false
+      },
+      {
+        "file": "06-density-can-be-greater-than-1.html",
+        "title": "Density can be greater than 1",
+        "optional": false
+      },
+      {
+        "file": "07-the-cdf-one-language-that-works-for-both.html",
+        "title": "The CDF: one language that works for both",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "mod-f3",
+    "label": "Mean, variance & spread",
+    "group": "Foundations",
+    "kind": "core",
+    "badge": "balance",
+    "classes": [],
+    "lessons": [
+      {
+        "file": "01-start-here.html",
+        "title": "Start here",
+        "optional": false
+      },
+      {
+        "file": "02-expectation-a-probability-weighted-average.html",
+        "title": "Expectation: a probability-weighted average",
+        "optional": false
+      },
+      {
+        "file": "03-variance-spread-cannot-be-measured-by-ordinary-s.html",
+        "title": "Variance: spread cannot be measured by ordinary signed distance",
+        "optional": false
+      },
+      {
+        "file": "04-standard-deviation-put-the-spread-back-in-origin.html",
+        "title": "Standard deviation: put the spread back in original units",
+        "optional": false
+      },
+      {
+        "file": "05-variance-is-expected-squared-distance-from-the-m.html",
+        "title": "Variance is expected squared distance from the mean",
+        "optional": false
+      },
+      {
+        "file": "06-the-units-problem-variance-is-deliberately-in-sq.html",
+        "title": "The units problem: variance is deliberately in squared units",
+        "optional": false
+      },
+      {
+        "file": "07-the-computational-identity-for-variance.html",
+        "title": "The computational identity for variance",
+        "optional": false
+      },
+      {
+        "file": "08-variance-adds-for-independent-sources-of-uncerta.html",
+        "title": "Variance adds for independent sources of uncertainty",
+        "optional": false
+      },
+      {
+        "file": "09-distribution-variance-versus-a-variance-estimate.html",
+        "title": "Distribution variance versus a variance estimated from data",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "mod-f4",
+    "label": "Conditioning & Bayes",
+    "group": "Foundations",
+    "kind": "core",
+    "badge": "tree",
+    "classes": [],
+    "lessons": [
+      {
+        "file": "01-start-here.html",
+        "title": "Start here",
+        "optional": false
+      },
+      {
+        "file": "02-joint-probability-a-complete-route-through-the-t.html",
+        "title": "Joint probability: a complete route through the tree",
+        "optional": false
+      },
+      {
+        "file": "03-marginal-probability-add-every-route-that-gives.html",
+        "title": "Marginal probability: add every route that gives the value you care about",
+        "optional": false
+      },
+      {
+        "file": "04-marginal-probability-means-keep-this-variable-su.html",
+        "title": "Marginal probability means “keep this variable, sum away the other one”",
+        "optional": false
+      },
+      {
+        "file": "05-conditioning-means-keep-only-cases-that-match-th.html",
+        "title": "Conditioning means keep only cases that match the evidence, then renormalise",
+        "optional": false
+      },
+      {
+        "file": "06-the-product-rule-comes-from-rearranging-the-cond.html",
+        "title": "The product rule comes from rearranging the conditional formula",
+        "optional": false
+      },
+      {
+        "file": "07-the-law-of-total-probability-adds-every-hidden-r.html",
+        "title": "The law of total probability adds every hidden route",
+        "optional": false
+      },
+      {
+        "file": "08-bayes-reverses-the-direction-of-the-question.html",
+        "title": "Bayes reverses the direction of the question",
+        "optional": false
+      },
+      {
+        "file": "09-prior-likelihood-evidence-posterior.html",
+        "title": "Prior × likelihood ÷ evidence = posterior",
+        "optional": false
+      },
+      {
+        "file": "10-continuous-marginalisation-uses-integration-inst.html",
+        "title": "Continuous marginalisation uses integration instead of summation",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "mod-bernoulli",
+    "label": "Bernoulli",
+    "group": "Core distributions",
+    "kind": "core",
+    "badge": "bernoulli",
+    "classes": [],
+    "lessons": [
+      {
+        "file": "01-start-here.html",
+        "title": "Start here",
+        "optional": false
+      },
+      {
+        "file": "02-the-setup-one-trial-two-mutually-exclusive-outco.html",
+        "title": "The setup: one trial, two mutually exclusive outcomes",
+        "optional": false
+      },
+      {
+        "file": "03-the-formula-unpacked-piece-by-piece.html",
+        "title": "The formula, unpacked piece by piece",
+        "optional": false
+      },
+      {
+        "file": "04-normalisation-can-be-checked-in-one-line.html",
+        "title": "Normalisation can be checked in one line",
+        "optional": false
+      },
+      {
+        "file": "05-mean-and-variance.html",
+        "title": "Mean and variance",
+        "optional": false
+      },
+      {
+        "file": "06-derive-variance-using-the-fact-that-x-2-x-for-0.html",
+        "title": "Derive variance using the fact that X^2=X for 0/1 values",
+        "optional": false
+      },
+      {
+        "file": "07-from-probability-to-likelihood-now-is-the-unknow.html",
+        "title": "From probability to likelihood: now μ is the unknown",
+        "optional": false
+      },
+      {
+        "file": "08-many-bernoulli-observations-lead-naturally-to-th.html",
+        "title": "Many Bernoulli observations lead naturally to the Binomial and to cross-entropy",
+        "optional": false
+      },
+      {
+        "file": "09-bernoulli-is-not-the-distribution-of-a-coin.html",
+        "title": "Bernoulli is not “the distribution of a coin”",
+        "optional": false
+      },
+      {
+        "file": "10-more-worked-examples-change-the-story-keep-the-s.html",
+        "title": "More worked examples — change the story, keep the structure",
+        "optional": true
+      },
+      {
+        "file": "11-practical-computation-and-diagnostics.html",
+        "title": "Practical computation and diagnostics",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "mod-binomial",
+    "label": "Binomial",
+    "group": "Core distributions",
+    "kind": "core",
+    "badge": "binomial",
+    "classes": [],
+    "lessons": [
+      {
+        "file": "01-start-here.html",
+        "title": "Start here",
+        "optional": false
+      },
+      {
+        "file": "02-factorial-comes-from-repeated-counting-choices.html",
+        "title": "Factorial comes from repeated counting choices",
+        "optional": false
+      },
+      {
+        "file": "03-n-choose-m-counts-positions-for-the-successes.html",
+        "title": "“N choose m” counts positions for the successes",
+        "optional": false
+      },
+      {
+        "file": "04-build-the-formula-from-one-small-case.html",
+        "title": "Build the formula from one small case",
+        "optional": false
+      },
+      {
+        "file": "05-put-the-pieces-together-the-full-binomial-formul.html",
+        "title": "Put the pieces together: the full Binomial formula",
+        "optional": false
+      },
+      {
+        "file": "06-probability-of-one-arrangement-number-of-arrange.html",
+        "title": "Probability of one arrangement × number of arrangements",
+        "optional": false
+      },
+      {
+        "file": "07-at-least-at-most-problems-are-sums-unless-a-comp.html",
+        "title": "At least / at most problems are sums—unless a complement is shorter",
+        "optional": false
+      },
+      {
+        "file": "08-normalisation-is-guaranteed-by-the-binomial-theo.html",
+        "title": "Normalisation is guaranteed by the binomial theorem",
+        "optional": true
+      },
+      {
+        "file": "09-mean-and-variance-from-the-bernoulli-building-bl.html",
+        "title": "Mean and variance from the Bernoulli building blocks",
+        "optional": false
+      },
+      {
+        "file": "10-what-if-the-success-probability-is-unknown.html",
+        "title": "What if the success probability is unknown?",
+        "optional": false
+      },
+      {
+        "file": "11-reading-comparison-charts-how-and-n-each-reshape.html",
+        "title": "Reading comparison charts: how μ and N each reshape the distribution",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "mod-beta",
+    "label": "Beta",
+    "group": "Core distributions",
+    "kind": "core",
+    "badge": "beta",
+    "classes": [],
+    "lessons": [
+      {
+        "file": "01-start-here.html",
+        "title": "Start here",
+        "optional": false
+      },
+      {
+        "file": "02-there-are-now-two-layers-of-uncertainty.html",
+        "title": "There are now two layers of uncertainty",
+        "optional": false
+      },
+      {
+        "file": "03-read-the-beta-formula-by-role-not-symbol-by-symb.html",
+        "title": "Read the Beta formula by role, not symbol by symbol",
+        "optional": false
+      },
+      {
+        "file": "04-gamma-extends-the-factorial-pattern-beyond-the-i.html",
+        "title": "Gamma extends the factorial pattern beyond the integers",
+        "optional": true
+      },
+      {
+        "file": "05-shape-intuition-direction-and-concentration-are.html",
+        "title": "Shape intuition: direction and concentration are different jobs",
+        "optional": false
+      },
+      {
+        "file": "06-a-useful-intuition-for-a-and-b-evidence-weights.html",
+        "title": "A useful intuition for a and b: evidence weights that update like counts",
+        "optional": false
+      },
+      {
+        "file": "07-update-the-prior-with-real-observations.html",
+        "title": "Update the prior with real observations",
+        "optional": false
+      },
+      {
+        "file": "08-posterior-variance-quantifies-how-much-uncertain.html",
+        "title": "Posterior variance quantifies how much uncertainty remains",
+        "optional": false
+      },
+      {
+        "file": "09-turn-the-posterior-back-into-a-prediction.html",
+        "title": "Turn the posterior back into a prediction",
+        "optional": false
+      },
+      {
+        "file": "10-map-mle-and-posterior-mean-answer-subtly-differe.html",
+        "title": "MAP, MLE, and posterior mean answer subtly different questions",
+        "optional": true
+      },
+      {
+        "file": "11-more-worked-examples-learn-the-shapes-through-de.html",
+        "title": "More worked examples — learn the shapes through decisions",
+        "optional": true
+      },
+      {
+        "file": "12-when-beta-is-not-enough.html",
+        "title": "When Beta is not enough",
+        "optional": true
+      },
+      {
+        "file": "13-why-the-gamma-recurrence-is-true-derive-it-one-s.html",
+        "title": "Why the Gamma recurrence is true — derive it one step at a time",
+        "optional": true
+      },
+      {
+        "file": "14-proving-the-beta-distribution-is-normalised.html",
+        "title": "Proving the Beta distribution is normalised",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "mod-multinomial",
+    "label": "Multinomial",
+    "group": "Core distributions",
+    "kind": "core",
+    "badge": "counts",
+    "classes": [],
+    "lessons": [
+      {
+        "file": "01-start-here.html",
+        "title": "Start here",
+        "optional": false
+      },
+      {
+        "file": "02-build-the-multinomial-from-one-trial-upward.html",
+        "title": "Build the Multinomial from one trial upward",
+        "optional": false
+      },
+      {
+        "file": "03-start-with-one-trial-the-categorical-distributio.html",
+        "title": "Start with one trial: the Categorical distribution",
+        "optional": false
+      },
+      {
+        "file": "04-1-of-k-coding-represent-one-categorical-observat.html",
+        "title": "1-of-K coding: represent one categorical observation",
+        "optional": false
+      },
+      {
+        "file": "05-the-categorical-pmf-uses-1-of-k-exponents-to-sel.html",
+        "title": "The Categorical PMF uses 1-of-K exponents to select the observed category",
+        "optional": false
+      },
+      {
+        "file": "06-repeat-the-categorical-trial-n-times-and-keep-on.html",
+        "title": "Repeat the categorical trial N times and keep only counts",
+        "optional": false
+      },
+      {
+        "file": "07-derive-the-multinomial-coefficient-by-undoing-ov.html",
+        "title": "Derive the Multinomial coefficient by undoing over-counting",
+        "optional": false
+      },
+      {
+        "file": "08-assemble-the-multinomial-pmf.html",
+        "title": "Assemble the Multinomial PMF",
+        "optional": false
+      },
+      {
+        "file": "09-normalisation-is-the-multinomial-theorem-in-prob.html",
+        "title": "Normalisation is the Multinomial theorem in probability clothing",
+        "optional": false
+      },
+      {
+        "file": "10-mean-variance-and-why-category-counts-are-negati.html",
+        "title": "Mean, variance, and why category counts are negatively related",
+        "optional": false
+      },
+      {
+        "file": "11-maximum-likelihood-gives-observed-category-propo.html",
+        "title": "Maximum likelihood gives observed category proportions",
+        "optional": false
+      },
+      {
+        "file": "12-softmax-classification-uses-this-one-hot-likelih.html",
+        "title": "Softmax classification uses this one-hot likelihood directly",
+        "optional": true
+      },
+      {
+        "file": "13-more-worked-examples-move-beyond-toy-labels.html",
+        "title": "More worked examples — move beyond toy labels",
+        "optional": true
+      },
+      {
+        "file": "14-when-ordinary-multinomial-is-not-enough.html",
+        "title": "When ordinary Multinomial is not enough",
+        "optional": false
+      },
+      {
+        "file": "15-lagrange-multipliers-properly-deriving-the-multi.html",
+        "title": "Lagrange multipliers, properly: deriving the Multinomial MLE",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "mod-dirichlet",
+    "label": "Dirichlet",
+    "group": "Core distributions",
+    "kind": "core",
+    "badge": "simplex",
+    "classes": [],
+    "lessons": [
+      {
+        "file": "01-start-here.html",
+        "title": "Start here",
+        "optional": false
+      },
+      {
+        "file": "02-the-random-draw-is-not-a-class-it-is-a-probabili.html",
+        "title": "The random draw is not a class; it is a probability vector",
+        "optional": false
+      },
+      {
+        "file": "03-the-simplex-a-map-of-every-valid-probability-vec.html",
+        "title": "The simplex: a map of every valid probability vector",
+        "optional": false
+      },
+      {
+        "file": "04-the-parameter-vector-does-two-jobs-at-once.html",
+        "title": "The parameter vector α does two jobs at once",
+        "optional": false
+      },
+      {
+        "file": "05-build-the-dirichlet-density-from-its-parts.html",
+        "title": "Build the Dirichlet density from its parts",
+        "optional": false
+      },
+      {
+        "file": "06-what-happens-when-values-are-below-equal-to-or-a.html",
+        "title": "What happens when α values are below, equal to, or above 1?",
+        "optional": false
+      },
+      {
+        "file": "07-dirichlet-multinomial-the-conjugate-update.html",
+        "title": "Dirichlet + Multinomial: the conjugate update",
+        "optional": false
+      },
+      {
+        "file": "08-derive-conjugacy-with-the-multinomial.html",
+        "title": "Derive conjugacy with the Multinomial",
+        "optional": false
+      },
+      {
+        "file": "09-posterior-predictive-probabilities-are-smoothed.html",
+        "title": "Posterior predictive probabilities are smoothed category frequencies",
+        "optional": false
+      },
+      {
+        "file": "10-category-probabilities-are-negatively-correlated.html",
+        "title": "Category probabilities are negatively correlated under the simplex constraint",
+        "optional": false
+      },
+      {
+        "file": "11-more-worked-examples-simplex-intuition-under-pre.html",
+        "title": "More worked examples — simplex intuition under pressure",
+        "optional": true
+      },
+      {
+        "file": "12-dirichlet-multinomial-as-a-model-of-extra-variab.html",
+        "title": "Dirichlet–Multinomial as a model of extra variability",
+        "optional": false
+      },
+      {
+        "file": "13-why-this-update-is-called-smoothing-and-where-it.html",
+        "title": "Why this update is called smoothing — and where it shows up",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "mod-gaussian",
+    "label": "Gaussian",
+    "group": "Core distributions",
+    "kind": "core",
+    "badge": "bell",
+    "classes": [
+      "wide"
+    ],
+    "lessons": [
+      {
+        "file": "01-start-here.html",
+        "title": "Start here",
+        "optional": false
+      },
+      {
+        "file": "02-a-gaussian-is-a-family-not-one-fixed-bell-curve.html",
+        "title": "A Gaussian is a family, not one fixed bell curve",
+        "optional": false
+      },
+      {
+        "file": "03-build-the-gaussian-density-from-centre-and-sprea.html",
+        "title": "Build the Gaussian density from centre and spread",
+        "optional": false
+      },
+      {
+        "file": "04-density-is-not-probability-at-a-point.html",
+        "title": "Density is not probability at a point",
+        "optional": false
+      },
+      {
+        "file": "05-z-scores-put-different-gaussians-on-the-same-rul.html",
+        "title": "z-scores: put different Gaussians on the same ruler",
+        "optional": false
+      },
+      {
+        "file": "06-the-68-95-99-7-rule-converts-into-probability-in.html",
+        "title": "The 68–95–99.7 rule converts σ into probability intuition",
+        "optional": false
+      },
+      {
+        "file": "07-why-the-gaussian-appears-so-often.html",
+        "title": "Why the Gaussian appears so often",
+        "optional": false
+      },
+      {
+        "file": "08-adding-many-small-effects-how-fast-the-bell-appe.html",
+        "title": "Adding many small effects: how fast the bell appears",
+        "optional": false
+      },
+      {
+        "file": "09-two-variables-at-once-the-joint-gaussian.html",
+        "title": "Two variables at once: the joint Gaussian",
+        "optional": false
+      },
+      {
+        "file": "10-learning-and-from-data.html",
+        "title": "Learning μ and σ from data",
+        "optional": false
+      },
+      {
+        "file": "11-maximum-likelihood-estimate-of-why-the-sample-me.html",
+        "title": "Maximum likelihood estimate of μ: why the sample mean wins",
+        "optional": false
+      },
+      {
+        "file": "12-maximum-likelihood-estimate-of-variance.html",
+        "title": "Maximum likelihood estimate of variance",
+        "optional": false
+      },
+      {
+        "file": "13-why-squared-error-regression-is-gaussian-maximum.html",
+        "title": "Why squared-error regression is Gaussian maximum likelihood",
+        "optional": false
+      },
+      {
+        "file": "14-from-one-dimension-to-many-mean-vector-and-covar.html",
+        "title": "From one dimension to many: mean vector and covariance matrix",
+        "optional": true
+      },
+      {
+        "file": "15-change-of-variables-what-a-transform-does-to-a-d.html",
+        "title": "Change of variables: what a transform does to a density (the Jacobian)",
+        "optional": true
+      },
+      {
+        "file": "16-inside-the-covariance-matrix-eigenvectors-eigenv.html",
+        "title": "Inside the covariance matrix: eigenvectors, eigenvalues, and why contours are ellipses",
+        "optional": true
+      },
+      {
+        "file": "17-gaussian-marginals-and-conditionals-stay-gaussia.html",
+        "title": "Gaussian marginals and conditionals stay Gaussian",
+        "optional": true
+      },
+      {
+        "file": "18-a-gaussian-prior-for-an-unknown-gaussian-mean.html",
+        "title": "A Gaussian prior for an unknown Gaussian mean",
+        "optional": false
+      },
+      {
+        "file": "19-gaussian-gaussian-conjugacy-for-an-unknown-mean.html",
+        "title": "Gaussian–Gaussian conjugacy for an unknown mean",
+        "optional": false
+      },
+      {
+        "file": "20-more-worked-examples-learn-what-the-parameters-m.html",
+        "title": "More worked examples — learn what the parameters mean in decisions",
+        "optional": true
+      },
+      {
+        "file": "21-when-gaussian-is-a-poor-model.html",
+        "title": "When Gaussian is a poor model",
+        "optional": false
+      },
+      {
+        "file": "22-proving-the-gaussian-is-normalised-squaring-then.html",
+        "title": "Proving the Gaussian is normalised: squaring, then polar coordinates",
+        "optional": true
+      },
+      {
+        "file": "23-differential-entropy-and-the-gaussian-maximum-en.html",
+        "title": "Differential entropy and the Gaussian maximum-entropy theorem",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "mod-together",
+    "label": "How they all connect",
+    "group": "Bring it together",
+    "kind": "core",
+    "badge": "network",
+    "classes": [
+      "wide"
+    ],
+    "lessons": [
+      {
+        "file": "01-start-here.html",
+        "title": "Start here",
+        "optional": false
+      },
+      {
+        "file": "02-first-ask-what-exactly-is-the-random-quantity.html",
+        "title": "First ask: what exactly is the random quantity?",
+        "optional": false
+      },
+      {
+        "file": "03-observation-models-and-parameter-uncertainty-mod.html",
+        "title": "Observation models and parameter-uncertainty models live on different levels",
+        "optional": false
+      },
+      {
+        "file": "04-the-conjugate-prior-pattern-is-algebraic-shape-m.html",
+        "title": "The conjugate-prior pattern is algebraic shape matching",
+        "optional": false
+      },
+      {
+        "file": "05-conjugacy-is-a-convenience-not-a-law-of-nature.html",
+        "title": "Conjugacy is a convenience, not a law of nature",
+        "optional": false
+      },
+      {
+        "file": "06-a-compact-modelling-workflow.html",
+        "title": "A compact modelling workflow",
+        "optional": false
+      },
+      {
+        "file": "07-game-name-that-distribution.html",
+        "title": "Game: name that distribution",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "mod-math-tools",
+    "label": "Maths toolkit",
+    "group": "Reference & practice",
+    "kind": "reference",
+    "badge": "toolbox",
+    "classes": [
+      "wide"
+    ],
+    "lessons": [
+      {
+        "file": "01-exponents-e-and-logarithms.html",
+        "title": "Exponents, e, and logarithms",
+        "optional": false
+      },
+      {
+        "file": "02-summation-and-product-notation.html",
+        "title": "Summation and product notation",
+        "optional": false
+      },
+      {
+        "file": "03-factorials-combinations-and-multinomial-counting.html",
+        "title": "Factorials, combinations, and Multinomial counting",
+        "optional": false
+      },
+      {
+        "file": "04-derivatives-and-optimisation.html",
+        "title": "Derivatives and optimisation",
+        "optional": false
+      },
+      {
+        "file": "05-definite-integrals-accumulated-area-and-the-fund.html",
+        "title": "Definite integrals, accumulated area, and the Fundamental Theorem",
+        "optional": false
+      },
+      {
+        "file": "06-integration-by-parts.html",
+        "title": "Integration by parts",
+        "optional": false
+      },
+      {
+        "file": "07-partial-derivatives-double-integrals-and-jacobia.html",
+        "title": "Partial derivatives, double integrals, and Jacobians",
+        "optional": false
+      },
+      {
+        "file": "08-constrained-optimisation-and-lagrange-multiplier.html",
+        "title": "Constrained optimisation and Lagrange multipliers",
+        "optional": false
+      },
+      {
+        "file": "09-vectors-matrices-eigenvectors-and-covariance-geo.html",
+        "title": "Vectors, matrices, eigenvectors, and covariance geometry",
+        "optional": false
+      },
+      {
+        "file": "10-surprise-entropy-and-kl-divergence.html",
+        "title": "Surprise, entropy, and KL divergence",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "mod-examples",
+    "label": "36 worked examples",
+    "group": "Reference & practice",
+    "kind": "reference",
+    "badge": "pages",
+    "classes": [
+      "wide"
+    ],
+    "lessons": [
+      {
+        "file": "01-36-worked-examples.html",
+        "title": "36 worked examples",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "mod-practice",
+    "label": "25 mastery problems",
+    "group": "Reference & practice",
+    "kind": "reference",
+    "badge": "summit",
+    "classes": [],
+    "lessons": [
+      {
+        "file": "01-25-mastery-problems.html",
+        "title": "25 mastery problems",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "mod-glossary",
+    "label": "Glossary & formulas",
+    "group": "Reference & practice",
+    "kind": "reference",
+    "badge": "book",
+    "classes": [],
+    "lessons": [
+      {
+        "file": "01-glossary-formula-reference.html",
+        "title": "Glossary & formula reference",
+        "optional": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,161 @@
+mod-f0            1 core    296w  Start here
+mod-f0            2 core    469w  Start with a random experiment
+mod-f0            3 core    512w  The sample space depends on the question you are asking
+mod-f0            4 core    708w  An event is a group of outcomes
+mod-f0            5 core    874w  Mutually exclusive and exhaustive answer two different questions
+mod-f0            6 core    448w  Four pieces of set notation you will keep seeing
+mod-f0            7 core    589w  Why we stop listing outcomes once problems get large
+mod-f1            1 core    271w  Start here
+mod-f1            2 core    442w  One quantity, four common ways of writing it
+mod-f1            3 core    556w  Where do probabilities come from?
+mod-f1            4 core   1286w  Watching a probability reveal itself through repetition
+mod-f1            5 core   1314w  Two rules every probability distribution must obey
+mod-f1            6 OPT     654w  Calibration: a practical test of whether probability statements mean what they c
+mod-f1            7 core    887w  A probability near 1 is not a guarantee
+mod-f1b           1 core    146w  Start here
+mod-f1b           2 core    907w  NOT: use the complement
+mod-f1b           3 core   1015w  OR: add routes, but do not double-count overlap
+mod-f1b           4 core   1046w  AND: multiply along a route
+mod-f1b           5 core   1520w  Independence: when “given A” changes nothing
+mod-f1b           6 core    475w  Trees make the product and sum rules visible
+mod-f1b           7 core    799w  Repeated independent trials create powers
+mod-f2            1 core    204w  Start here
+mod-f2            2 core    471w  The capital-letter/lowercase-letter convention matters
+mod-f2            3 core    603w  Why bother translating to numbers?
+mod-f2            4 core    567w  The support is the set of values the random variable can actually take
+mod-f2            5 core    972w  Indicator variables turn events into arithmetic
+mod-f2            6 core    751w  Now a distribution has something to distribute probability over
+mod-f2            7 core    770w  Transformations create new random variables
+mod-f2b           1 core    681w  Start here
+mod-f2b           2 core    922w  The “can I list the possible values?” test
+mod-f2b           3 core    682w  Discrete variables: exact values can have positive probability
+mod-f2b           4 core   1603w  Continuous variables: probability belongs to intervals, not exact points
+mod-f2b           5 core    558w  Why P(X=x)=0 does not mean exact values are impossible
+mod-f2b           6 core    407w  Density can be greater than 1
+mod-f2b           7 core   1763w  The CDF: one language that works for both
+mod-f3            1 core     95w  Start here
+mod-f3            2 core   1438w  Expectation: a probability-weighted average
+mod-f3            3 core    988w  Variance: spread cannot be measured by ordinary signed distance
+mod-f3            4 core   1142w  Standard deviation: put the spread back in original units
+mod-f3            5 core    435w  Variance is expected squared distance from the mean
+mod-f3            6 core   1173w  The units problem: variance is deliberately in squared units
+mod-f3            7 core    557w  The computational identity for variance
+mod-f3            8 core    894w  Variance adds for independent sources of uncertainty
+mod-f3            9 OPT     593w  Distribution variance versus a variance estimated from data
+mod-f4            1 core    638w  Start here
+mod-f4            2 core    961w  Joint probability: a complete route through the tree
+mod-f4            3 core   1214w  Marginal probability: add every route that gives the value you care about
+mod-f4            4 core    769w  Marginal probability means “keep this variable, sum away the other one”
+mod-f4            5 core    637w  Conditioning means keep only cases that match the evidence, then renormalise
+mod-f4            6 core    485w  The product rule comes from rearranging the conditional formula
+mod-f4            7 core    980w  The law of total probability adds every hidden route
+mod-f4            8 core   1554w  Bayes reverses the direction of the question
+mod-f4            9 core   1003w  Prior × likelihood ÷ evidence = posterior
+mod-f4           10 OPT     929w  Continuous marginalisation uses integration instead of summation
+mod-bernoulli     1 core    500w  Start here
+mod-bernoulli     2 core    683w  The setup: one trial, two mutually exclusive outcomes
+mod-bernoulli     3 core   1010w  The formula, unpacked piece by piece
+mod-bernoulli     4 core    414w  Normalisation can be checked in one line
+mod-bernoulli     5 core   1213w  Mean and variance
+mod-bernoulli     6 core    558w  Derive variance using the fact that X^2=X for 0/1 values
+mod-bernoulli     7 core    671w  From probability to likelihood: now μ is the unknown
+mod-bernoulli     8 core   1139w  Many Bernoulli observations lead naturally to the Binomial and to cross-entropy
+mod-bernoulli     9 core    872w  Bernoulli is not “the distribution of a coin”
+mod-bernoulli    10 OPT     405w  More worked examples — change the story, keep the structure
+mod-bernoulli    11 OPT     480w  Practical computation and diagnostics
+mod-binomial      1 core    582w  Start here
+mod-binomial      2 core    365w  Factorial comes from repeated counting choices
+mod-binomial      3 core    438w  “N choose m” counts positions for the successes
+mod-binomial      4 core    878w  Build the formula from one small case
+mod-binomial      5 core    970w  Put the pieces together: the full Binomial formula
+mod-binomial      6 core    940w  Probability of one arrangement × number of arrangements
+mod-binomial      7 core    440w  At least / at most problems are sums—unless a complement is shorter
+mod-binomial      8 OPT     716w  Normalisation is guaranteed by the binomial theorem
+mod-binomial      9 core   1152w  Mean and variance from the Bernoulli building blocks
+mod-binomial     10 core   3111w  What if the success probability is unknown?
+mod-binomial     11 core    802w  Reading comparison charts: how μ and N each reshape the distribution
+mod-beta          1 core    645w  Start here
+mod-beta          2 core    867w  There are now two layers of uncertainty
+mod-beta          3 core   1184w  Read the Beta formula by role, not symbol by symbol
+mod-beta          4 OPT     664w  Gamma extends the factorial pattern beyond the integers
+mod-beta          5 core    929w  Shape intuition: direction and concentration are different jobs
+mod-beta          6 core   1352w  A useful intuition for a and b: evidence weights that update like counts
+mod-beta          7 core   1168w  Update the prior with real observations
+mod-beta          8 core    964w  Posterior variance quantifies how much uncertainty remains
+mod-beta          9 core   1513w  Turn the posterior back into a prediction
+mod-beta         10 OPT     819w  MAP, MLE, and posterior mean answer subtly different questions
+mod-beta         11 OPT     467w  More worked examples — learn the shapes through decisions
+mod-beta         12 OPT     433w  When Beta is not enough
+mod-beta         13 OPT    4791w  Why the Gamma recurrence is true — derive it one step at a time
+mod-beta         14 OPT    3107w  Proving the Beta distribution is normalised
+mod-multinomial   1 core    554w  Start here
+mod-multinomial   2 core   1310w  Build the Multinomial from one trial upward
+mod-multinomial   3 core    849w  Start with one trial: the Categorical distribution
+mod-multinomial   4 core   1247w  1-of-K coding: represent one categorical observation
+mod-multinomial   5 core    432w  The Categorical PMF uses 1-of-K exponents to select the observed category
+mod-multinomial   6 core   1127w  Repeat the categorical trial N times and keep only counts
+mod-multinomial   7 core   1161w  Derive the Multinomial coefficient by undoing over-counting
+mod-multinomial   8 core    601w  Assemble the Multinomial PMF
+mod-multinomial   9 core    639w  Normalisation is the Multinomial theorem in probability clothing
+mod-multinomial  10 core   1027w  Mean, variance, and why category counts are negatively related
+mod-multinomial  11 core    839w  Maximum likelihood gives observed category proportions
+mod-multinomial  12 OPT    1221w  Softmax classification uses this one-hot likelihood directly
+mod-multinomial  13 OPT     428w  More worked examples — move beyond toy labels
+mod-multinomial  14 core    555w  When ordinary Multinomial is not enough
+mod-multinomial  15 OPT    2954w  Lagrange multipliers, properly: deriving the Multinomial MLE
+mod-dirichlet     1 core   1502w  Start here
+mod-dirichlet     2 core    923w  The random draw is not a class; it is a probability vector
+mod-dirichlet     3 core    819w  The simplex: a map of every valid probability vector
+mod-dirichlet     4 core    734w  The parameter vector α does two jobs at once
+mod-dirichlet     5 core   1184w  Build the Dirichlet density from its parts
+mod-dirichlet     6 core   1174w  What happens when α values are below, equal to, or above 1?
+mod-dirichlet     7 core    677w  Dirichlet + Multinomial: the conjugate update
+mod-dirichlet     8 core   1172w  Derive conjugacy with the Multinomial
+mod-dirichlet     9 core    911w  Posterior predictive probabilities are smoothed category frequencies
+mod-dirichlet    10 core   1082w  Category probabilities are negatively correlated under the simplex constraint
+mod-dirichlet    11 OPT     328w  More worked examples — simplex intuition under pressure
+mod-dirichlet    12 core    710w  Dirichlet–Multinomial as a model of extra variability
+mod-dirichlet    13 core   1359w  Why this update is called smoothing — and where it shows up
+mod-gaussian      1 core   1313w  Start here
+mod-gaussian      2 core    803w  A Gaussian is a family, not one fixed bell curve
+mod-gaussian      3 core   1245w  Build the Gaussian density from centre and spread
+mod-gaussian      4 core    563w  Density is not probability at a point
+mod-gaussian      5 core   1473w  z-scores: put different Gaussians on the same ruler
+mod-gaussian      6 core    846w  The 68–95–99.7 rule converts σ into probability intuition
+mod-gaussian      7 core    719w  Why the Gaussian appears so often
+mod-gaussian      8 core   1081w  Adding many small effects: how fast the bell appears
+mod-gaussian      9 core    954w  Two variables at once: the joint Gaussian
+mod-gaussian     10 core    959w  Learning μ and σ from data
+mod-gaussian     11 core   2292w  Maximum likelihood estimate of μ: why the sample mean wins
+mod-gaussian     12 core   2322w  Maximum likelihood estimate of variance
+mod-gaussian     13 core    833w  Why squared-error regression is Gaussian maximum likelihood
+mod-gaussian     14 OPT    1489w  From one dimension to many: mean vector and covariance matrix
+mod-gaussian     15 OPT    3014w  Change of variables: what a transform does to a density (the Jacobian)
+mod-gaussian     16 OPT    3156w  Inside the covariance matrix: eigenvectors, eigenvalues, and why contours are el
+mod-gaussian     17 OPT     819w  Gaussian marginals and conditionals stay Gaussian
+mod-gaussian     18 core   1030w  A Gaussian prior for an unknown Gaussian mean
+mod-gaussian     19 core    904w  Gaussian–Gaussian conjugacy for an unknown mean
+mod-gaussian     20 OPT     378w  More worked examples — learn what the parameters mean in decisions
+mod-gaussian     21 core    670w  When Gaussian is a poor model
+mod-gaussian     22 OPT    2835w  Proving the Gaussian is normalised: squaring, then polar coordinates
+mod-gaussian     23 OPT    3284w  Differential entropy and the Gaussian maximum-entropy theorem
+mod-together      1 core   1252w  Start here
+mod-together      2 core    512w  First ask: what exactly is the random quantity?
+mod-together      3 core    555w  Observation models and parameter-uncertainty models live on different levels
+mod-together      4 core    562w  The conjugate-prior pattern is algebraic shape matching
+mod-together      5 core    874w  Conjugacy is a convenience, not a law of nature
+mod-together      6 core    664w  A compact modelling workflow
+mod-together      7 core  (game)  Game: name that distribution
+mod-math-tools    1 core    782w  Exponents, e, and logarithms
+mod-math-tools    2 core    429w  Summation and product notation
+mod-math-tools    3 core    629w  Factorials, combinations, and Multinomial counting
+mod-math-tools    4 core    733w  Derivatives and optimisation
+mod-math-tools    5 core    709w  Definite integrals, accumulated area, and the Fundamental Theorem
+mod-math-tools    6 core    634w  Integration by parts
+mod-math-tools    7 core    695w  Partial derivatives, double integrals, and Jacobians
+mod-math-tools    8 core    568w  Constrained optimisation and Lagrange multipliers
+mod-math-tools    9 core    547w  Vectors, matrices, eigenvectors, and covariance geometry
+mod-math-tools   10 core    884w  Surprise, entropy, and KL divergence
+mod-examples      1 core   7460w  36 worked examples
+mod-practice      1 core    644w  25 mastery problems
+mod-glossary      1 core    742w  Glossary & formula reference

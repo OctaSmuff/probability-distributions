@@ -1,0 +1,23 @@
+{
+  "title": "Name that distribution",
+  "intro": "Eight real situations. For each one, pick the distribution that fits. Ask yourself what is random, and what values it can take.",
+  "choices": ["Bernoulli", "Binomial", "Beta", "Multinomial", "Dirichlet", "Gaussian"],
+  "rounds": [
+    {"s": "Whether one visitor clicks a particular ad.", "answer": "Bernoulli",
+     "why": "One trial with two outcomes, click or no click."},
+    {"s": "The number of faulty chips in a batch of 50, where each chip fails independently with the same probability.", "answer": "Binomial",
+     "why": "A count of successes over a fixed number of independent yes/no trials."},
+    {"s": "Your uncertainty about a coin's true heads probability after watching 12 flips.", "answer": "Beta",
+     "why": "The uncertain quantity is itself a probability between 0 and 1."},
+    {"s": "How 200 survey answers split across 5 options.", "answer": "Multinomial",
+     "why": "Counts across more than two categories from a fixed number of trials."},
+    {"s": "Your uncertainty about the mix of topics a reader enjoys, a probability for each of 4 topics.", "answer": "Dirichlet",
+     "why": "The uncertain quantity is a whole probability vector that must add to 1."},
+    {"s": "The reading error of a well-calibrated kitchen scale.", "answer": "Gaussian",
+     "why": "A continuous measurement whose errors cluster symmetrically around zero."},
+    {"s": "Which of 10 classes a single photo belongs to, according to a classifier.", "answer": "Multinomial",
+     "why": "One draw from several categories: the Categorical distribution, which is a Multinomial with N = 1 (1-of-K coding)."},
+    {"s": "Your belief about the share of voters who support a policy, before the poll has finished.", "answer": "Beta",
+     "why": "A single unknown proportion between 0 and 1, which you update as responses arrive."}
+  ]
+}

@@ -1,0 +1,64 @@
+<h2>Two variables at once: the joint Gaussian</h2>
+<p>So far, the Gaussian has described one continuous variable. Many problems involve several related variables, such as a part's length and weight. With two Gaussian variables, the density becomes a surface over pairs <span>$(x_1,x_2)$</span>. Each point on the floor represents one pair of values. The height of the surface gives the density assigned to that pair.</p>
+<div class="analogy-box">
+<div class="box-label">Analogy · A hill that knows about correlation</div>
+<p>For two variables, a joint Gaussian can be pictured as a hill over a two-dimensional floor. If the variables are uncorrelated and have the same scale, the contours look circular.</p><p>If the variables tend to move together, the contours stretch into a tilted ellipse. The direction of the tilt shows the relationship; the width of the ellipse shows how much uncertainty remains.</p>
+</div>
+<h3>A useful Gaussian property: marginals and conditionals stay Gaussian</h3>
+<p>Here is one of the most useful facts in Bishop’s whole book, and the reason his Section 2.3 runs so long. There are two natural things you might want to do to that 2D hill:</p>
+<ul style="color:var(--text-onDark-muted); font-size:16px; line-height:2;">
+<li><b style="color:var(--text-onDark)">Marginalise</b> — ignore $x_{2}$ entirely and ask about $x_{1}$ on its own. Geometrically, marginalising removes one coordinate. We add the joint density over every possible value of the variable we no longer want. The result is a one-dimensional distribution for the variable that remains.</li>
+<li><b style="color:var(--text-onDark)">Condition</b> — fix a specific, known value for $x_{2}$ (say, you've just learned $x_{2}$=5 exactly) and ask what $x_{1}$ looks like <i>given</i> that. Geometrically, this is slicing straight through the hill at $x_{2}$=5 with a knife and looking at the shape of the exposed cross-section.</li>
+</ul>
+<p>Bishop shows in Sections 2.3.1–2.3.2 that both operations preserve the Gaussian form exactly. Marginal distributions of a joint Gaussian are Gaussian. Conditional distributions are also Gaussian. This is an exact property, not an approximation.</p>
+<p>For two variables, the exact conditional result is entirely doable with numbers you already know how to compute — multiplication, division, square roots:</p>
+<div class="formula-build" data-derivation-first="true"><div class="fb-kicker">From idea to formula</div><h4>Why the formula has this shape</h4><p class="fb-start">Suppose $X_{1}$ and $X_{2}$ are jointly Gaussian and correlated.</p><ol class="fb-steps"><li>Observe $X_{2}$=v and measure how far v lies from its own mean $\mu_{2}$.</li><li>Scale that departure by the relative spreads $\sigma_{1}$/$\sigma_{2}$ and the correlation $\rho$; this shifts the conditional mean of $X_{1}$.</li><li>Knowing $X_{2}$ supplies information, so the remaining variance of $X_{1}$ shrinks by the factor 1−$\rho^{2}$.</li></ol><div class="fb-why"><b>Why this structure?</b> A stronger absolute correlation makes <span>$x_2$</span> more informative about <span>$x_1$</span>, shifting the conditional mean more and shrinking the conditional variance more.</div><div class="fb-boundary"><b>For now, focus on this.</b> The matrix-algebra derivation is advanced; focus first on the two intuitive effects: mean shifts with correlated evidence, and uncertainty decreases.</div></div>
+<div class="formula-box editorial-formula">
+<div class="box-label">Conditional Gaussian, two-variable case</div>
+<div class="formula math-display"><span>$$X_1\mid (X_2=v)\sim\mathcal N\!\left(\mu_1+\rho\frac{\sigma_1}{\sigma_2}(v-\mu_2),\;\sigma_1^2(1-\rho^2)\right)$$</span></div>
+<div class="formula-note">The conditional mean starts at <span>$\mu_1$</span>. It moves according to how unusual the observed value <span>$v$</span> is for <span>$X_2$</span>. The size and direction of that adjustment depend on the correlation <span>$\rho$</span> and the relative scales <span>$\sigma_1$</span> and <span>$\sigma_2$</span>.</div>
+</div>
+<div class="formula-walkthrough"><div class="fw-kicker">Read the formula</div><p class="fw-read"><b>Read it in words.</b> “after observing <span>$X_2=v$</span>, the conditional distribution of <span>$X_1$</span> is still Gaussian, but its mean and variance change according to correlation.”</p><div class="fw-grid"><div class="fw-part"><div class="fw-title">What each part means</div><ul><li><strong><span>$\rho$</span></strong> — correlation between random variables <span>$X_1$</span> and <span>$X_2$</span>.</li><li><strong><span>$\mu_1+\rho(\sigma_1/\sigma_2)(v-\mu_2)$</span></strong> — conditional mean of <span>$X_1$</span> after observing <span>$X_2=v$</span>.</li><li><strong><span>$\sigma_1^2(1-\rho^2)$</span></strong> — conditional variance of <span>$X_1$</span> after using information from <span>$X_2$</span>.</li></ul></div><div class="fw-part"><div class="fw-title">What the formula is doing</div><p>A stronger absolute correlation makes the observed value of <span>$X_2$</span> more informative about <span>$X_1$</span>, shifting the conditional mean more and shrinking the conditional variance more.</p></div></div><div class="fw-check"><b>Tiny check.</b> If <span>$\rho=0$</span>, the mean and variance are unchanged. For a jointly Gaussian pair, zero correlation means the variables are independent.</div></div>
+<div class="fx-set">
+<p class="lead-in"><b>Using the formula: the conditional Gaussian, mean μ₁ + ρ(σ₁ ÷ σ₂)(v − μ₂) and variance σ₁²(1 − ρ²).</b> Three solved examples show it in practice.</p>
+<div class="guided-example">
+<div class="gx-head"><span class="gx-num">Solved example 1</span><span class="gx-title">Predicting a laser reading from a temperature sensor</span></div>
+<div class="gx-step"><b>Read.</b> Laser reading $X_1$: $\mu_1=70$, $\sigma_1=10$. Temperature sensor $X_2$: $\mu_2=5$, $\sigma_2=2$. Correlation $\rho=0.6$. The sensor reads $v=8$. Find the conditional mean and variance of the laser.</div>
+<div class="gx-step"><b>Mean.</b> $\mu_1+\rho\dfrac{\sigma_1}{\sigma_2}(v-\mu_2)=70+0.6\times\dfrac{10}{2}\times3=79$.</div>
+<div class="gx-step"><b>Variance.</b> $\sigma_1^2(1-\rho^2)=100\times(1-0.36)=64$, so SD $8$.</div>
+<div class="gx-step"><b>Meaning.</b> Knowing the sensor shifts the expectation from 70 to 79 and narrows the spread from SD 10 to SD 8.</div>
+<div class="gx-answer"><strong>Answer:</strong> Mean 79, variance 64 (SD 8).</div>
+</div>
+<div class="guided-example">
+<div class="gx-head"><span class="gx-num">Solved example 2</span><span class="gx-title">Uncorrelated variables carry no information</span></div>
+<div class="gx-step"><b>Read.</b> Same laser, but now $\rho=0$ and the sensor reads 8. Find the conditional mean and variance.</div>
+<div class="gx-step"><b>Mean.</b> $70+0=70$.</div>
+<div class="gx-step"><b>Variance.</b> $100\times(1-0)=100$.</div>
+<div class="gx-step"><b>Meaning.</b> When $\rho=0$ the other reading tells you nothing, so the conditional equals the original distribution.</div>
+<div class="gx-answer"><strong>Answer:</strong> Mean 70, variance 100: unchanged.</div>
+</div>
+<div class="guided-example">
+<div class="gx-head"><span class="gx-num">Solved example 3</span><span class="gx-title">A stronger link</span></div>
+<div class="gx-step"><b>Read.</b> Two readings each have $\mu=20$ and $\sigma=5$, with $\rho=0.8$. The second reads $v=25$. Find the conditional mean and variance of the first.</div>
+<div class="gx-step"><b>Mean.</b> $20+0.8\times\dfrac55\times(25-20)=24$.</div>
+<div class="gx-step"><b>Variance.</b> $25\times(1-0.64)=9$, so SD 3.</div>
+<div class="gx-answer"><strong>Answer:</strong> Mean 24, variance 9 (SD 3).</div>
+</div>
+<p class="lead-in"><b>Your turn.</b> Solve these three the same way as the examples.</p>
+<div class="quick-reveal-v26" data-v26-check="true"><div class="qr-question">$\mu_1=50$, $\sigma_1=4$, $\mu_2=10$, $\sigma_2=2$, $\rho=0.5$ and $v=12$. Find the conditional mean and variance of $X_1$.</div><button class="btn btn-ghost qr-reveal" type="button">Reveal answer</button><div class="qr-answer" hidden="">Mean: $50+0.5\times\tfrac42\times2=52$. Variance: $16\times(1-0.25)=12$.</div></div>
+<div class="quick-reveal-v26" data-v26-check="true"><div class="qr-question">$\mu_1=100$, $\sigma_1=6$, $\mu_2=0$, $\sigma_2=3$, $\rho=-0.5$ and $v=3$. Find the conditional mean and variance of $X_1$.</div><button class="btn btn-ghost qr-reveal" type="button">Reveal answer</button><div class="qr-answer" hidden="">Mean: $100+(-0.5)\times\tfrac63\times3=97$. Variance: $36\times0.75=27$.</div></div>
+<div class="quick-reveal-v26" data-v26-check="true"><div class="qr-question">$\sigma_1=10$ and $\rho=0.9$. Find the conditional variance of $X_1$.</div><button class="btn btn-ghost qr-reveal" type="button">Reveal answer</button><div class="qr-answer" hidden="">$100\times(1-0.81)=19$.</div></div>
+</div>
+<div class="chart-panel">
+<div class="chart-panel-title">Live demo · slicing a correlated 2D Gaussian hill</div>
+<div class="chart-canvas-wrap"><canvas aria-describedby="chart-readout-9" aria-label="slicing a correlated 2D Gaussian hill. Chart; the readout next to it gives the exact values." height="180" id="chart-gaussian-2d" role="img" style="max-width:100%;touch-action:pan-y" width="270"></canvas></div>
+<div class="chart-controls">
+<div class="slider-row"><div class="slider-label"><span>$\rho$ — correlation between $x_{1}$ and $x_{2}$</span><b id="g2d-rho-val">0.70</b></div><input aria-label="ρ — correlation between x₁ and x₂ (slider)" id="g2d-rho" max="0.95" min="-0.95" step="0.05" type="range" value="0.7"/></div>
+<div class="slider-row"><div class="slider-label"><span>Condition on: $x_{2}$ = </span><b id="g2d-v-val">0.0</b></div><input aria-label="Condition on: x₂ = (slider)" id="g2d-v" max="3" min="-3" step="0.1" type="range" value="0"/></div>
+<div aria-live="polite" class="chart-readout" id="chart-readout-9">
+<div><span>Conditional mean of $x_{1}$</span><b id="g2d-out-mean">0.00</b></div>
+<div><span>Conditional std. dev of $x_{1}$</span><b id="g2d-out-std">0.71</b></div>
+</div>
+</div>
+</div>
+<p class="callout-try">First set $\rho$ near 0.9. Move the conditioning value for <span>$x_2$</span> and watch the conditional distribution of <span>$x_1$</span>. Its centre moves because the variables are strongly related, and its spread is relatively narrow. Now set $\rho$ near 0. The conditioning value has little effect on the distribution of <span>$x_1$</span>, because <span>$x_2$</span> carries little information about it.</p>

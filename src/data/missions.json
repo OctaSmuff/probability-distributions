@@ -1,0 +1,111 @@
+{
+  "mod-f0": {
+    "hook": "Roll two fair dice. Which total comes up more often in the long run: 7 or 8?",
+    "options": ["7", "8", "Neither: they are equally likely"],
+    "answer": 0,
+    "solution": "List the sample space as 36 equally likely ordered pairs. A total of 7 comes from (1,6), (2,5), (3,4), (4,3), (5,2), (6,1): six outcomes, so 6/36 ≈ 16.7%. A total of 8 comes from (2,6), (3,5), (4,4), (5,3), (6,2): five outcomes, so 5/36 ≈ 13.9%. Counting the outcomes inside each event settles it.",
+    "where": "Game designers and simulation writers start here: list what can happen before asking how likely it is.",
+    "play": "Before clicking: which event do you think lights up the most faces? Then try each one."
+  },
+  "mod-f1": {
+    "hook": "A forecaster said “70% chance of rain” and it stayed dry. Was the forecast wrong?",
+    "options": ["Yes: it should have rained", "Not necessarily: one day can't tell you", "Yes, unless it rained somewhere nearby"],
+    "answer": 1,
+    "solution": "A 70% forecast expects dry weather on about 3 days in 10. You judge a forecaster by collecting many days they called 70%: if it rained on roughly 70% of them, the forecasts are calibrated. One dry day is exactly the kind of result a 70% forecast allows.",
+    "where": "Weather apps, credit scores and a classifier's confidence are all checked this way.",
+    "play": "Flip 25 times, then 200. Predict first: will the running share of heads settle down or keep jumping around?"
+  },
+  "mod-f1b": {
+    "hook": "There are 23 people in a room. Roughly what is the chance that at least two of them share a birthday?",
+    "options": ["About 6%", "About 25%", "About 50%"],
+    "answer": 2,
+    "solution": "Use NOT: work out the chance that all 23 birthdays differ, then subtract from 1. Person 2 misses person 1's birthday with probability 364/365, person 3 misses both with 363/365, and so on. Multiplying the 22 factors (AND for independent choices) gives about 0.493, so P(at least one match) = 1 − 0.493 ≈ 0.507. That's just over 50%. (This ignores leap years and assumes every birthday is equally likely.)",
+    "where": "The same complement trick is how security engineers estimate hash collisions."
+  },
+  "mod-f2": {
+    "hook": "You flip 3 fair coins and win £1 for every head. Which amount are you most likely to win?",
+    "options": ["£0", "£1 or £2: they tie", "£3"],
+    "answer": 1,
+    "solution": "The 8 equally likely outcomes map to winnings: £0 once (TTT), £1 three times (HTT, THT, TTH), £2 three times (HHT, HTH, THH) and £3 once (HHH). So £1 and £2 each have probability 3/8, while £0 and £3 have 1/8 each. The random variable “winnings” turns messy outcomes into one number you can reason about.",
+    "where": "Turning outcomes into numbers is how every model scores, counts and predicts."
+  },
+  "mod-f2b": {
+    "hook": "Can a probability density be bigger than 1?",
+    "options": ["No: probabilities can't exceed 1", "Yes, as long as the total area is still 1", "Only for discrete variables"],
+    "answer": 1,
+    "solution": "Density is probability per unit length, not probability. A variable spread evenly over [0, 0.5] has density 2 there: height 2 × width 0.5 = area 1. Probabilities come from areas, so the curve's height can exceed 1 while every probability stays between 0 and 1.",
+    "where": "Densities above 1 turn up all the time in anomaly detection and generative models; it isn't a bug.",
+    "play": "Slide the number of bins up. Predict first: what will the bars turn into as they get thinner?"
+  },
+  "mod-f3": {
+    "hook": "Game A pays £10 with probability ½ and nothing otherwise. Game B pays £5 for sure. Which statement is true?",
+    "options": ["A has the higher average", "Same average, but A is riskier", "Same average and the same risk"],
+    "answer": 1,
+    "solution": "Both average £5: for A, 0.5 × £10 + 0.5 × £0 = £5. But A's results sit £5 either side of that mean, so its variance is 0.5 × 25 + 0.5 × 25 = 25 (a standard deviation of £5), while B's is 0. The mean gives the centre; the variance says how far results wander from it.",
+    "where": "Finance, A/B testing and machine-learning loss functions all trade the average off against the spread.",
+    "play": "Move probability weight toward the ends. Predict first: does the mean move, the spread, or both?"
+  },
+  "mod-f4": {
+    "hook": "A test catches 99% of people who have a disease and wrongly flags 5% of healthy people. 1 in 100 people has the disease. You test positive. Roughly how likely is it that you have it?",
+    "options": ["About 99%", "About 95%", "About 17%"],
+    "answer": 2,
+    "solution": "Imagine 10,000 people. 100 have the disease, and 99 of them test positive. Of the 9,900 healthy people, 5% (495) also test positive. So only 99 of the 594 positives are real: 99/594 ≈ 16.7%. Because the disease is rare, false alarms outnumber true cases. Turning P(positive | disease) into P(disease | positive) is exactly what Bayes' theorem does.",
+    "where": "Spam filters, medical screening and fraud alerts all depend on this base-rate effect.",
+    "play": "Set a low prior (a rare condition) and strong evidence. Predict first: will the posterior be high, or still fairly low?"
+  },
+  "mod-bernoulli": {
+    "hook": "A 0/1 variable equals 1 with probability μ. Which value of μ makes it hardest to predict (the biggest variance)?",
+    "options": ["μ = 0.1", "μ = 0.5", "μ = 0.9"],
+    "answer": 1,
+    "solution": "A Bernoulli variable has variance μ(1 − μ). That is 0.09 at μ = 0.1 or μ = 0.9, and it peaks at 0.25 when μ = 0.5. A fair coin is the hardest yes/no outcome to predict; a heavily biased one is nearly certain.",
+    "where": "Click or no click, spam or not, churn or stay: every binary label in machine learning is a Bernoulli outcome.",
+    "play": "Drag μ from 0.1 to 0.9. Predict first: where will the variance readout be largest?"
+  },
+  "mod-binomial": {
+    "hook": "A basketball player makes 70% of free throws. In 10 shots, how likely is it that they make exactly 7?",
+    "options": ["About 70%", "About 50%", "About 27%"],
+    "answer": 2,
+    "solution": "Exactly 7 out of 10 has probability C(10,7) · 0.7⁷ · 0.3³ = 120 × 0.0824 × 0.027 ≈ 0.267. Seven is the single most likely count, but 6, 8 and the other counts share the rest of the probability, so exactly 7 happens only about a quarter of the time.",
+    "where": "Defect counts, conversions out of N visitors and A/B test results are all Binomial.",
+    "play": "Set N = 10 and μ = 0.7. Predict first: which bar is tallest, and is it taller than 0.5?"
+  },
+  "mod-beta": {
+    "hook": "Seller A has 3 reviews, all positive. Seller B has 100 reviews, 90 of them positive. Which seller is more likely to give you a good experience?",
+    "options": ["Seller A: 100% beats 90%", "Seller B", "There's no way to tell"],
+    "answer": 1,
+    "solution": "Start from a uniform Beta(1,1) belief about each seller's true positive rate. A's 3 out of 3 gives Beta(4,1), with mean 4/5 = 0.80. B's 90 out of 100 gives Beta(91,11), with mean 91/102 ≈ 0.89. Three reviews are weak evidence, so A's belief stays wide and is pulled toward the middle, while B's is narrow around 0.89. The Beta distribution is how you put a number on “how sure”.",
+    "where": "Ranking products, ads and A/B variants that have only a little data uses exactly this idea.",
+    "play": "Add a few heads, then a few tails. Predict first: does the curve get narrower with every observation, or only with heads?"
+  },
+  "mod-multinomial": {
+    "hook": "Roll a fair die 6 times. What is the chance that every face appears exactly once?",
+    "options": ["About 50%", "About 15%", "About 1.5%"],
+    "answer": 2,
+    "solution": "The Multinomial counting formula gives 6!/(1!·1!·1!·1!·1!·1!) = 720 orderings, each with probability (1/6)⁶ = 1/46,656. So the chance is 720/46,656 ≈ 1.5%. Perfectly even counts are surprisingly rare, even when every face is equally likely.",
+    "where": "Word counts in documents, votes across parties and class labels in a dataset are all Multinomial counts.",
+    "play": "Roll a batch and compare the bars with the expected counts. Predict first: will the bars match the expectation exactly?"
+  },
+  "mod-dirichlet": {
+    "hook": "A news app has 3 topics. Your first 3 clicks are all Sports. Starting from a Dirichlet(1,1,1) prior, what probability should it give to your next click being Politics?",
+    "options": ["0: you've never clicked it", "About 17%", "About 33%"],
+    "answer": 1,
+    "solution": "Add the counts to the prior: Dirichlet(1+3, 1+0, 1+0) = Dirichlet(4,1,1). The predicted chance of each topic is its share of the total, 6: Sports 4/6 ≈ 67%, Politics 1/6 ≈ 17% and the third topic 1/6. The prior keeps topics you haven't clicked possible instead of ruling them out after only three clicks.",
+    "where": "This kind of smoothing powers recommenders, language models and topic models.",
+    "play": "Try the presets. Predict first: what do α values below 1 do to where the probability sits on the triangle?"
+  },
+  "mod-gaussian": {
+    "hook": "Adult heights in a population have mean 170 cm and standard deviation 10 cm, and the distribution is roughly bell-shaped. About what share of people are taller than 190 cm?",
+    "options": ["About 2.5%", "About 10%", "About 16%"],
+    "answer": 0,
+    "solution": "190 cm is 2 standard deviations above the mean (z = 2). About 95% of a Gaussian lies within ±2σ, which leaves 5% split equally between the two tails, so about 2.5% (more precisely 2.3%) are taller than 190 cm. The z-score turns any Gaussian question into a question on one standard ruler.",
+    "where": "Measurement noise, sensor readings and the squared-error loss in regression all assume Gaussian errors.",
+    "play": "Drop balls through the Galton board. Predict first: what shape will the pile make, and why?"
+  },
+  "mod-together": {
+    "hook": "You want to model the share of your email that is spam, and update that belief as each message arrives. Which pair do you need?",
+    "options": ["A Gaussian likelihood with a Dirichlet prior", "A Bernoulli likelihood with a Beta prior", "A Multinomial likelihood with a Gaussian prior"],
+    "answer": 1,
+    "solution": "Each email is spam or not: a Bernoulli observation with an unknown rate μ. A Beta prior on μ stays a Beta after every update (Beta(a, b) becomes Beta(a + spam, b + not spam)), so the belief can be updated forever by simple counting. Staying in the same family after an update is the conjugate-prior pattern the whole guide builds toward.",
+    "where": "Online learning systems update their beliefs like this, one message at a time."
+  }
+}

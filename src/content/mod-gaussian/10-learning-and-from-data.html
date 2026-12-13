@@ -1,0 +1,78 @@
+<h2>Learning $\mu$ and $\sigma$ from data</h2>
+<p>Suppose you observe several values and assume they came from a Gaussian distribution. Maximum likelihood asks which $\mu$ and $\sigma^{2}$ make those observations most plausible. The resulting estimates are the familiar sample mean and the mean squared deviation used by the Gaussian likelihood:</p>
+<div class="formula-build" data-derivation-first="true"><div class="fb-kicker">From idea to formula</div><h4>Why the formula has this shape</h4><p class="fb-start">After estimating $\mu$, measure how far each observation lies from it.</p><ol class="fb-steps"><li>Compute residual $x_{n}$−$\mu$̂.</li><li>Square each residual so signs cannot cancel.</li><li>Add the squared residuals.</li><li>For Gaussian maximum likelihood, divide by N to obtain the fitted variance.</li></ol><div class="fb-why"><b>Why this structure?</b> This is the average squared residual under the fitted Gaussian model. The unbiased sample-variance correction uses N−1 for a different estimation goal.</div></div>
+<div class="formula-box editorial-formula">
+<div class="formula math-display"><span>$$\widehat\mu_{\mathrm{MLE}}=\frac1N\sum_{n=1}^{N}x_n,\qquad \widehat\sigma^2_{\mathrm{MLE}}=\frac1N\sum_{n=1}^{N}(x_n-\widehat\mu_{\mathrm{MLE}})^2$$</span></div>
+<div class="formula-note">The Gaussian maximum-likelihood estimate of variance divides by <i>N</i>. It is slightly biased downward because the same sample is also used to estimate the mean. The familiar unbiased sample-variance formula divides by <i>N−1</i> instead.</div>
+</div>
+<div class="formula-walkthrough"><div class="fw-kicker">Read the formula</div><p class="fw-read"><b>Read it in words.</b> Read these together as: “fit the centre with the sample mean, then fit the spread with the average squared distance from that centre.”</p><div class="fw-grid"><div class="fw-part"><div class="fw-title">What each part means</div><ul><li><strong><span>$\widehat\mu_{\mathrm{MLE}}$</span></strong> — sample mean used as the fitted Gaussian centre.</li><li><strong><span>$\widehat\sigma^2_{\mathrm{MLE}}$</span></strong> — MLE variance around that centre.</li><li><strong><span>$1/N$</span></strong> — ordinary averaging factor in maximum likelihood.</li></ul></div><div class="fw-part"><div class="fw-title">What the formula is doing</div><p>The first equation places the fitted bell at the sample mean. The second averages squared residuals around that centre, which determines the fitted variance and therefore the bell’s width.</p></div></div><div class="fw-check"><b>Tiny check.</b> Always compute the fitted mean before computing squared deviations for the variance.</div></div>
+<div class="fx-set">
+<p class="lead-in"><b>Using the formula: Gaussian maximum likelihood, μ̂ = average and σ̂² = average squared deviation.</b> Three solved examples show it in practice.</p>
+<div class="guided-example">
+<div class="gx-head"><span class="gx-num">Solved example 1</span><span class="gx-title">Five laser readings</span></div>
+<div class="gx-step"><b>Read.</b> Readings (km): 49.8, 50.4, 50.1, 50.3, 49.9. Find $\widehat\mu$ and $\widehat\sigma^2$ by maximum likelihood.</div>
+<div class="gx-step"><b>Mean.</b> $\widehat\mu=\dfrac{49.8+50.4+50.1+50.3+49.9}{5}=\dfrac{250.5}{5}=50.1$.</div>
+<div class="gx-step"><b>Deviations.</b> $-0.3,\ 0.3,\ 0,\ 0.2,\ -0.2$, with squares $0.09,\ 0.09,\ 0,\ 0.04,\ 0.04$.</div>
+<div class="gx-step"><b>Variance.</b> $\widehat\sigma^2=\dfrac{0.26}{5}=0.052$, so $\widehat\sigma\approx0.228$ km.</div>
+<div class="gx-answer"><strong>Answer:</strong> $\widehat\mu=50.1$ km, $\widehat\sigma^2=0.052$ km².</div>
+</div>
+<div class="guided-example">
+<div class="gx-head"><span class="gx-num">Solved example 2</span><span class="gx-title">The divisor is $N$</span></div>
+<div class="gx-step"><b>Read.</b> Data 2, 4, 9. Find $\widehat\mu$ and $\widehat\sigma^2_{\mathrm{MLE}}$, and compare with dividing by $N-1$.</div>
+<div class="gx-step"><b>Mean.</b> $\widehat\mu=\tfrac{15}{3}=5$.</div>
+<div class="gx-step"><b>Squared deviations.</b> $9,\ 1,\ 16$, which add to $26$.</div>
+<div class="gx-step"><b>MLE.</b> $\widehat\sigma^2=\tfrac{26}{3}\approx8.67$.</div>
+<div class="gx-step"><b>Compare.</b> Dividing by $N-1=2$ gives $13$. The MLE divides by $N$ and so is smaller.</div>
+<div class="gx-answer"><strong>Answer:</strong> $\widehat\mu=5$, $\widehat\sigma^2\approx8.67$.</div>
+</div>
+<div class="guided-example">
+<div class="gx-head"><span class="gx-num">Solved example 3</span><span class="gx-title">Why the mean is the best centre</span></div>
+<div class="gx-step"><b>Read.</b> Data 2, 4, 9. Add the squared distances from each candidate centre: 3, 5 and 7.</div>
+<div class="gx-step"><b>Centre 3.</b> $1+1+36=38$.</div>
+<div class="gx-step"><b>Centre 5.</b> $9+1+16=26$.</div>
+<div class="gx-step"><b>Centre 7.</b> $25+9+4=38$.</div>
+<div class="gx-step"><b>Meaning.</b> The total is smallest at the mean 5. Maximising the Gaussian likelihood in $\mu$ means minimising this total.</div>
+<div class="gx-answer"><strong>Answer:</strong> The mean, 5, gives the smallest total (26).</div>
+</div>
+<p class="lead-in"><b>Your turn.</b> Solve these three the same way as the examples.</p>
+<div class="quick-reveal-v26" data-v26-check="true"><div class="qr-question">Readings are 8, 10 and 12. Find $\widehat\mu$ and $\widehat\sigma^2$ (divide by $N$).</div><button class="btn btn-ghost qr-reveal" type="button">Reveal answer</button><div class="qr-answer" hidden="">$\widehat\mu=10$. Squares: $4,0,4$. $\widehat\sigma^2=\tfrac83\approx2.67$.</div></div>
+<div class="quick-reveal-v26" data-v26-check="true"><div class="qr-question">Data are 1, 5, 8 and 10. Find $\widehat\mu$.</div><button class="btn btn-ghost qr-reveal" type="button">Reveal answer</button><div class="qr-answer" hidden="">$\dfrac{1+5+8+10}{4}=6$.</div></div>
+<div class="quick-reveal-v26" data-v26-check="true"><div class="qr-question">Four readings are all 3. Find $\widehat\mu$ and $\widehat\sigma^2$.</div><button class="btn btn-ghost qr-reveal" type="button">Reveal answer</button><div class="qr-answer" hidden="">$\widehat\mu=3$. Every deviation is 0, so $\widehat\sigma^2=0$.</div></div>
+</div>
+<p>There's also an elegant way to update the fitted mean <span>$\widehat\mu_N$</span> as each new data point arrives, without re-averaging everything from scratch:</p>
+<div class="formula-build" data-derivation-first="true"><div class="fb-kicker">From idea to formula</div><h4>Why the formula has this shape</h4><p class="fb-start">Suppose <span>$\widehat\mu_{N-1}$</span> is the mean of the first <span>$N-1$</span> observations.</p><ol class="fb-steps"><li>Compare the new value <span>$x_N$</span> with the old mean: <span>$x_N-\widehat\mu_{N-1}$</span>.</li><li>Only <span>$1/N$</span> of that discrepancy should alter the new <span>$N$</span>-point average.</li><li>Add that correction to the old mean.</li></ol><div class="fb-why"><b>Why this structure?</b> The formula is exactly equivalent to recomputing the arithmetic mean from all N observations, but it exposes how the influence of each new point shrinks as N grows.</div></div>
+<div class="formula-box editorial-formula">
+<div class="box-label">Sequential (running) update</div>
+<div class="formula math-display"><span>$$\widehat\mu_N=\widehat\mu_{N-1}+\frac1N\left(x_N-\widehat\mu_{N-1}\right)$$</span></div>
+<div class="formula-note">A running mean reacts strongly to new data when <i>N</i> is small. As <i>N</i> grows, each new observation receives weight 1/N and changes the mean less.</div>
+</div>
+<div class="formula-walkthrough"><div class="fw-kicker">Read the formula</div><p class="fw-read"><b>Read it in words.</b> “update the old mean by moving a fraction <span>$1/N$</span> of the way toward the new observation.”</p><div class="fw-grid"><div class="fw-part"><div class="fw-title">What each part means</div><ul><li><strong><span>$\widehat\mu_{N-1}$</span></strong> — fitted mean before seeing the new value.</li><li><strong><span>$x_N-\widehat\mu_{N-1}$</span></strong> — difference between the new value and the previous fitted mean.</li><li><strong><span>$1/N$</span></strong> — shrinking step size as more data accumulates.</li><li><strong><span>$\widehat\mu_N$</span></strong> — updated fitted mean after <span>$N$</span> observations.</li></ul></div><div class="fw-part"><div class="fw-title">What the formula is doing</div><p>This formula gives the same result as recomputing the full average, but it only needs the previous mean and the new observation.</p></div></div><div class="fw-check"><b>Tiny check.</b> Early observations move the mean more; later observations move it less because <span>$1/N$</span> becomes smaller.</div></div>
+<div class="fx-set">
+<p class="lead-in"><b>Using the formula: the running mean, μ̂ₙ = μ̂ₙ₋₁ + (1 ÷ N)(xₙ − μ̂ₙ₋₁).</b> Three solved examples show it in practice.</p>
+<div class="guided-example">
+<div class="gx-head"><span class="gx-num">Solved example 1</span><span class="gx-title">A fifth laser reading</span></div>
+<div class="gx-step"><b>Read.</b> The mean of 4 readings is 10.05. A fifth reading is 9.70. Update the mean.</div>
+<div class="gx-step"><b>Formula.</b> $\widehat\mu_N=\widehat\mu_{N-1}+\dfrac1N\left(x_N-\widehat\mu_{N-1}\right)$.</div>
+<div class="gx-step"><b>Substitute.</b> $10.05+\tfrac15(9.70-10.05)=10.05-0.07=9.98$.</div>
+<div class="gx-step"><b>Check.</b> The four readings add to $4\times10.05=40.2$; adding 9.70 gives 49.9; $49.9\div5=9.98$.</div>
+<div class="gx-answer"><strong>Answer:</strong> 9.98.</div>
+</div>
+<div class="guided-example">
+<div class="gx-head"><span class="gx-num">Solved example 2</span><span class="gx-title">The first reading</span></div>
+<div class="gx-step"><b>Read.</b> What does the formula give for $N=1$?</div>
+<div class="gx-step"><b>Formula.</b> $\widehat\mu_1=\widehat\mu_0+1\times(x_1-\widehat\mu_0)=x_1$, whatever the starting value.</div>
+<div class="gx-step"><b>Meaning.</b> After one reading the mean is that reading.</div>
+<div class="gx-answer"><strong>Answer:</strong> $\widehat\mu_1=x_1$.</div>
+</div>
+<div class="guided-example">
+<div class="gx-head"><span class="gx-num">Solved example 3</span><span class="gx-title">A big surprise late in the data</span></div>
+<div class="gx-step"><b>Read.</b> After 10 readings the mean is 3. The 11th reading is 14. Update the mean.</div>
+<div class="gx-step"><b>Substitute.</b> $3+\tfrac1{11}(14-3)=3+1=4$.</div>
+<div class="gx-step"><b>Meaning.</b> The jump is $\tfrac1{11}$ of the surprise. Later readings move the mean less and less.</div>
+<div class="gx-answer"><strong>Answer:</strong> 4.</div>
+</div>
+<p class="lead-in"><b>Your turn.</b> Solve these three the same way as the examples.</p>
+<div class="quick-reveal-v26" data-v26-check="true"><div class="qr-question">After 3 readings the mean is 20. The 4th reading is 24. Update the mean.</div><button class="btn btn-ghost qr-reveal" type="button">Reveal answer</button><div class="qr-answer" hidden="">$20+\tfrac14(24-20)=21$.</div></div>
+<div class="quick-reveal-v26" data-v26-check="true"><div class="qr-question">After 9 readings the mean is 5. The 10th reading is 15. Update the mean.</div><button class="btn btn-ghost qr-reveal" type="button">Reveal answer</button><div class="qr-answer" hidden="">$5+\tfrac1{10}(15-5)=6$.</div></div>
+<div class="quick-reveal-v26" data-v26-check="true"><div class="qr-question">The first reading is 8 and the second is 12. Find the mean after the second reading.</div><button class="btn btn-ghost qr-reveal" type="button">Reveal answer</button><div class="qr-answer" hidden="">$8+\tfrac12(12-8)=10$.</div></div>
+</div>

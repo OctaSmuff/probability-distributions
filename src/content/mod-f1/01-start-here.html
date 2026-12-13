@@ -1,0 +1,33 @@
+<div class="eyebrow">Foundations · 1 of 6</div>
+<h1>What does a probability number mean?</h1>
+<p class="lede">A probability is a number between 0 and 1. The important part is learning what that number is claiming—and what it is not claiming—about an uncertain event.</p>
+<div class="lesson-goals"><div class="lesson-goals-label">By the end of this module, you should be able to</div><ul><li>move fluently between fractions, decimals, and percentages</li><li>interpret 0, 1, and values in between</li><li>explain why probabilities over exhaustive outcomes must total 1</li></ul></div>
+<p>A probability can be written in three interchangeable languages. The number <b>0.25</b>, the percentage <b>25%</b>, and the fraction <b>1/4</b> all describe the same amount of probability.</p>
+<div class="translation-strip">
+<div class="translation-cell"><span>Decimal</span><b id="probDecimal">0.50</b></div>
+<div class="translation-cell"><span>Percentage</span><b id="probPercent">50%</b></div>
+<div class="translation-cell"><span>Out of 100 similar trials</span><b id="probHundred">about 50</b></div>
+</div>
+<p class="lead-in"><b>Try this.</b> Drag the slider to change one probability and read it three ways: as a decimal, a percentage and a count out of 100.</p>
+<div class="slider-row">
+<div class="slider-label"><span>Move one probability value</span><b id="probSliderVal">0.50</b></div>
+<input aria-label="Move one probability value (slider)" id="probTranslator" max="1" min="0" step="0.01" type="range" value="0.5"/>
+</div>
+<p class="lead-in"><b>What to notice.</b> All three displays are the same number written differently. 0 means impossible and 1 means certain.</p>
+<div class="analogy-box">
+<div class="box-label">Analogy · A confidence ruler</div>
+<p>Imagine a ruler with <b>impossible</b> at 0, <b>even odds</b> at 0.5, and <b>certain</b> at 1. Probability places an event somewhere on that ruler. The number does not say what <i>must</i> happen on the next trial; it quantifies uncertainty.</p>
+</div>
+<div class="chart-panel play-first">
+<div class="chart-panel-title">Live demo · running frequency of heads</div>
+<div class="chart-canvas-wrap"><canvas aria-describedby="chart-readout-1" aria-label="running frequency of heads. Chart; the readout next to it gives the exact values." height="180" id="chart-lln" role="img" style="max-width:100%;touch-action:pan-y" width="270"></canvas></div>
+<div class="chart-controls">
+<div class="slider-row">
+<div class="slider-label"><span>Underlying probability of heads, $\mu$</span><b id="lln-mu-val">0.50</b></div>
+<input aria-label="Underlying probability of heads, μ (slider)" id="lln-mu" max="0.95" min="0.05" step="0.01" type="range" value="0.5"/>
+</div>
+<div class="btn-row"><button class="btn btn-gold" id="lln-flip1">Flip ×1</button><button class="btn" id="lln-flip25">Flip ×25</button><button class="btn" id="lln-flip200">Flip ×200</button><button class="btn btn-ghost" id="lln-reset">Reset</button></div>
+<div aria-live="polite" class="chart-readout" id="chart-readout-1"><div><span>Flips so far</span><b id="lln-n">0</b></div><div><span>Heads so far</span><b id="lln-heads">0</b></div><div><span>Observed fraction heads</span><b id="lln-freq">—</b></div></div>
+</div>
+</div>
+<p class="lead-in"><b>What to notice.</b> After a few flips the observed fraction jumps around. After hundreds it settles near $\mu$ but rarely lands exactly on it. That settling is the difference between a probability and an observed frequency.</p>

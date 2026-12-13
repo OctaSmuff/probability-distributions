@@ -1,0 +1,48 @@
+<div class="eyebrow">Foundations · 4 of 6</div>
+<h1>Discrete and continuous variables—and why PMFs and PDFs differ</h1>
+<p class="lede">Start with one question: can you list the possible values one by one, or can the value vary continuously along a scale? That decision tells you whether the variable is discrete or continuous.</p>
+<div class="lesson-goals"><div class="lesson-goals-label">By the end of this module, you should be able to</div><ul><li>decide whether a variable is discrete or continuous from the underlying quantity</li><li>explain why PMF height is probability but PDF height is density</li><li>read a CDF as accumulated probability</li></ul></div>
+<p class="lead-in"><b>Try this.</b> Click each example (emails received, true height, shoe size, temperature, age rounded to years) and ask: can I list the allowed values one by one?</p>
+<div class="concept-lab" id="dcMasteryLab">
+<div class="lab-kicker">Interactive lab · do not memorise the labels</div>
+<h2>Discrete versus continuous: counting stones versus measuring a ruler</h2>
+<p>The distinction is not “integers versus decimals.” The real question is <b>what values the variable is allowed to take in the model</b>.</p>
+<div class="dc-compare">
+<div class="lab-card"><h4>Discrete = separated allowed values</h4><p>You can list the possible values one by one, at least in principle. Discrete values come in separate steps. You can have 0, 1, or 2 emails, but not 1.4 emails. Defect counts work the same way.</p><div class="stepping-line"><span class="step-dot" data-v="0" style="left:10%"></span><span class="step-dot" data-v="1" style="left:37%"></span><span class="step-dot" data-v="2" style="left:64%"></span><span class="step-dot" data-v="3" style="left:91%"></span></div></div>
+<div class="lab-card"><h4>Continuous = anywhere along a stretch</h4><p>Between two allowed values there is always another possible value. Height, elapsed time, voltage, and idealised temperature can be refined to more decimal places without hitting a “next” possible value.</p><div class="continuous-line"><span class="zoom-mark" style="left:20%"></span><span class="zoom-mark" style="left:50%"></span><span class="zoom-mark" style="left:80%"></span></div></div>
+</div>
+<div class="misconception-box"><div class="box-label">The important modelling subtlety</div><p><b>The underlying quantity and the recorded data can differ.</b> True age is continuous because time flows continuously; “age in completed years” is a discrete recording of that continuous quantity. A digital thermometer may display 21.3°C, 21.4°C, 21.5°C, yet the physical temperature being approximated is still modelled as continuous.</p></div>
+<div class="visual-analogy">
+<div class="visual-label">Interactive · use the “zoom test”</div>
+<div class="dc-scenario">
+<button class="btn dc-case" data-case="emails">Emails received</button>
+<button class="btn dc-case" data-case="height">True height</button>
+<button class="btn dc-case" data-case="shoe">Shoe size</button>
+<button class="btn dc-case" data-case="temperature">Physical temperature</button>
+<button class="btn dc-case" data-case="rounded-age">Age rounded to years</button>
+</div>
+<div class="dc-output" id="dcCaseOutput"><b>Choose a variable.</b> Ask: if I zoom in between two neighbouring recorded values, are intermediate values actually impossible, or merely unrecorded?</div>
+</div>
+<p><b>Two descriptions for two kinds of variable.</b> The cards below say why a discrete variable gets a PMF (a probability for each separate value) and why a continuous variable gets a PDF (a density that becomes probability only when you multiply by a width).</p>
+<div class="lab-grid">
+<div class="lab-card"><h4>Why a PMF fits discrete variables</h4><p>Probability can be placed directly on individual permitted values. “Exactly 3 defects” can have positive probability because 3 is one allowed value.</p></div>
+<div class="lab-card"><h4>Why a PDF fits continuous variables</h4><p>An exact point has zero width. Probability therefore belongs to <b>intervals</b>; the PDF tells us how densely probability is packed near each value, and area over a range gives probability.</p></div>
+</div>
+<div class="ml-link"><div class="box-label">Machine-learning connection</div><p>A model's output layer depends on this distinction. A classifier predicts probabilities for discrete categories. A regression model predicts or models continuous numerical quantities. The probability rule assigned to the observed data is called the <b>likelihood</b>. Choosing the wrong variable type can therefore lead to the wrong likelihood, training loss, or output representation.</p></div>
+</div>
+<p class="lead-in"><b>What to notice.</b> The test is about the values the model allows, not about decimals. Shoe size has half sizes but is still listable, so it is discrete. True height is continuous even when you round it to record it.</p>
+<div class="section-problem" data-concept="discrete-continuous" data-correct="1" data-problem-id="dc-p1">
+<div class="sp-head"><div class="sp-kicker">Scored problem · variable type</div><div class="sp-score">+18 mastery XP</div></div>
+<div class="sp-question">A website records page-load time to the nearest 0.01 second. What is the best model for the <em>underlying</em> load time?</div>
+<div class="sp-options"><button class="sp-option" data-index="2">Neither, because computers cannot represent infinitely many decimals</button><button class="sp-option" data-index="0">Discrete, because only two decimals are stored</button><button class="sp-option" data-index="1">Continuous, because elapsed time can in principle fall anywhere on a time interval</button></div>
+<div class="sp-feedback" data-explanation="Recording precision does not change the conceptual type of the physical quantity. The stored value is quantised, but elapsed time itself is naturally modelled on a continuum."></div>
+</div>
+<div class="section-problem" data-concept="discrete-continuous" data-correct="2" data-problem-id="dc-p2">
+<div class="sp-head"><div class="sp-kicker">Scored problem · PMF or PDF?</div><div class="sp-score">+18 mastery XP</div></div>
+<div class="sp-question">Which quantity is most naturally modelled with a PMF rather than a PDF?</div>
+<div class="sp-options"><button class="sp-option" data-index="1">Time until a server responds</button><button class="sp-option" data-index="2">Number of failed login attempts before success</button><button class="sp-option" data-index="0">Exact body temperature</button></div>
+<div class="sp-feedback" data-explanation="A count takes separated values 0,1,2,..., so probability can sit directly on those points. Temperature and time are naturally continuous measurements."></div>
+</div>
+<p class="lead-in"><b>Try this.</b> Drag the Number of bins slider from small to large.</p>
+<div class="chart-panel play-first"><div class="chart-panel-title">Live demo · from coarse bins to a smooth density</div><div class="chart-canvas-wrap"><canvas aria-label="From coarse bins to a smooth density. A histogram whose bars become narrower and more numerous as you raise the number of bins, until its outline looks like a smooth density curve." height="180" id="chart-discretize" role="img" style="max-width:100%;touch-action:pan-y" width="270"></canvas></div><div class="chart-controls"><div class="slider-row"><div class="slider-label"><span>Number of bins</span><b id="disc-bins-val">6</b></div><input aria-label="Number of bins (slider)" id="disc-bins" max="80" min="4" step="1" type="range" value="6"/></div></div></div>
+<p class="lead-in"><b>What to notice.</b> With few bins the bars are tall and blocky. With many bins the outline smooths toward a density curve, and each bar gets shorter because it holds less of the probability.</p>

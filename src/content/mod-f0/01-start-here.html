@@ -1,0 +1,42 @@
+<div class="eyebrow">Foundations · 0 of 6</div>
+<h1>Before probability: outcomes, events, and sample spaces</h1>
+<p class="lede">Before we attach numbers to uncertainty, we need to be precise about what can happen. This module gives you the vocabulary every later probability statement relies on.</p>
+<div class="lesson-goals"><div class="lesson-goals-label">By the end of this module, you should be able to</div><ul><li>separate a trial, an outcome, an event, and a sample space</li><li>write a small sample space without missing possibilities</li><li>translate an everyday event into a set of outcomes</li></ul></div>
+<div class="foundation-map">
+<div class="foundation-step current"><b>You are here</b>Possible outcomes</div>
+<div class="foundation-step"><b>Next</b>Attach probabilities</div>
+<div class="foundation-step"><b>Then</b>Combine events</div>
+<div class="foundation-step"><b>Later</b>Build distributions</div>
+</div>
+<p>Suppose you roll one ordinary six-sided die. Before asking <i>how likely</i> anything is, write down everything the die could show:</p>
+<div class="formula-box editorial-formula simple-notation" data-build-not-needed="true">
+<div class="box-label">Sample space</div>
+<div class="formula">Ω = {1, 2, 3, 4, 5, 6}</div>
+<div class="formula-note"><b>Ω (capital omega)</b> is the standard label for the complete set of possible outcomes. The braces { } mean “a collection of things.”</div>
+</div>
+<div class="notation-decoder">
+<div class="notation-title">Vocabulary before arithmetic</div>
+<div class="notation-row"><div class="notation-symbol">Trial</div><div class="notation-meaning">One performance of the uncertain process: one die roll, one coin flip, one customer visit.</div></div>
+<div class="notation-row"><div class="notation-symbol">Outcome</div><div class="notation-meaning">The specific thing that happens on one trial: the die shows 4.</div></div>
+<div class="notation-row"><div class="notation-symbol">Sample space</div><div class="notation-meaning">The complete list of all outcomes that are possible.</div></div>
+<div class="notation-row"><div class="notation-symbol">Event</div><div class="notation-meaning">A question that can be answered yes/no after the trial, represented by one or more outcomes. “Roll at least 5” is the event {5,6}.</div></div>
+</div>
+<p class="lead-in"><b>Try this.</b> Click each event button (Even, At least 5, Exactly 1, Not 6) and watch which faces light up.</p>
+<div class="chart-panel play-first">
+<div class="chart-panel-title">Interactive sample space · choose an event</div>
+<div class="btn-row" id="eventPresetRow">
+<button class="btn btn-gold event-preset" data-event="even">Even</button>
+<button class="btn event-preset" data-event="high">At least 5</button>
+<button class="btn event-preset" data-event="one">Exactly 1</button>
+<button class="btn event-preset" data-event="not6">Not 6</button>
+</div>
+<div class="outcome-grid" id="sampleOutcomeGrid">
+<div class="outcome-chip" data-face="1">1</div><div class="outcome-chip in-event" data-face="2">2</div><div class="outcome-chip" data-face="3">3</div>
+<div class="outcome-chip in-event" data-face="4">4</div><div class="outcome-chip" data-face="5">5</div><div class="outcome-chip in-event" data-face="6">6</div>
+</div>
+<div class="chart-readout">
+<div><span>Outcomes in event</span><b id="sampleEventCount">3 of 6</b></div>
+<div><span>If die is fair</span><b id="sampleEventProb">3/6 = 0.50</b></div>
+</div>
+</div>
+<p class="lead-in"><b>What to notice.</b> The probability is the number of highlighted faces divided by 6. “Not 6” lights five faces, so 5/6; compare that with “Exactly 1”, which lights one.</p>

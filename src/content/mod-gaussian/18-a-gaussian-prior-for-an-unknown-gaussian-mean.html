@@ -1,0 +1,80 @@
+<h2>A Gaussian prior for an unknown Gaussian mean</h2>
+<p>Now suppose $\sigma^{2}$ is known but the mean $\mu$ is uncertain. Give $\mu$ a Gaussian prior, then observe Gaussian data. After applying Bayes' rule, the posterior for $\mu$ is also Gaussian. This is the Gaussian conjugate-prior pattern for an unknown mean.</p>
+<div class="formula-build" data-derivation-first="true"><div class="fb-kicker">From idea to formula</div><h4>Why the formula has this shape</h4><p class="fb-start">A Gaussian prior and Gaussian data both carry information about the same unknown mean.</p><ol class="fb-steps"><li>Convert each variance into precision, 1/variance: smaller variance means more information.</li><li>Independent information adds, so posterior precision equals prior precision plus data precision.</li><li>Convert the total precision back to posterior variance.</li><li>The posterior mean is a weighted average of prior mean and sample mean, with weights proportional to their precisions.</li></ol><div class="fb-why"><b>Why this structure?</b> More precise information receives more weight.</div></div>
+<div class="formula-box editorial-formula">
+<div class="box-label">Bayesian updating of a Gaussian mean</div>
+<div class="formula math-display"><span>$$\frac{1}{\sigma_N^2}=\frac{1}{\sigma_0^2}+\frac{N}{\sigma^2},\qquad \mu_N=\frac{\mu_0/\sigma_0^2+(N/\sigma^2)\bar x}{1/\sigma_0^2+N/\sigma^2}=\sigma_N^2\!\left(\frac{\mu_0}{\sigma_0^2}+\frac{N\bar x}{\sigma^2}\right)$$</span></div>
+<div class="formula-note">Here <span>$\sigma^2$</span> is the known variance of individual observations, while <span>$\sigma_N^2$</span> is the posterior variance of the unknown mean. <span>$\mu_0,\sigma_0^2$</span> describe the prior, and <span>$\bar x$</span> is the sample mean of the <span>$N$</span> new observations.</div>
+</div>
+<div class="formula-walkthrough"><div class="fw-kicker">Read the formula</div><p class="fw-read"><b>Read it in words.</b> “posterior precision equals prior precision plus data precision, and the posterior mean is a precision-weighted average.”</p><div class="fw-grid"><div class="fw-part"><div class="fw-title">What each part means</div><ul><li><strong><span>$1/\sigma_0^2$</span></strong> — prior precision: confidence in the prior mean.</li><li><strong><span>$N/\sigma^2$</span></strong> — precision contributed by <span>$N$</span> observations with known noise variance.</li><li><strong><span>$1/\sigma_N^2$</span></strong> — posterior precision after combining both sources.</li><li><strong><span>$\mu_N$</span></strong> — posterior mean. The middle fraction displays the precision-weighted average explicitly; the final equality uses <span>$\sigma_N^2$</span> as the reciprocal of total precision.</li></ul></div><div class="fw-part"><div class="fw-title">What the formula is doing</div><p>Gaussian conjugacy turns Bayesian updating into weighted averaging. More precise information receives more weight.</p></div></div><div class="fw-check"><b>Tiny check.</b> A very uncertain prior has low precision, so enough data quickly dominates it.</div></div>
+<div class="fx-set">
+<p class="lead-in"><b>Using the formula: updating a Gaussian mean, add the precisions and weight the means by them.</b> Three solved examples show it in practice.</p>
+<div class="guided-example">
+<div class="gx-head"><span class="gx-num">Solved example 1</span><span class="gx-title">The orbiter map and one laser reading</span></div>
+<div class="gx-step"><b>Read.</b> The orbiter map gives a prior $\mathcal N(50,1^2)$ km for the beacon’s distance. One laser reading is 51 km with $\sigma=0.5$ km. Find the posterior mean and standard deviation.</div>
+<div class="gx-step"><b>Precisions.</b> Precision is 1 ÷ variance. Prior: $1/1=1$. Reading: $1/0.25=4$.</div>
+<div class="gx-step"><b>Add.</b> Posterior precision $=1+4=5$, so variance $=0.2$ and SD $\approx0.447$.</div>
+<div class="gx-step"><b>Weighted mean.</b> $\dfrac{50\times1+51\times4}{5}=50.8$.</div>
+<div class="gx-answer"><strong>Answer:</strong> Mean 50.8 km, SD about 0.447 km.</div>
+</div>
+<div class="guided-example">
+<div class="gx-head"><span class="gx-num">Solved example 2</span><span class="gx-title">A vague prior lets the data lead</span></div>
+<div class="gx-step"><b>Read.</b> Prior $\mathcal N(0,10^2)$. One reading is 4 with $\sigma=1$. Find the posterior mean and SD.</div>
+<div class="gx-step"><b>Precisions.</b> Prior: $1/100=0.01$. Reading: $1$.</div>
+<div class="gx-step"><b>Add.</b> $1.01$, so variance $\approx0.990$ and SD $\approx0.995$.</div>
+<div class="gx-step"><b>Mean.</b> $\dfrac{0\times0.01+4\times1}{1.01}\approx3.96$.</div>
+<div class="gx-answer"><strong>Answer:</strong> Mean about 3.96, SD about 0.995.</div>
+</div>
+<div class="guided-example">
+<div class="gx-head"><span class="gx-num">Solved example 3</span><span class="gx-title">Four readings sharpen the answer</span></div>
+<div class="gx-step"><b>Read.</b> Prior $\mathcal N(50,1^2)$. Four readings average 51 with $\sigma=0.5$. Find the posterior mean and SD.</div>
+<div class="gx-step"><b>Precisions.</b> Prior: $1$. Data: $N/\sigma^2=4/0.25=16$.</div>
+<div class="gx-step"><b>Add.</b> $17$, so variance $=\tfrac1{17}\approx0.0588$ and SD $\approx0.243$.</div>
+<div class="gx-step"><b>Mean.</b> $\dfrac{50\times1+51\times16}{17}=\dfrac{866}{17}\approx50.94$.</div>
+<div class="gx-answer"><strong>Answer:</strong> Mean about 50.94 km, SD about 0.243 km.</div>
+</div>
+<p class="lead-in"><b>Your turn.</b> Solve these three the same way as the examples.</p>
+<div class="quick-reveal-v26" data-v26-check="true"><div class="qr-question">Prior $\mathcal N(10,2^2)$ and one reading 14 with $\sigma=1$. Find the posterior mean and variance.</div><button class="btn btn-ghost qr-reveal" type="button">Reveal answer</button><div class="qr-answer" hidden="">Precisions $0.25$ and $1$, total $1.25$. Mean $=\dfrac{10\times0.25+14\times1}{1.25}=13.2$. Variance $=\dfrac1{1.25}=0.8$.</div></div>
+<div class="quick-reveal-v26" data-v26-check="true"><div class="qr-question">Prior $\mathcal N(0,1^2)$ and one reading 4 with $\sigma=1$. Find the posterior mean and variance.</div><button class="btn btn-ghost qr-reveal" type="button">Reveal answer</button><div class="qr-answer" hidden="">Equal precisions (1 and 1), total 2. Mean $=\dfrac{0+4}{2}=2$. Variance $=0.5$.</div></div>
+<div class="quick-reveal-v26" data-v26-check="true"><div class="qr-question">Prior $\mathcal N(20,4^2)$ and nine readings averaging 22 with $\sigma=3$. Find the posterior mean and SD.</div><button class="btn btn-ghost qr-reveal" type="button">Reveal answer</button><div class="qr-answer" hidden="">Prior precision $\tfrac1{16}=0.0625$. Data precision $\tfrac{9}{9}=1$. Total $1.0625$. Mean $=\dfrac{20\times0.0625+22\times1}{1.0625}\approx21.88$. SD $=\sqrt{1/1.0625}\approx0.970$.</div></div>
+</div>
+<div class="analogy-box">
+<div class="box-label">Analogy · Combining two rulers by how much you trust each one</div>
+<p>Precision is the reciprocal of variance: precision = 1/$\sigma^{2}$. High precision means a narrow, concentrated Gaussian; low precision means a broad one.</p><p>This form is especially convenient in Gaussian Bayesian updating. Independent sources of information contribute precision, and those precisions add. A very precise prior therefore resists a small amount of noisy data, while a weak prior gives the data much more influence.</p><p>The weighted posterior mean follows the same idea: each information source pulls the estimate in proportion to how precise it is.</p>
+</div>
+<div class="chart-panel">
+<div class="chart-panel-title">Live demo · Bayesian updating of an unknown Gaussian mean</div>
+<div class="chart-canvas-wrap"><canvas aria-describedby="chart-readout-10" aria-label="Bayesian updating of an unknown Gaussian mean. Chart; the readout next to it gives the exact values." height="180" id="chart-gaussian-bayes" role="img" style="max-width:100%;touch-action:pan-y" width="270"></canvas></div>
+<div class="chart-controls">
+<div class="slider-row"><div class="slider-label"><span>Prior mean $\mu_{0}$</span><b id="gb-mu0-val">0.0</b></div><input aria-label="Prior mean μ₀ (slider)" id="gb-mu0" max="3" min="-3" step="0.1" type="range" value="0"/></div>
+<div class="slider-row"><div class="slider-label"><span>Prior std. dev $\sigma_{0}$ (confidence in that prior)</span><b id="gb-sigma0-val">1.5</b></div><input aria-label="Prior std. dev σ₀ (confidence in that prior) (slider)" id="gb-sigma0" max="3" min="0.3" step="0.1" type="range" value="1.5"/></div>
+<div class="slider-row"><div class="slider-label"><span>True hidden mean (for simulated data)</span><b id="gb-truemu-val">1.5</b></div><input aria-label="True hidden mean (for simulated data) (slider)" id="gb-truemu" max="3" min="-3" step="0.1" type="range" value="1.5"/></div>
+<div class="btn-row">
+<button class="btn btn-gold" id="gb-collect1">Collect 1 measurement</button>
+<button class="btn btn-gold" id="gb-collect10">Collect 10 measurements</button>
+<button class="btn btn-ghost" id="gb-reset">Reset</button>
+</div>
+<div aria-live="polite" class="chart-readout" id="chart-readout-10">
+<div><span>Measurements collected</span><b id="gb-n">0</b></div>
+<div><span>Posterior mean</span><b id="gb-postmean">0.00</b></div>
+<div><span>Posterior std. dev</span><b id="gb-poststd">1.50</b></div>
+</div>
+</div>
+</div>
+<p>Try a deliberately poor prior. Set its mean far from the hidden data-generating mean and give it a very small standard deviation. Then observe how much data are needed before the posterior moves away from that prior. Then collect observations in batches.</p>
+<p>At first the posterior moves reluctantly because the prior is highly concentrated. As enough data accumulates, the likelihood contributes more precision and the posterior is pulled toward the evidence. Bayesian updating does not mean that the prior always dominates. The posterior combines prior information with new evidence. Their relative influence depends on how much information each contributes.</p>
+<div class="intuition-check" data-check-id="check-gauss-1" data-concept="gaussian">
+<div class="check-kicker">Pause and predict</div>
+<div class="check-question">You measure a component's length 4 times and get a sample mean of 10.2cm with some spread. A colleague measures the same component 400 times and also gets a sample mean of 10.2cm. Whose estimate should you trust more?</div>
+<div class="check-options">
+<button class="check-option" data-correct="true">Trust the colleague's — same mean, but built from far more data, so it's far more precise</button><button class="check-option" data-correct="false">Trust them equally — same sample mean</button></div>
+<div class="check-explanation">More observations usually make an estimated mean more precise. The variance of the sample mean decreases as <i>N</i> grows. This matches the earlier Law of Large Numbers demo and the narrowing Beta posterior: more data reduce uncertainty.</div>
+</div>
+<p class="lead-in">One more prediction, this time about two variables together:</p>
+<div class="intuition-check" data-check-id="check-gauss-2" data-concept="gaussian">
+<div class="check-kicker">Pause and predict</div>
+<div class="check-question">Two variables $x_{1}$ and $x_{2}$ are jointly Gaussian with correlation $\rho$=0. What does the conditional distribution of $x_{1}$ given $x_{2}$=v look like, for any value of v?</div>
+<div class="check-options">
+<button class="check-option" data-correct="false">A very narrow spike exactly at v</button><button class="check-option" data-correct="true">Identical to the plain marginal distribution of x₁ — unaffected by v</button></div>
+<div class="check-explanation">Plug $\rho$=0 into the conditional-mean formula: the adjustment term $\rho$($\sigma_{1}$/$\sigma_{2}$)(v−$\mu_{2}$) vanishes entirely, leaving mean=$\mu_{1}$. Plug $\rho$=0 into the conditional-variance formula: the shrink factor (1−$\rho^{2}$)=1, so the variance is untouched too. Because the pair is jointly Gaussian, zero correlation also means independence here. Conditioning on $x_{2}$ therefore leaves the distribution of $x_{1}$ unchanged.</div>
+</div>

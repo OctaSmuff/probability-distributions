@@ -1,0 +1,20 @@
+{
+  "pass": 4,
+  "questions": [
+    {"q": "Two coins are flipped and the order matters (HT is different from TH). How many outcomes are in the sample space?",
+     "options": ["2", "3", "4"], "answer": 2,
+     "why": "HH, HT, TH and TT: four outcomes."},
+    {"q": "P(rain tomorrow) = 0.3. What is P(no rain tomorrow)?",
+     "options": ["0.3", "0.7", "1.3"], "answer": 1,
+     "why": "The complement: 1 − 0.3 = 0.7."},
+    {"q": "Two independent events each have probability 0.5. What is the chance that both happen?",
+     "options": ["0.25", "0.5", "1"], "answer": 0,
+     "why": "Independent events multiply: 0.5 × 0.5 = 0.25."},
+    {"q": "X equals 0 or 10, each with probability 1/2. What is E[X]?",
+     "options": ["0", "5", "10"], "answer": 1,
+     "why": "The weighted average: 0.5 × 0 + 0.5 × 10 = 5."},
+    {"q": "A test has P(positive | disease) = 0.99. Does that mean P(disease | positive) = 0.99?",
+     "options": ["Yes, they're the same thing", "No: it also depends on how common the disease is", "Only if the test never gives false alarms"], "answer": 1,
+     "why": "Conditional probabilities don't reverse freely. P(disease | positive) also depends on the base rate, which is Bayes' theorem."}
+  ]
+}

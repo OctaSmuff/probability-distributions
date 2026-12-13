@@ -1,0 +1,50 @@
+<h2>Dirichlet + Multinomial: the conjugate update</h2>
+<p>Now combine a Dirichlet prior with observed Multinomial counts <span>$m_1,\ldots,m_K$</span>. Bayes' rule multiplies the prior by the likelihood. Collecting the powers of each <span>$\mu_k$</span> produces another Dirichlet distribution:</p>
+<div class="formula-build" data-derivation-first="true"><div class="fb-kicker">From idea to formula</div><h4>Why the formula has this shape</h4><p class="fb-start">Start with prior parameters <span>$\alpha_1,\ldots,\alpha_K$</span> and observed counts <span>$m_1,\ldots,m_K$</span>.</p><ol class="fb-steps"><li>Category 1 contributes <span>$m_1$</span> new observations, so <span>$\alpha_1$</span> becomes <span>$\alpha_1+m_1$</span>.</li><li>Category 2 contributes <span>$m_2$</span>, so <span>$\alpha_2$</span> becomes <span>$\alpha_2+m_2$</span>.</li><li>Repeat this for every category.</li><li>Collect the updated components into the vector <span>$\boldsymbol\alpha+\mathbf m$</span>.</li></ol><div class="fb-why"><b>Why this structure?</b> The posterior stays Dirichlet because the Multinomial likelihood adds directly to the Dirichlet exponents.</div></div>
+<div class="formula-box editorial-formula">
+<div class="formula math-display"><span>$$\boldsymbol{\mu}\mid\mathbf m,\boldsymbol{\alpha}\sim\operatorname{Dir}(\boldsymbol{\alpha}+\mathbf m),\qquad \alpha_k'=\alpha_k+m_k$$</span></div>
+<div class="formula-note">Dirichlet is conjugate to the Multinomial. After observing category counts, add each count to the matching $\alpha$ parameter. The posterior is another Dirichlet distribution.</div>
+</div>
+<div class="formula-walkthrough"><div class="fw-kicker">Read the formula</div><p class="fw-read"><b>Read it in words.</b> “update every Dirichlet concentration parameter by adding the observed count for that category.”</p><div class="fw-grid"><div class="fw-part"><div class="fw-title">What each part means</div><ul><li><strong><span>$\boldsymbol\mu\mid\mathbf m,\boldsymbol\alpha$</span></strong> — the probability vector after conditioning on the observed counts.</li><li><strong><span>$\operatorname{Dir}(\boldsymbol\alpha+\mathbf m)$</span></strong> — the posterior remains Dirichlet.</li><li><strong><span>$\alpha_k$</span></strong> — prior concentration for category <span>$k$</span>.</li><li><strong><span>$m_k$</span></strong> — new observed count.</li><li><strong><span>$\alpha'_k=\alpha_k+m_k$</span></strong> — component-by-component posterior update.</li></ul></div><div class="fw-part"><div class="fw-title">What the formula is doing</div><p>Each category updates independently at the parameter level, while the resulting probability vector still obeys the shared sum-to-1 constraint.</p></div></div><div class="fw-check"><b>Tiny check.</b> Dir(2,2,2) + counts (3,1,6) → Dir(5,3,8).</div></div>
+<div class="fx-set">
+<p class="lead-in"><b>Using the formula: the Dirichlet update, Dir(α) → Dir(α + m).</b> Three solved examples show it in practice.</p>
+<div class="guided-example">
+<div class="gx-head"><span class="gx-num">Solved example 1</span><span class="gx-title">Tasting twenty sips</span></div>
+<div class="gx-step"><b>Read.</b> The master’s note is $\operatorname{Dir}(2,3,5)$. Twenty sips give 4 fire, 10 frost and 6 storm. Find the new note and its mean.</div>
+<div class="gx-step"><b>Rule.</b> Add each count to its matching $\alpha_k$.</div>
+<div class="gx-step"><b>Update.</b> $(2+4,\ 3+10,\ 5+6)=(6,13,11)$.</div>
+<div class="gx-step"><b>Mean.</b> $\alpha_0=30$, so $\left(\tfrac6{30},\tfrac{13}{30},\tfrac{11}{30}\right)\approx(0.20,0.43,0.37)$.</div>
+<div class="gx-answer"><strong>Answer:</strong> $\operatorname{Dir}(6,13,11)$.</div>
+</div>
+<div class="guided-example">
+<div class="gx-head"><span class="gx-num">Solved example 2</span><span class="gx-title">A flat start and a prediction</span></div>
+<div class="gx-step"><b>Read.</b> Start from $\operatorname{Dir}(1,1,1)$. Five sips give 0 fire, 4 frost and 1 storm. Find the note and the probability that the next sip is fire.</div>
+<div class="gx-step"><b>Update.</b> $(1+0,\ 1+4,\ 1+1)=(1,5,2)$.</div>
+<div class="gx-step"><b>Predict.</b> The next sip is fire with probability $\dfrac{1}{8}$, since $\alpha_0=8$.</div>
+<div class="gx-step"><b>Meaning.</b> Fire keeps a probability of $\tfrac18$ even though no fire has been tasted yet.</div>
+<div class="gx-answer"><strong>Answer:</strong> $\operatorname{Dir}(1,5,2)$; the next sip is fire with probability $\tfrac18$.</div>
+</div>
+<div class="guided-example">
+<div class="gx-head"><span class="gx-num">Solved example 3</span><span class="gx-title">Batches in any order</span></div>
+<div class="gx-step"><b>Read.</b> Start from $\operatorname{Dir}(2,2,2)$. First taste $(3,1,0)$, then $(1,2,2)$. Compare with tasting $(4,3,2)$ at once.</div>
+<div class="gx-step"><b>Step by step.</b> After the first batch: $(5,3,2)$. After the second: $(6,5,4)$.</div>
+<div class="gx-step"><b>All at once.</b> $(2+4,\ 2+3,\ 2+2)=(6,5,4)$.</div>
+<div class="gx-step"><b>Same answer.</b> Updating just adds counts, so the order does not matter.</div>
+<div class="gx-answer"><strong>Answer:</strong> $\operatorname{Dir}(6,5,4)$ both ways.</div>
+</div>
+<p class="lead-in"><b>Your turn.</b> Solve these three the same way as the examples.</p>
+<div class="quick-reveal-v26" data-v26-check="true"><div class="qr-question">The note is $\operatorname{Dir}(3,3,3)$ and the sips are $(5,0,2)$. Find the new note.</div><button class="btn btn-ghost qr-reveal" type="button">Reveal answer</button><div class="qr-answer" hidden="">$(3+5,\ 3+0,\ 3+2)=(8,3,5)$.</div></div>
+<div class="quick-reveal-v26" data-v26-check="true"><div class="qr-question">The note is $\operatorname{Dir}(1,1,1)$ and the sips are $(10,15,25)$. Find the new note and the mean share of the third essence.</div><button class="btn btn-ghost qr-reveal" type="button">Reveal answer</button><div class="qr-answer" hidden="">$\operatorname{Dir}(11,16,26)$. $\alpha_0=53$, so $\tfrac{26}{53}\approx0.491$.</div></div>
+<div class="quick-reveal-v26" data-v26-check="true"><div class="qr-question">The note is $\operatorname{Dir}(2,4,4)$ and the sips are $(0,6,0)$. Find the new note and the mean share of the second essence.</div><button class="btn btn-ghost qr-reveal" type="button">Reveal answer</button><div class="qr-answer" hidden="">$\operatorname{Dir}(2,10,4)$. $\alpha_0=16$, so $\tfrac{10}{16}=0.625$.</div></div>
+</div>
+<h3>Explore the Dirichlet density on the simplex</h3>
+<p>The chart below shows a Dirichlet density on a three-category simplex. Brighter regions have higher density. Adjust $\alpha_{1}$, $\alpha_{2}$, and $\alpha_{3}$ to see which probability vectors receive more density.</p>
+<p class="moved-widget">The demo from the start of this module, here so you can try this idea on it.</p>
+<div class="book-note"><span class="book-icon"><svg aria-hidden="true" class="ico ico-book" focusable="false"><use href="#i-book"></use></svg></span><div>A Dirichlet prior can represent uncertainty about several category shares at once. New category counts are added component by component. The same mechanism is useful for polling, class proportions, topic mixtures, and other multi-category rates.</div></div>
+<div class="intuition-check" data-check-id="check-diri-1" data-concept="dirichlet">
+<div class="check-kicker">Pause and predict</div>
+<div class="check-question">You want a prior that treats every possible vote-share vector in a five-candidate race equally. Which Dirichlet prior does that?</div>
+<div class="check-options">
+<button class="check-option" data-correct="false">Dir(100,100,100,100,100) — large equal prior pseudo-counts everywhere</button><button class="check-option" data-correct="true">Dir(1,1,1,1,1) — equal, small prior pseudo-counts everywhere</button></div>
+<div class="check-explanation">Dir(100,…,100) is symmetric, but it is not uninformative. It strongly favours probability vectors close to an equal split because the total concentration is very large. Symmetry fixes the mean at an equal split; total concentration controls how tightly probability vectors cluster around that mean.</div>
+</div>

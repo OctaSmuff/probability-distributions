@@ -1,0 +1,53 @@
+<div class="specimen-header">
+<canvas aria-label="Small silhouette of a Binomial distribution: bars over the possible success counts." class="specimen-silhouette" height="180" id="silhouette-binomial" role="img" style="max-width:100%;touch-action:pan-y" width="270"></canvas>
+<div>
+<div class="specimen-number">Distribution 02</div>
+<div class="specimen-name">The Binomial distribution</div>
+<div class="specimen-meta">
+<div><span class="meta-label">Use it when</span>Counting successes across N repeated trials</div>
+<div><span class="meta-label">Variable type</span>Discrete</div>
+<div><span class="meta-label">Parameters</span>N — trials, $\mu$ — success chance each</div>
+</div>
+</div>
+</div>
+<p class="lede">Repeat the same Bernoulli trial N times and count the successes. The only new ingredient is counting how many different sequences produce the same total.</p>
+<div class="lesson-goals"><div class="lesson-goals-label">By the end of this module, you should be able to</div><ul><li>recognise the assumptions required for a Binomial model</li><li>derive the coefficient by counting arrangements</li><li>calculate exact and complementary Binomial probabilities</li><li>read a comparison chart of several Binomial distributions and correctly attribute what changed to $N$ or to $\mu$</li></ul></div>
+<div class="anki-review"><div class="anki-head"><div class="anki-title">Spaced recall · previous concepts</div><div class="anki-sub">Recall before revealing. Self-grade honestly; “Again” lowers mastery and schedules this idea as still weak.</div></div><div class="anki-grid"><div class="anki-card" data-anki-id="mod-binomial-0" data-concept="discrete-continuous"><div class="anki-q">A Binomial count M can equal 0,1,...,N. Discrete or continuous? Why?</div><button class="btn btn-ghost anki-reveal">Reveal answer</button><div class="anki-answer">Discrete: its possible counts are separated integer values. There is no legal value such as 2.4 successes between the neighbouring counts 2 and 3.</div><div class="anki-actions"><button class="btn anki-grade" data-grade="again">Again</button><button class="btn anki-grade" data-grade="hard">Hard</button><button class="btn btn-gold anki-grade" data-grade="good">Good</button></div></div><div class="anki-card" data-anki-id="mod-binomial-1" data-concept="standard-deviation"><div class="anki-q">Why is standard deviation easier to interpret than variance?</div><button class="btn btn-ghost anki-reveal">Reveal answer</button><div class="anki-answer">It is the square root of variance, so it returns to the original units of the variable.</div><div class="anki-actions"><button class="btn anki-grade" data-grade="again">Again</button><button class="btn anki-grade" data-grade="hard">Hard</button><button class="btn btn-gold anki-grade" data-grade="good">Good</button></div></div></div></div>
+<div class="question-first"><div><div class="qf-kicker">Use Binomial when the question is</div><div class="qf-question">“After N independent yes/no trials with the same success probability, how many successes will I get?”</div></div><div class="qf-answer">repeat Bernoulli → count successes</div></div>
+<div class="bridge-box"><div class="bridge-label">The conceptual jump from Bernoulli</div><p>Bernoulli remembers the result of <b>one</b> trial. Binomial replaces the full sequence of N Bernoulli trials with one count, m. Once you decide that order no longer matters, combinatorics is needed only to count how many different sequences produce that same total.</p></div>
+<div class="notation-decoder"><div class="notation-title">Symbols you need before the Binomial formula</div>
+<div class="notation-row"><div class="notation-symbol">N</div><div class="notation-meaning">Total number of repeated trials. It is fixed before the experiment.</div></div>
+<div class="notation-row"><div class="notation-symbol">m</div><div class="notation-meaning">The number of successes actually being counted, from 0 up to N.</div></div>
+<div class="notation-row"><div class="notation-symbol">N!</div><div class="notation-meaning">“N factorial”: multiply every positive whole number from N down to 1. It appears only because we need to count arrangements.</div></div>
+<div class="notation-row"><div class="notation-symbol">(N choose m)</div><div class="notation-meaning">How many different positions the m successes could occupy among N trials. It is a counting number, not a probability.</div></div>
+</div>
+<div class="mission-card" data-concept="binomial" data-correct="1" data-mission-id="mission-binomial" data-xp="20">
+<div class="mission-top"><div class="mission-kicker">Guided challenge · centre of the count</div><div class="mission-reward">+20 XP first try</div></div>
+<div class="mission-question">You repeat a fair yes/no trial 20 times. Which success count should the Binomial distribution be centred around?</div>
+<div class="mission-options"><button class="mission-option" data-index="2">20 successes</button><button class="mission-option" data-index="1">10 successes</button><button class="mission-option" data-index="0">2 successes</button></div>
+<div class="mission-feedback" data-full-feedback="&lt;b&gt;Right.&lt;/b&gt; Each trial contributes an average of 0.5 success, so 20 trials contribute 20×0.5=10 successes on average. “Expected” means the balance point of the whole distribution—not that exactly 10 must occur."><b>Right.</b> Each trial contributes an average of 0.5 success, so 20 trials contribute 20×0.5=10 successes on average. “Expected” means the balance point of the whole distribution—not that exactly 10 must occur.</div>
+</div>
+<p>Suppose one Bernoulli trial is clear. Now repeat that same trial N times, independently, with the same success probability $\mu$, and let M count the number of successes. M can be 0,1,2,…,N. The Binomial distribution tells us the probability of every one of those possible counts.</p>
+<div class="analogy-box">
+<div class="box-label">Analogy · A row of the same light switch, flipped independently</div>
+<p>Binomial extends Bernoulli from one trial to <span>$N$</span> independent trials. Each trial has the same success probability $\mu$. The Binomial random variable keeps only the <b>number of successes</b>. It does not record which trial produced each success or the order in which the successes occurred.</p>
+</div>
+<div class="chart-panel play-first">
+<div class="chart-panel-title">Live demo · the Binomial distribution</div>
+<div class="chart-canvas-wrap"><canvas aria-describedby="chart-readout-5" aria-label="the Binomial distribution. Chart; the readout next to it gives the exact values." height="180" id="chart-binomial" role="img" style="max-width:100%;touch-action:pan-y" width="270"></canvas></div>
+<div class="chart-controls">
+<div class="slider-row">
+<div class="slider-label"><span>N — number of trials</span><b id="binom-n-val">10</b></div>
+<input aria-label="N — number of trials (slider)" id="binom-n" max="60" min="1" step="1" type="range" value="10"/>
+</div>
+<div class="slider-row">
+<div class="slider-label"><span>$\mu$ — probability of success each trial</span><b id="binom-mu-val">0.25</b></div>
+<input aria-label="μ — probability of success each trial (slider)" id="binom-mu" max="0.99" min="0.01" step="0.01" type="range" value="0.25"/>
+</div>
+<div aria-live="polite" class="chart-readout" id="chart-readout-5">
+<div><span>Mean N$\mu$</span><b id="binom-mean">2.50</b></div>
+<div><span>Std. deviation</span><b id="binom-std">1.37</b></div>
+</div>
+</div>
+</div>
+<p class="callout-try">This exact chart, at N=10 and $\mu$=0.25, reproduces Bishop's Figure 2.1. Now push N up past 40 while keeping $\mu$ around 0.5 — watch the jagged bar-chart smooth into a familiar, symmetric bell shape. You're watching the Central Limit Theorem happen live, three sections early.</p>

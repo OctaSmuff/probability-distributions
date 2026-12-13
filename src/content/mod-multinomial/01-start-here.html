@@ -1,0 +1,49 @@
+<div class="specimen-header">
+<canvas aria-label="Small silhouette of a Multinomial distribution: bars for the count in each category." class="specimen-silhouette" height="180" id="silhouette-multinomial" role="img" style="max-width:100%;touch-action:pan-y" width="270"></canvas>
+<div>
+<div class="specimen-number">Distribution 04</div>
+<div class="specimen-name">The Multinomial distribution</div>
+<div class="specimen-meta">
+<div><span class="meta-label">Use it when</span>Counting outcomes across K categories, not just 2</div>
+<div><span class="meta-label">Variable type</span>Discrete</div>
+<div><span class="meta-label">Parameters</span>N trials, $\mu_{1}$…$\mu_{K}$ — one probability per category</div>
+</div>
+</div>
+</div>
+<p class="lede">Binomial counts two categories. Multinomial keeps the same logic but allows K categories, so the result is a vector of counts rather than one success count.</p>
+<div class="lesson-goals"><div class="lesson-goals-label">By the end of this module, you should be able to</div><ul><li>move from one categorical observation to a 1-of-K vector</li><li>distinguish a categorical outcome from a Multinomial count vector</li><li>interpret the Multinomial coefficient and category probabilities</li><li>derive the maximum-likelihood estimate properly, using Lagrange multipliers under the <span>$\sum_k\mu_k=1$</span> constraint</li></ul></div>
+<div class="analogy-box">
+<div class="box-label">Running story · The sunken galleon</div>
+<p>A diving crew has found a galleon on the seabed. Each of the 20 objects they haul up is a gold coin, a jewel or a cursed relic. Keep returning to the ship’s log $(4,10,6)$: 4 coins, 10 jewels, 6 relics.</p>
+</div>
+<div class="anki-review"><div class="anki-head"><div class="anki-title">Spaced recall · previous concepts</div><div class="anki-sub">Recall before revealing. Self-grade honestly; “Again” lowers mastery and schedules this idea as still weak.</div></div><div class="anki-grid"><div class="anki-card" data-anki-id="mod-multinomial-0" data-concept="onehot"><div class="anki-q">What two constraints define a 1-of-K vector?</div><button class="btn btn-ghost anki-reveal">Reveal answer</button><div class="anki-answer">Each entry is 0 or 1, and the entries sum to exactly 1. Those two constraints encode “exactly one category occurred.”</div><div class="anki-actions"><button class="btn anki-grade" data-grade="again">Again</button><button class="btn anki-grade" data-grade="hard">Hard</button><button class="btn btn-gold anki-grade" data-grade="good">Good</button></div></div><div class="anki-card" data-anki-id="mod-multinomial-1" data-concept="discrete-continuous"><div class="anki-q">Are Multinomial outputs category-probability vectors or count vectors?</div><button class="btn btn-ghost anki-reveal">Reveal answer</button><div class="anki-answer">Count vectors. Probability vectors are parameters; uncertain probability vectors are modelled by the Dirichlet.</div><div class="anki-actions"><button class="btn anki-grade" data-grade="again">Again</button><button class="btn anki-grade" data-grade="hard">Hard</button><button class="btn btn-gold anki-grade" data-grade="good">Good</button></div></div></div></div>
+<div class="question-first"><div><div class="qf-kicker">Use Multinomial when the question is</div><div class="qf-question">“Across N independent trials with K possible categories, what count will land in each category?”</div></div><div class="qf-answer">Binomial with K &gt; 2</div></div>
+<div class="bridge-box"><div class="bridge-label">The only new idea</div><p>A Binomial trial has two categories: success and failure. A Multinomial trial allows <span>$K$</span> categories. Their probabilities must add to 1 because every trial produces exactly one of those categories.</p></div>
+<div class="notation-decoder"><div class="notation-title">Symbols you need before the Multinomial formula</div>
+<div class="notation-row"><div class="notation-symbol">K</div><div class="notation-meaning">Number of mutually exclusive categories.</div></div>
+<div class="notation-row"><div class="notation-symbol">$m_{k}$</div><div class="notation-meaning">Observed count in category k. All category counts together must sum to N.</div></div>
+<div class="notation-row"><div class="notation-symbol">$\mu_{k}$</div><div class="notation-meaning">Probability of category k on each trial. All category probabilities together must sum to 1.</div></div>
+<div class="notation-row"><div class="notation-symbol">∏</div><div class="notation-meaning">Capital Greek pi means “multiply these terms across categories,” just as $\Sigma$ means “add these terms.”</div></div>
+</div>
+<div class="mission-card" data-concept="multinomial" data-correct="0" data-mission-id="mission-multinomial" data-xp="20">
+<div class="mission-top"><div class="mission-kicker">Guided challenge · expected category counts</div><div class="mission-reward">+20 XP first try</div></div>
+<div class="mission-question">For N=20 and category probabilities (0.50, 0.30, 0.20), what are the expected counts?</div>
+<div class="mission-options"><button class="mission-option" data-index="2">(50, 30, 20)</button><button class="mission-option" data-index="1">(5, 3, 2)</button><button class="mission-option" data-index="0">(10, 6, 4)</button></div>
+<div class="mission-feedback" data-full-feedback="&lt;b&gt;Correct.&lt;/b&gt; Multiply N by each category probability: 20×0.50=10, 20×0.30=6, 20×0.20=4. These are expected counts. A real sample will usually vary around them."><b>Correct.</b> Multiply N by each category probability: 20×0.50=10, 20×0.30=6, 20×0.20=4. These are expected counts. A real sample will usually vary around them.</div>
+</div>
+<p>A Binomial trial has two categories. Many real observations have more: a die has six faces, a classifier may have ten labels, and a survey may offer several responses. Multinomial handles N independent trials with K mutually exclusive categories. Each category has probability <span>$\mu_k$</span>, and the probabilities must satisfy <span>$\mu_1+\cdots+\mu_K=1$</span>.</p>
+<div class="analogy-box">
+<div class="box-label">Analogy · A weighted, many-sided die</div>
+<p>Multinomial extends Binomial from two categories to <span>$K$</span> categories. Imagine rolling the same weighted six-sided die 60 times independently. We do not need to keep the order of every die roll. Instead, record six counts: how many 1s occurred, how many 2s occurred, and so on through 6. The Multinomial distribution assigns probabilities to those complete count vectors.</p>
+</div>
+<div class="chart-panel play-first">
+<div class="chart-panel-title">Live demo · a 3-category Multinomial (roll and compare to expectation)</div>
+<div class="chart-canvas-wrap"><canvas aria-label="A 3-category Multinomial. Bars compare the expected count in each category with the counts from your simulated rolls." height="180" id="chart-multinomial" role="img" style="max-width:100%;touch-action:pan-y" width="270"></canvas></div>
+<div class="chart-controls">
+<div class="slider-row"><div class="slider-label"><span>$\mu_{1}$ (Category A)</span><b id="multi-mu1-val">0.50</b></div><input aria-label="μ₁ (Category A) (slider)" id="multi-mu1" max="0.98" min="0.01" step="0.01" type="range" value="0.5"/></div>
+<div class="slider-row"><div class="slider-label"><span>$\mu_{2}$ (Category B)</span><b id="multi-mu2-val">0.30</b></div><input aria-label="μ₂ (Category B) (slider)" id="multi-mu2" max="0.98" min="0.01" step="0.01" type="range" value="0.3"/></div>
+<div class="slider-row"><div class="slider-label"><span>$\mu_{3}$ (Category C, auto-computed)</span><b id="multi-mu3-val">0.20</b></div></div>
+<div class="slider-row"><div class="slider-label"><span>N — number of draws to simulate</span><b id="multi-n-val">50</b></div><input aria-label="N — number of draws to simulate (slider)" id="multi-n" max="500" min="10" step="10" type="range" value="50"/></div>
+<div class="btn-row"><button class="btn btn-gold" id="multi-roll">Roll N times</button></div>
+</div>
+</div>
