@@ -62,7 +62,7 @@
  {
   "lesson": "mod-f2/07-transformations-create-new-random-variables.html",
   "after": "Computing a sample mean creates a random variable because its value depends on which random sample happened to be observed.",
-  "text": "Temperature scales give the everyday example: Fahrenheit's scale (1724) and Celsius's (1742) are linked by $F=1.8C+32$, so a random temperature in Celsius becomes a random temperature in Fahrenheit, with its mean converted by the same rule and its spread multiplied by 1.8.",
+  "text": "Temperature scales give the everyday example: Fahrenheit's scale (1724) and Celsius's (1742) are linked by $F=1.8C+32$, so a random temperature in Celsius becomes a random temperature in Fahrenheit: the same weather, described with different numbers.",
   "note": "Dates of the Fahrenheit and Celsius scales; linear conversion."
  },
  {
@@ -92,7 +92,7 @@
  {
   "lesson": "mod-f3/06-the-units-problem-variance-is-deliberately-in-sq.html",
   "after": "while variance is often the more mathematically convenient one.",
-  "text": "That convenience is why the word exists. Ronald Fisher introduced “variance” in a 1918 paper on inheritance, because the variances of independent causes add, which made variance the natural quantity to divide into parts.",
+  "text": "That convenience is why the word exists. Ronald Fisher introduced “variance” in a 1918 paper on inheritance, because it splits neatly into contributions from separate causes, a property this module reaches in two lessons' time.",
   "note": "R. A. Fisher, Trans. Royal Society of Edinburgh 52 (1918)."
  },
  {

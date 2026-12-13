@@ -228,6 +228,12 @@ def main():
     modules = json.loads((SRC / "modules.json").read_text(encoding="utf-8"))
     data = {name: json.loads((SRC / "data" / f"{name}.json").read_text(encoding="utf-8"))
             for name in ("missions", "puzzles", "placement", "game")}
+    # Each daily puzzle names the lesson that teaches what it needs (the page offers it
+    # only once that lesson is done), so the name must be a real lesson.
+    lesson_ids = {f"{m['id']}/{i}" for m in modules for i in range(1, len(m["lessons"]) + 1)}
+    for q in data["puzzles"]:
+        if q.get("needs") not in lesson_ids:
+            raise SystemExit(f"puzzle {q['q'][:50]!r}: 'needs' must name a lesson, got {q.get('needs')!r}")
     previews = json.loads((SRC / "data" / "previews.json").read_text(encoding="utf-8"))
     stories = {s["lesson"]: s for s in json.loads((SRC / "data" / "stories.json").read_text(encoding="utf-8"))}
     weaves = {}

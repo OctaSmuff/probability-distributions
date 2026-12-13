@@ -265,6 +265,20 @@ def t_review_queue(browser, url):
 def t_puzzle_and_placement(browser, url):
     c = Check("daily puzzle and placement check")
     ctx, page, errors = open_page(browser, url)
+    # The day's puzzle only uses lessons the learner has done; a new learner gets the
+    # puzzles that need the least.
+    which = """(() => { const G = JSON.parse(document.getElementById('guide-data').textContent);
+        const S = window.__guide.state(); const order = {};
+        G.modules.flatMap(m => m.lessons.map(l => l.id)).forEach((id, i) => order[id] = i);
+        const all = G.puzzles.concat(Object.entries(G.missions).map(([mod, m]) => {
+            const core = G.modules.find(x => x.id === mod).lessons.filter(l => !l.optional);
+            return {q: m.hook, needs: core[core.length - 1].id}; }));
+        const q = document.querySelector('#homePuzzle .puzzle-q').textContent;
+        const p = all.find(x => x.q === q);
+        return {needs: p && p.needs, done: !!(p && (S.done[p.needs] || S.placed[p.needs])),
+                earliest: !!p && order[p.needs] === Math.min(...all.map(x => order[x.needs]))}; })()"""
+    fresh = page.evaluate(which)
+    c.ok(fresh["earliest"], f"a new learner's puzzle should need the least, got one needing {fresh['needs']}")
     page.click("#homePuzzle .choice >> nth=0")
     page.wait_for_timeout(200)
     c.ok(page.locator("#homePuzzle .why").count() == 1, "puzzle explanation not shown")
@@ -284,6 +298,12 @@ def t_puzzle_and_placement(browser, url):
     c.ok(visible_lessons(page) == ["mod-bernoulli/1"], f"after placement should open Bernoulli 1, got {visible_lessons(page)}")
     st = state(page)
     c.ok(len(st["placed"]) > 30, f"foundation lessons not marked tested out ({len(st['placed'])})")
+    page.evaluate("(() => { window.__guide.state().puzzle = {}; window.__guide.saveNow(); })()")
+    page.goto(url.split("#")[0] + "#home")
+    page.reload()
+    wait_ready(page)
+    placed = page.evaluate(which)
+    c.ok(placed["done"], f"after placement the puzzle should use a finished lesson, got one needing {placed['needs']}")
     c.ok(not errors, "console errors: " + "; ".join(errors[:5]))
     ctx.close()
     return c
@@ -538,6 +558,15 @@ def t_content_cleanups(browser, url):
     c.ok(all(not g["nested"] and g["turn"] and g["source"].startswith("Source: ") for g in got),
          "stories must sit in the lesson flow with a source line and a tie-back paragraph: "
          + str([g["title"] for g in got if g["nested"] or not g["turn"] or not g["source"].startswith("Source: ")][:3]))
+    # Spread is taught in "Mean, variance & spread"; nothing before it may lean on a
+    # standard deviation, a square root or the 68% rule.
+    early = page.evaluate("""(() => { const out = []; let before = true;
+        for (const a of document.querySelectorAll('article.lesson')) {
+            if (a.dataset.lesson.startsWith('mod-f3/')) break;
+            const t = a.textContent;
+            if (/standard deviation|\\\\sqrt|√|68\\s?%/i.test(t)) out.push(a.dataset.lesson); }
+        return out; })()""")
+    c.ok(not early, f"lessons before the spread module use spread or square roots: {early}")
     # Short facts woven into lesson prose: each sits inside an ordinary paragraph or list
     # item of the lesson it was written for, never in practice, worked examples or recaps.
     weaves = json.loads((ROOT / "src" / "data" / "weaves.json").read_text(encoding="utf-8"))

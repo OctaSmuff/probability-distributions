@@ -402,11 +402,33 @@ function startPlacement(){
 }
 
 /* ------------------------------------------------------------------ daily puzzle */
-function puzzlePool(){
-  const fromMissions = Object.entries(G.missions).map(([mod, m]) => ({q: m.hook, options: m.options, answer: m.answer, why: m.solution, mod}));
+// Each puzzle names the lesson that teaches what it needs (a module's mission needs the
+// module's last core lesson). The day's puzzle comes only from lessons already done, so
+// nobody meets the 68% rule or a Beta prior before reaching it; a new learner gets the
+// puzzles that need the least.
+const LESSON_ORDER = Object.fromEntries(MODS.flatMap(m => m.lessons.map(l => l.id)).map((id, i) => [id, i]));
+function allPuzzles(){
+  const fromMissions = Object.entries(G.missions).map(([mod, m]) => {
+    const core = coreLessons(MOD[mod]);
+    return {q: m.hook, options: m.options, answer: m.answer, why: m.solution, mod, needs: core[core.length - 1].id};
+  });
   return G.puzzles.concat(fromMissions);
 }
-function todaysPuzzle(){ const pool = puzzlePool(); return pool[dayIndex() % pool.length]; }
+function puzzlePool(){
+  const all = allPuzzles();
+  const ready = all.filter(p => isDone(p.needs));
+  if(ready.length) return ready;
+  const first = Math.min(...all.map(p => LESSON_ORDER[p.needs]));
+  return all.filter(p => LESSON_ORDER[p.needs] === first);
+}
+function todaysPuzzle(){
+  // Once answered, today's puzzle stays put even if finishing a lesson widens the pool.
+  const rec = S.puzzle[todayKey()];
+  const kept = rec && rec.q && allPuzzles().find(p => p.q === rec.q);
+  if(kept) return kept;
+  if(rec){ const all = allPuzzles(); return all[dayIndex() % all.length]; }  // answered before puzzles were tied to lessons
+  const pool = puzzlePool(); return pool[dayIndex() % pool.length];
+}
 function renderPuzzleCard(card){
   const P = todaysPuzzle(); const rec = S.puzzle[todayKey()];
   card.innerHTML = '<div class="tc-kicker">Puzzle of the day</div><div class="puzzle-q">' + esc(P.q) + '</div>';
@@ -416,7 +438,7 @@ function renderPuzzleCard(card){
     if(rec){ b.disabled = true; if(k === P.answer) b.classList.add('right'); if(k === rec.pick && k !== P.answer) b.classList.add('wrong'); }
     b.addEventListener('click', () => {
       if(S.puzzle[todayKey()]) return;
-      S.puzzle[todayKey()] = {pick: k, ok: k === P.answer}; save(); recordActivity();
+      S.puzzle[todayKey()] = {pick: k, ok: k === P.answer, q: P.q}; save(); recordActivity();
       if(k === P.answer){ confetti(); addLegacyXP(3); }
       renderPuzzleCard(card);
     });
