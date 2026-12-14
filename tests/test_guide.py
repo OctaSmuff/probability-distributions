@@ -550,9 +550,13 @@ def t_content_cleanups(browser, url):
         top: s.parentElement.classList.contains('lesson-body') || s.parentElement.classList.contains('lb-section'),
         nested: !!s.closest('details, .toy-ladder, .recap'),
         turn: !!(s.nextElementSibling && s.nextElementSibling.matches('p.ls-turn')),
+        lead: s.previousElementSibling ? s.previousElementSibling.textContent.trim().slice(-1) : '',
         source: (s.querySelector('.ls-source') || {}).textContent || '',
         escaped: (s.textContent + s.nextElementSibling.textContent).includes('\\\\$') }))""")
     c.ok(not any(g["escaped"] for g in got), "a story shows a backslash before a dollar sign")
+    # A sentence ending in a colon introduces what follows it; a story must not cut in.
+    c.ok(not [g for g in got if g["lead"] == ":"],
+         f"stories cut in after a colon: {[g['title'] for g in got if g['lead'] == ':']}")
     c.ok(len(got) == len(want), f"expected {len(want)} stories, found {len(got)}")
     c.ok({g["lesson"]: g["title"] for g in got} == want, "a story is missing or in the wrong lesson")
     c.ok(all(not g["nested"] and g["turn"] and g["source"].startswith("Source: ") for g in got),

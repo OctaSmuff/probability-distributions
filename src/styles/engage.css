@@ -340,8 +340,8 @@ details.more-practice>.toy-step{margin:10px 12px;}
    lesson's own flow: same text column and type, set apart only by a thin rule and a
    dateline, and followed by an ordinary paragraph that ties them back to the lesson. */
 .lesson-story{max-width:72ch;margin:30px 0 18px;padding:2px 0 2px 20px;border-left:3px solid var(--course-gold-line);}
-.lesson-story .ls-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:6px;
-  font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;}
+.lesson-story .ls-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-bottom:6px;
+  font-size:12px;line-height:16px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;}
 .lesson-story .ls-kicker{display:inline-flex;align-items:center;gap:6px;color:var(--course-gold);}
 .lesson-story .ls-kicker .ico{width:15px;height:15px;vertical-align:0;}
 .lesson-story .ls-dateline{color:var(--ink-tertiary);font-weight:600;letter-spacing:.06em;}

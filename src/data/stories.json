@@ -94,7 +94,7 @@
  },
  {
   "lesson": "mod-f1b/07-repeated-independent-trials-create-powers.html",
-  "after": "If the probability of success is",
+  "after": "The powers are shorthand for repeated multiplication",
   "dateline": "RAF Bomber Command · 1943–45",
   "title": "Thirty operations",
   "body": [
@@ -991,7 +991,7 @@
  },
  {
   "lesson": "mod-gaussian/10-learning-and-from-data.html",
-  "after": "an elegant way to update the fitted mean",
+  "after": "Gaussian maximum likelihood, μ̂ = average and σ̂² = average squared deviation",
   "dateline": "Annapolis, Maryland · 1879",
   "title": "A hundred measurements of light",
   "body": [
@@ -999,7 +999,7 @@
    "By 1879 he was an instructor at the Academy, and he set out to measure the speed of light. Light from a source bounced off a rapidly spinning mirror, travelled to a fixed mirror about 600 metres away and came back; in that time the spinning mirror had turned slightly, and the tiny shift in the returning beam gave the speed.",
    "Michelson made 100 separate measurements in June and July, in groups. No two agreed exactly. He combined them into one estimate, about 299,940 kilometres per second in a vacuum, within 0.05% of today's value, and stated its uncertainty alongside it. In 1907 he became the first American to win a Nobel Prize in science."
   ],
-  "turn": "Michelson's 100 readings are the situation in this lesson: many noisy measurements of one quantity. The sample mean of the readings estimates $\\mu$, and their scatter around it estimates $\\sigma$, which is what made his “plus or minus” possible.",
+  "turn": "Michelson's 100 readings are the situation in this lesson: many noisy measurements of one quantity. Their mean estimates $\\mu$, and their scatter around it estimates $\\sigma$, which is what made his “plus or minus” possible. His readings also came in a few at a time, over weeks, which raises the next question: how to keep the mean up to date as each new value arrives.",
   "source": "A. A. Michelson, “Experimental Determination of the Velocity of Light” (1880); US Naval Academy, Nimitz Library, Michelson collection."
  },
  {
