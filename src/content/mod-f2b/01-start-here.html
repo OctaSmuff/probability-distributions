@@ -23,12 +23,12 @@
 </div>
 <div class="dc-output" id="dcCaseOutput"><b>Choose a variable.</b> Ask: if I zoom in between two neighbouring recorded values, are intermediate values actually impossible, or merely unrecorded?</div>
 </div>
-<p><b>Two descriptions for two kinds of variable.</b> The cards below say why a discrete variable gets a PMF (a probability for each separate value) and why a continuous variable gets a PDF (a density that becomes probability only when you multiply by a width).</p>
+<p><b>Two kinds of variable, two ways to write down their chances.</b> A count gets a list. A measurement gets a curve. The two cards say why; the rest of this module fills in the detail.</p>
 <div class="lab-grid">
-<div class="lab-card"><h4>Why a PMF fits discrete variables</h4><p>Probability can be placed directly on individual permitted values. “Exactly 3 defects” can have positive probability because 3 is one allowed value.</p></div>
-<div class="lab-card"><h4>Why a PDF fits continuous variables</h4><p>An exact point has zero width. Probability therefore belongs to <b>intervals</b>; the PDF tells us how densely probability is packed near each value, and area over a range gives probability.</p></div>
+<div class="lab-card"><h4>Counts get a list</h4><p>Each allowed value can have its own chance. “Exactly 3 defects” is one value, and it might have probability 0.2. Write down the chance of every value and you have the whole picture. This list is called a <b>PMF</b> (probability mass function).</p></div>
+<div class="lab-card"><h4>Measurements get a curve</h4><p>The chance that someone is <i>exactly</i> 170.000… cm tall is zero: there are endless heights packed around it. Chances belong to <b>ranges</b> instead, such as “between 169.5 and 170.5 cm”. A curve called a <b>PDF</b> (probability density function) shows where heights are crowded, and the area under it over a range is the chance of that range.</p></div>
 </div>
-<div class="ml-link"><div class="box-label">Machine-learning connection</div><p>A model's output layer depends on this distinction. A classifier predicts probabilities for discrete categories. A regression model predicts or models continuous numerical quantities. The probability rule assigned to the observed data is called the <b>likelihood</b>. Choosing the wrong variable type can therefore lead to the wrong likelihood, training loss, or output representation.</p></div>
+<div class="ml-link"><div class="box-label">Machine-learning connection</div><p>A model that sorts emails into “spam” or “not spam” must output a chance for each of a short list of answers. A model that predicts tomorrow's temperature must output something for a whole range of numbers. Getting the kind of variable wrong means building the wrong kind of output, so this check comes first.</p></div>
 </div>
 <p class="lead-in"><b>What to notice.</b> The test is about the values the model allows, not about decimals. Shoe size has half sizes but is still listable, so it is discrete. True height is continuous even when you round it to record it.</p>
 <div class="section-problem" data-concept="discrete-continuous" data-correct="1" data-problem-id="dc-p1">

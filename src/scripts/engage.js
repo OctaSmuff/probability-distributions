@@ -452,15 +452,47 @@ function renderPuzzleCard(card){
 }
 
 /* ------------------------------------------------------------------ sidebar */
+// Learning pace: core lessons finished by studying (placement skips don't count) per
+// calendar day, from the day of the first one up to today. Remaining core lessons at
+// that rate give the finish estimate.
+function keyToTime(k){ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(k || '')); return m ? new Date(+m[1], m[2] - 1, +m[3]).getTime() : NaN; }
+function pace(){
+  const o = overall();
+  const days = [];
+  CORE_MODS.forEach(m => coreLessons(m).forEach(l => { const t = keyToTime(S.done[l.id]); if(isFinite(t)) days.push(t); }));
+  if(!days.length) return {studied: 0, perDay: 0, daysLeft: null, remaining: o.total - o.done};
+  const first = Math.min.apply(null, days);
+  const elapsed = Math.max(1, Math.round((startOfDay(Date.now()) - first) / DAY) + 1);
+  const perDay = days.length / elapsed, remaining = o.total - o.done;
+  return {studied: days.length, perDay, remaining, daysLeft: remaining > 0 ? Math.ceil(remaining / perDay) : 0};
+}
+function fmtPace(x){ return x >= 10 ? String(Math.round(x)) : (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, ''); }
 function renderStats(){
   const box = document.getElementById('sbStats'); if(!box) return;
-  const o = overall(), s = streak(), due = dueReviews().length;
+  const o = overall(), s = streak(), due = dueReviews().length, p = pace();
   const r = 24, C = 2 * Math.PI * r;
+  const plural = (n, w) => n + '&nbsp;' + w + (n === 1 ? '' : 's');
+  let paceLine, finishLine, finishTitle = '';
+  if(o.done === o.total && o.total){ paceLine = '<b>' + fmtPace(p.perDay) + '</b>&nbsp;lessons a day'; finishLine = 'Core path complete'; }
+  else if(!p.studied){ paceLine = 'Pace appears after a lesson'; finishLine = 'Then a finish estimate'; }
+  else {
+    paceLine = '<b>' + fmtPace(p.perDay) + '</b>&nbsp;lesson' + (fmtPace(p.perDay) === '1' ? '' : 's') + ' a day';
+    finishLine = '≈&nbsp;<b>' + p.daysLeft + '</b>&nbsp;day' + (p.daysLeft === 1 ? '' : 's') + ' to finish';
+    const end = new Date(startOfDay(Date.now())); end.setDate(end.getDate() + p.daysLeft);
+    finishTitle = p.remaining + ' core lessons left at ' + fmtPace(p.perDay) + ' a day: about ' + end.toLocaleDateString(undefined, {day: 'numeric', month: 'short', year: 'numeric'});
+  }
   box.innerHTML =
-    '<div class="sb-ring" title="Core lessons completed"><svg viewBox="0 0 58 58"><circle class="ring-bg" cx="29" cy="29" r="' + r + '" fill="none" stroke-width="6"/>' +
-    '<circle class="ring-fg" cx="29" cy="29" r="' + r + '" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - o.pct / 100)).toFixed(1) + '"/></svg><b>' + o.pct + '%</b></div>' +
-    '<div class="sb-line">' + IC('flame') + ' <b>' + s.count + '</b>&nbsp;day' + (s.count === 1 ? '' : 's') + (s.today ? ' · done today ✓' : '') + '</div>' +
-    '<div class="sb-line"><button class="sb-review-btn" type="button"' + (due ? '' : ' disabled') + '>' + (due ? IC('review') + ' ' + due + ' review' + (due === 1 ? '' : 's') + ' due' : 'No reviews due') + '</button></div>';
+    '<div class="sb-top">' +
+      '<div class="sb-ring" title="Core lessons completed"><svg viewBox="0 0 58 58"><circle class="ring-bg" cx="29" cy="29" r="' + r + '" fill="none" stroke-width="6"/>' +
+      '<circle class="ring-fg" cx="29" cy="29" r="' + r + '" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - o.pct / 100)).toFixed(1) + '"/></svg><b>' + o.pct + '%</b></div>' +
+      '<div class="sb-count"><b>' + o.done + '</b> of ' + o.total + '<span>core lessons</span></div>' +
+    '</div>' +
+    '<ul class="sb-rows">' +
+      '<li class="sb-line sb-streak" title="Days in a row with a lesson, review or puzzle">' + IC('flame') + '<span><b>' + s.count + '</b>-day streak' + (s.today ? ' · today ✓' : '') + '</span></li>' +
+      '<li class="sb-line sb-pace" title="Core lessons finished per day since your first one">' + IC('gauge') + '<span>' + paceLine + '</span></li>' +
+      '<li class="sb-line sb-finish"' + (finishTitle ? ' title="' + esc(finishTitle) + '"' : '') + '>' + IC('summit') + '<span>' + finishLine + '</span></li>' +
+    '</ul>' +
+    '<button class="sb-review-btn" type="button"' + (due ? '' : ' disabled') + '>' + (due ? IC('review') + ' ' + plural(due, 'review') + ' due' : 'No reviews due') + '</button>';
   box.querySelector('.sb-review-btn').addEventListener('click', startReview);
   document.querySelectorAll('.nav-module').forEach(li => {
     const m = MOD[li.dataset.module]; if(!m) return;

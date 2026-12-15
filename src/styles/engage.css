@@ -15,15 +15,22 @@
 .sb-brand{margin:0 0 16px 4px;}
 .sb-kicker{font:600 10.5px/1.3 var(--eg-mono);letter-spacing:.13em;text-transform:uppercase;color:var(--course-green);}
 .sb-title{font-family:'Fraunces',Georgia,serif;font-size:25px;font-weight:700;line-height:1.12;color:var(--ink-reading);margin-top:4px;}
-.sb-stats{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center;background:var(--surface-soft);border:1px solid var(--rule);border-radius:12px;padding:12px;margin:0 0 6px;}
-.sb-ring{width:58px;height:58px;position:relative;grid-row:span 2;}
+.sb-stats{display:flex;flex-direction:column;gap:10px;background:var(--surface-soft);border:1px solid var(--rule);border-radius:12px;padding:12px;margin:0 0 6px;}
+.sb-top{display:flex;align-items:center;gap:12px;}
+.sb-ring{width:58px;height:58px;position:relative;flex:none;}
 .sb-ring svg{width:58px;height:58px;transform:rotate(-90deg);}
 .sb-ring .ring-bg{stroke:#E6E8DE;}
 .sb-ring .ring-fg{stroke:var(--course-green);transition:stroke-dashoffset .6s ease;}
 .sb-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 14px/1 var(--eg-ui);color:var(--course-green-dark);}
-.sb-line{font:500 13.5px/1.3 var(--eg-ui);color:var(--ink-secondary);display:flex;align-items:center;gap:6px;}
+.sb-count{font:500 13px/1.3 var(--eg-ui);color:var(--ink-secondary);}
+.sb-count b{font-size:20px;line-height:1.1;color:var(--ink-reading);}
+.sb-count span{display:block;font-size:12px;color:var(--ink-tertiary);}
+.sb-rows{list-style:none;margin:0;padding:10px 0 0;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:7px;}
+.sb-line{font:500 13px/18px var(--eg-ui);color:var(--ink-secondary);display:flex;align-items:center;gap:8px;margin:0;}
+.sb-line .ico{width:16px;height:16px;flex:none;color:var(--course-green);}
+.sb-line .ico-flame{color:#D9772B;}
 .sb-line b{color:var(--ink-reading);}
-.sb-review-btn{font:600 13px/1 var(--eg-ui);border:1px solid var(--course-gold-line);background:var(--course-gold-soft);color:var(--course-gold);border-radius:999px;padding:6px 10px;cursor:pointer;}
+.sb-review-btn{align-self:flex-start;font:600 13px/1 var(--eg-ui);border:1px solid var(--course-gold-line);background:var(--course-gold-soft);color:var(--course-gold);border-radius:999px;padding:6px 10px;cursor:pointer;}
 .sb-review-btn[disabled]{opacity:.55;cursor:default;background:transparent;border-color:var(--rule);color:var(--ink-tertiary);}
 .nav-item{gap:10px!important;}
 .nav-badge{width:30px;height:30px;flex:0 0 30px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;background:var(--surface-soft);border:1px solid var(--rule);color:var(--course-green);line-height:1;}
@@ -354,3 +361,14 @@ details.more-practice>.toy-step{margin:10px 12px;}
   .lesson-story{padding-left:14px;margin:24px 0 14px;}
   .lesson-story .ls-title{font-size:19px;}
 }
+
+/* Rows that pair a small label with text: line them up on the text baseline.
+   A flex label whose first item is an icon or dot has no text baseline of its own,
+   so the dot is made inline and the label becomes a block of text. */
+.toy-head{align-items:baseline!important;}
+details.recap .mb8-label{display:block;}
+details.recap .mb8-label::before{display:inline-block;vertical-align:.12em;margin-right:7px;}
+details.recap .rc-trap .mb8-label::before{display:inline-flex;vertical-align:-.32em;}
+.notation-row{align-items:baseline!important;}
+.slider-row .slider-label{align-items:baseline;}
+.example-head{align-items:baseline!important;}

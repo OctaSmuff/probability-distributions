@@ -38,7 +38,7 @@
 <div class="mb8-card mb8-trap rc-trap"><span class="mb8-label">Common trap</span><p>Softmax probabilities summing to 1 does not guarantee calibration or model correctness; it only satisfies the probability-vector constraint.</p></div>
 </div></div></details>
 <div class="fx-set">
-<p class="lead-in"><b>Using the formula: softmax and cross-entropy, p_k = e^{z_k} ÷ Σ e^{z_j} and loss = −ln p(true).</b> Three solved examples show it in practice.</p>
+<p class="lead-in"><b>Using the formula: softmax and cross-entropy, <span>$p_k = e^{z_k}\big/\sum_j e^{z_j}$</span> and <span>$\text{loss} = -\ln p_{\text{true}}$</span>.</b> Three solved examples show it in practice.</p>
 <div class="guided-example">
 <div class="gx-head"><span class="gx-num">Solved example 1</span><span class="gx-title">Three scores to three probabilities</span></div>
 <div class="gx-step"><b>Read.</b> A model gives scores $z=(2,1,0)$. Find the softmax probabilities, and the loss if the true class is the first.</div>

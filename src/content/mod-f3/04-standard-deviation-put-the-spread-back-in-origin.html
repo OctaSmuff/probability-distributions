@@ -15,9 +15,9 @@
 </div>
 <div class="guided-example">
 <div class="gx-head"><span class="gx-num">Solved example 2</span><span class="gx-title">The rover’s laser jitter</span></div>
-<div class="gx-step"><b>Read.</b> The rover’s laser readings follow a bell-shaped pattern with variance $0.25\ \text{km}^2$. Find the standard deviation and the range holding about 68% of readings around a true distance of 50 km.</div>
+<div class="gx-step"><b>Read.</b> The rover’s laser readings pile up in a symmetric bell shape around the true distance, with variance $0.25\ \text{km}^2$. Find the standard deviation and the range holding about 68% of readings around a true distance of 50 km.</div>
 <div class="gx-step"><b>Standard deviation.</b> $\sigma=\sqrt{0.25}=0.5$ km.</div>
-<div class="gx-step"><b>About 68% rule.</b> For bell-shaped readings, about 68% lie within one standard deviation (the Gaussian module shows why): $50\pm0.5$, so between 49.5 km and 50.5 km.</div>
+<div class="gx-step"><b>About 68% rule.</b> When readings pile up in a symmetric bell shape, about 68% of them land within one standard deviation of the centre (the ruler later in this lesson shows the rule): $50\pm0.5$, so between 49.5 km and 50.5 km.</div>
 <div class="gx-answer"><strong>Answer:</strong> $\sigma=0.5$ km; about 68% of readings fall between 49.5 and 50.5 km.</div>
 </div>
 <div class="guided-example">
@@ -52,9 +52,9 @@
 <div class="chart-readout"><div><span>Mean</span><b>10.00</b></div><div><span>Variance</span><b id="spreadVar">8.00</b></div><div><span>Standard deviation</span><b id="spreadSd">2.83</b></div></div>
 </div>
 <h3>What does one standard deviation feel like?</h3>
-<p>For any distribution, $\sigma$ measures spread. The Gaussian gives $\sigma$ an especially useful interpretation. About 68% of probability lies within one $\sigma$ of the mean. About 95% lies within two $\sigma$, and about 99.7% within three.</p>
+<p>For any distribution, $\sigma$ measures spread. For one very common shape it also tells you how much lies where. Many measurements, such as adult heights or repeated readings of the same distance, pile up in a symmetric bell shape around their mean. For those, about 68% of values lie within one $\sigma$ of the mean, about 95% within two $\sigma$, and about 99.7% within three. A later module shows where these numbers come from.</p>
 <div class="sd-ruler"><div class="sd-band">−3$\sigma$</div><div class="sd-band">−2$\sigma$</div><div class="sd-band center">−1$\sigma$</div><div class="sd-band center">mean</div><div class="sd-band center">+1$\sigma$</div><div class="sd-band">+2$\sigma$</div><div class="sd-band">+3$\sigma$</div></div>
-<div class="ml-link"><div class="box-label">Machine-learning connection</div><p>Squared deviations appear throughout machine learning. Suppose prediction errors follow a Gaussian distribution with fixed variance. Two fitting rules then give the same answer. You can maximise the probability assigned to the observed errors, or minimise their squared errors. The first rule is called <b>maximum likelihood</b>. Variance also describes uncertainty, noise, and feature scale.</p></div>
+<div class="ml-link"><div class="box-label">Machine-learning connection</div><p>Squared distances are everywhere in machine learning. The most common way to fit a straight line through data, called <b>least squares</b>, picks the line that makes the average squared distance from the points as small as possible: the variance idea from this module, used as a target. Variance also measures how noisy a sensor is, and standard deviation gives that noise in the sensor's own units.</p></div>
 </div>
 <p class="lead-in"><b>What to notice.</b> Both datasets have the same mean, yet B’s values lie much farther from it. That gap is exactly what variance and standard deviation measure.</p>
 <div class="section-problem" data-concept="variance" data-correct="0" data-problem-id="var-p1"><div class="sp-head"><div class="sp-kicker">Scored problem · variance</div><div class="sp-score">+18 mastery XP</div></div><div class="sp-question">Two distributions have the same mean. Distribution B routinely lies farther from that mean. What must be true?</div><div class="sp-options"><button class="sp-option" data-index="2">Their variances must be equal because their means match</button><button class="sp-option" data-index="0">B has larger variance</button><button class="sp-option" data-index="1">B must have a larger mean</button></div><div class="sp-feedback" data-explanation="Variance measures squared distance from the mean, not the location of the mean itself. Same centre does not imply same spread."></div></div>

@@ -498,7 +498,7 @@
  },
  {
   "lesson": "mod-f2/04-the-support-is-the-set-of-values-the-random-vari.html",
-  "after": "Checking the support can quickly reveal a poor model choice",
+  "after": "Checking the support catches bad models quickly",
   "dateline": "Western Australia · January 1697",
   "title": "A black swan",
   "body": [
@@ -524,7 +524,7 @@
  },
  {
   "lesson": "mod-f2/06-now-a-distribution-has-something-to-distribute-p.html",
-  "after": "A distribution is not a free-floating bell curve or table",
+  "after": "A distribution is always the distribution",
   "dateline": "Breslau and London · 1687–1693",
   "title": "The pastor's dangerous years",
   "body": [
@@ -537,7 +537,7 @@
  },
  {
   "lesson": "mod-f2/07-transformations-create-new-random-variables.html",
-  "after": "This matters constantly in statistics",
+  "after": "Converting a height from centimetres to inches",
   "dateline": "Brussels, 1830s · Minnesota, 1972",
   "title": "Weight divided by height squared",
   "body": [
@@ -589,7 +589,7 @@
  },
  {
   "lesson": "mod-f2b/06-density-can-be-greater-than-1.html",
-  "after": "A density is probability per unit of the horizontal axis",
+  "after": "A density measures how tightly probability is packed",
   "dateline": "Portsmouth to Jamaica · 1761–1762",
   "title": "Four locks on a watch",
   "body": [
@@ -628,7 +628,7 @@
  },
  {
   "lesson": "mod-f3/07-the-computational-identity-for-variance.html",
-  "after": "This is not a different definition. It is the same quantity after algebraic expansion",
+  "after": "This is not a different definition. It is the same number reached by a different route",
   "dateline": "Dhahran, Saudi Arabia · 25 February 1991",
   "title": "A third of a second",
   "body": [

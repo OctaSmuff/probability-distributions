@@ -7,7 +7,7 @@
  },
  {
   "lesson": "mod-f1/03-where-do-probabilities-come-from.html",
-  "after": "under a fair six-sided die model, each face gets probability $1/6$.",
+  "after": "a loaded die breaks it.",
   "text": "The first person known to reason this way in writing was Gerolamo Cardano, a sixteenth-century Italian physician and lifelong gambler, who counted the equally likely ways dice can fall. His Book on Games of Chance was published in 1663, almost ninety years after his death.",
   "note": "Cardano, Liber de Ludo Aleae, written c. 1564, published 1663; Cardano died 1576."
  },
@@ -25,7 +25,7 @@
  },
  {
   "lesson": "mod-f1/05-two-rules-every-probability-distribution-must-ob.html",
-  "after": "Normalisation checks that no probability is missing and none has been counted twice when the events form a complete partition.",
+  "after": "The check catches a probability that has been left out or counted twice, as long as the events cover everything without overlapping.",
   "text": "Modest as these rules look, they are the foundation of the subject. In a short book published in 1933, the Russian mathematician Andrey Kolmogorov built all of probability theory on them, together with one more rule for adding the probabilities of events that cannot happen together.",
   "note": "A. N. Kolmogorov, Grundbegriffe der Wahrscheinlichkeitsrechnung (1933)."
  },
@@ -37,19 +37,19 @@
  },
  {
   "lesson": "mod-f1/07-a-probability-near-1-is-not-a-guarantee.html",
-  "after": "A tiny per-event risk can become substantial when there are many opportunities for it to occur.",
+  "after": "so a mishap somewhere along the way is more likely than not.",
   "text": "Richard Feynman made this point in his report on the 1986 Challenger disaster. NASA management had put the chance of losing a shuttle at about 1 in 100,000 per flight, which would mean launching one every day for some 300 years before expecting a loss. The engineers he spoke to put it nearer 1 in 100.",
   "note": "R. P. Feynman, Appendix F to the Rogers Commission report (1986)."
  },
  {
   "lesson": "mod-f1b/02-not-use-the-complement.html",
-  "after": "That becomes extremely useful for “at least one” Binomial questions.",
+  "after": "That makes “at least one” questions much easier, as the next example shows.",
   "text": "It settled one of the first recorded probability puzzles. In the 1650s the Chevalier de Méré, a French writer and gambler, knew that betting on at least one six in four rolls of a die paid off, and expected a bet on at least one double six in 24 rolls of two dice to do the same. Blaise Pascal used complements to show the difference: $1-(5/6)^4\\approx0.518$, but $1-(35/36)^{24}\\approx0.491$.",
   "note": "Pascal's letter to Fermat, 29 July 1654."
  },
  {
   "lesson": "mod-f1b/05-independence-when-given-a-changes-nothing.html",
-  "after": "Naive Bayes uses this shortcut deliberately; other models represent dependencies instead.",
+  "after": "so this is a simplification, but it works surprisingly well.",
   "text": "Assuming independence where it fails can do real harm. At the 1999 trial of Sally Clark, accused of murdering her two baby sons, the jury heard that the chance of two cot deaths in a family like hers was 1 in 73 million: 1 in 8,543, squared. Squaring treats the deaths as independent, yet shared genetic and household factors make a second cot death far likelier in a family that has had one. The Royal Statistical Society publicly condemned the figure, and her convictions were quashed in 2003.",
   "note": "Royal Statistical Society statement (2001); R v Clark, Court of Appeal, 2003."
  },
@@ -61,7 +61,7 @@
  },
  {
   "lesson": "mod-f2/07-transformations-create-new-random-variables.html",
-  "after": "Computing a sample mean creates a random variable because its value depends on which random sample happened to be observed.",
+  "after": "gives a new random variable that describes the same person in different units.",
   "text": "Temperature scales give the everyday example: Fahrenheit's scale (1724) and Celsius's (1742) are linked by $F=1.8C+32$, so a random temperature in Celsius becomes a random temperature in Fahrenheit: the same weather, described with different numbers.",
   "note": "Dates of the Fahrenheit and Celsius scales; linear conversion."
  },
@@ -73,7 +73,7 @@
  },
  {
   "lesson": "mod-f3/01-start-here.html",
-  "after": "variance and standard deviation tell you how far values tend to spread around that centre.",
+  "after": "say how far they stray from it.",
   "text": "The oldest of these ideas is the mean of a gamble: the Dutch scientist Christiaan Huygens set it out in 1657, in a short book on games of chance, as the way to price a bet fairly.",
   "note": "C. Huygens, De ratiociniis in ludo aleae (1657)."
  },
@@ -97,13 +97,13 @@
  },
  {
   "lesson": "mod-f3/07-the-computational-identity-for-variance.html",
-  "after": "there are stability considerations when very large numbers are subtracted.",
+  "after": "so software usually works from the original definition.",
   "text": "When values are large and close together, such as timestamps, $\\mathbb E[X^2]$ and $(\\mathbb E[X])^2$ can agree in every digit a computer stores, leaving their difference as rounding noise. In 1962 B. P. Welford published a one-pass method that avoids the subtraction, and versions of it are still used in statistical software.",
   "note": "B. P. Welford, Technometrics 4 (1962)."
  },
  {
   "lesson": "mod-f3/09-distribution-variance-versus-a-variance-estimate.html",
-  "after": "They do not replace the definition $\\operatorname{Var}(X)=\\mathbb E[(X-\\mu)^2]$.",
+  "after": "with 1,000 bags they are practically the same.",
   "text": "Dividing by $N-1$ is often called Bessel's correction, after the astronomer Friedrich Bessel, although Gauss had used it earlier.",
   "note": "Standard attribution; Gauss used N-1 in 1823."
  },

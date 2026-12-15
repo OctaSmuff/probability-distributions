@@ -36,11 +36,11 @@
 <h3 class="deep-h" data-lesson-break="true">NOT means “take what is left”</h3>
 <p>An event and its complement split the sample space into two non-overlapping pieces. Exactly one of them happens, so their probabilities must sum to one:</p>
 <div class="deep-formula recall-formula"><div class="df-label">Complement rule</div><span>$$P(A^c)=1-P(A).$$</span></div>
-<p>This rule is often more than a convenience. It converts a question with many favourable cases into a question with one simple unfavourable case. That becomes extremely useful for “at least one” Binomial questions.</p>
+<p>This rule is often more than a convenience. It converts a question with many favourable cases into a question with one simple unfavourable case. That makes “at least one” questions much easier, as the next example shows.</p>
 <div class="guided-example"><div class="gx-head"><span class="gx-num">Guided example 1</span><span class="gx-title">At least one six in four die rolls</span></div>
 <p>Calculating “one six or two sixes or three sixes or four sixes” directly is possible, but the complement is easier.</p>
 <div class="gx-step"><b>No six on one roll:</b> <span>$5/6$</span>.</div>
-<div class="gx-step"><b>No six on all four independent rolls:</b> <span>$(5/6)^4$</span>.</div>
+<div class="gx-step"><b>No six on all four rolls:</b> each roll misses a six with chance 5/6, and no roll affects another, so all four miss with chance <span>$(5/6)^4$</span>. (Multiplying chances like this is explained two lessons on, in AND.)</div>
 <div class="gx-step"><b>Therefore at least one six:</b> <span>$1-(5/6)^4\approx0.5177$</span>.</div>
 <div class="gx-answer">The complicated event becomes one minus one simple route.</div>
 </div>
