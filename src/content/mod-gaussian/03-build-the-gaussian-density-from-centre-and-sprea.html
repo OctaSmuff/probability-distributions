@@ -1,5 +1,5 @@
 <h2>Build the Gaussian density from centre and spread</h2>
-<p>The formula has two main jobs. The exponential term lowers density as a value moves away from the mean. The factor in front rescales the curve so the total area remains 1 for any standard deviation.</p>
+<p>Think of the rover’s readings: most land near 50 km, fewer near 50.5 km, very few near 51 km. The formula builds exactly that pattern. One part lowers the density as a value moves away from the mean; the factor in front rescales the curve so the total area stays 1 for any standard deviation.</p>
 <div class="formula-box editorial-formula">
 <div class="box-label">Gaussian PDF (univariate)</div>
 <div class="formula math-display"><span>$$p(x\mid\mu,\sigma^2)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left[-\frac{(x-\mu)^2}{2\sigma^2}\right]$$</span></div>
@@ -62,7 +62,6 @@
 </ul>
 <p>This gives “two standard deviations from the mean” a consistent interpretation. Values within one standard deviation are common for a Gaussian. Values two or more standard deviations away are much less common.</p>
 <h3 class="deep-h" data-lesson-break="true">Read the formula from the inside outward</h3>
-<p class="lead-in">Several short aids follow: the rover link, the formula read aloud, a fade-out picture and a table of heights. All show how distance from the centre becomes density.</p>
 <div class="analogy-box">
 <div class="box-label">In the rover story</div>
 <p>A reading 1 km (that is, $2\sigma$) off the true distance has height $e^{-2}\approx0.135$ of the peak: such readings still happen, at about a seventh of the density of a spot-on reading.</p>

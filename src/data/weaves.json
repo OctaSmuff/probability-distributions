@@ -115,7 +115,7 @@
  },
  {
   "lesson": "mod-f4/08-bayes-reverses-the-direction-of-the-question.html",
-  "after": "It does this by using the shared joint event and a normalising denominator.",
+  "after": "and corrects it for how rare fires are compared with everything else that makes smoke.",
   "text": "Used carefully, it settles puzzles that defeat intuition. In 1990 the columnist Marilyn vos Savant answered the Monty Hall problem in Parade magazine: a car is behind one of three doors, you pick one, and the host, who knows where the car is, opens another to show a goat. Switching, she said, wins with probability 2/3. About 10,000 readers wrote in, nearly 1,000 of them with PhDs, most insisting she was wrong. Bayes' theorem, with the host's behaviour as the likelihood, agrees with her.",
   "note": "Parade, 9 September 1990 and follow-ups; reader counts as reported by vos Savant."
  },
@@ -175,7 +175,7 @@
  },
  {
   "lesson": "mod-dirichlet/03-the-simplex-a-map-of-every-valid-probability-vec.html",
-  "after": "That constraint is why every valid three-category probability vector can be drawn inside a triangle called a simplex.",
+  "after": "That triangle is called a simplex.",
   "text": "Scientists elsewhere use the same picture. Soil scientists place every soil sample on a soil texture triangle by its shares of sand, silt and clay, each point one three-part mixture adding to 100%.",
   "note": "USDA soil texture triangle."
  },
@@ -187,13 +187,13 @@
  },
  {
   "lesson": "mod-dirichlet/12-dirichlet-multinomial-as-a-model-of-extra-variab.html",
-  "after": "therefore produces more dispersion than a single fixed-probability Multinomial.",
+  "after": "so its counts spread out more than those of a single fixed-probability Multinomial.",
   "text": "The same two-stage idea powers topic models. In Latent Dirichlet Allocation, introduced by David Blei, Andrew Ng and Michael Jordan in 2003, each document draws its own mix of topics from a Dirichlet, and its words are then drawn according to that mix.",
   "note": "D. Blei, A. Ng, M. Jordan, Journal of Machine Learning Research 3 (2003)."
  },
  {
   "lesson": "mod-gaussian/03-build-the-gaussian-density-from-centre-and-sprea.html",
-  "after": "The factor in front rescales the curve so the total area remains 1 for any standard deviation.",
+  "after": "the factor in front rescales the curve so the total area stays 1 for any standard deviation.",
   "text": "The formula was once printed on money: Germany's 10-mark banknote showed it beside a portrait of Gauss and a sketch of the curve, until the euro replaced the mark in 2002.",
   "note": "Deutsche Bundesbank 10 DM note, 1989 series."
  },
@@ -223,8 +223,8 @@
  },
  {
   "lesson": "mod-gaussian/12-maximum-likelihood-estimate-of-variance.html",
-  "after": "They have different optimisation/statistical properties and should not be silently conflated.",
-  "text": "The difference matters most when $N$ is small, the problem that occupied William Sealy Gosset, a chemist at the Guinness brewery in Dublin who worked with small samples of barley and yeast. Guinness let him publish in 1908 only under a pseudonym, so his t-distribution appeared under the name “Student”.",
+  "after": "The extra example below shows why they differ and when each is used.",
+  "text": "The difference matters most when $N$ is small, the problem that occupied William Sealy Gosset, a chemist at the Guinness brewery in Dublin who worked with small samples of barley and yeast. Guinness let him publish in 1908 only under a pseudonym, so his work on small samples appeared under the name “Student”.",
   "note": "'Student', Biometrika 6 (1908)."
  },
  {

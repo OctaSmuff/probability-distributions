@@ -3,7 +3,7 @@
 <div class="box-label">In the galleon story</div>
 <p>Suppose the crew’s sonar scores are $(2,1,0)$ for coin, jewel, relic. Softmax turns them into odds of about $(0.665,0.245,0.090)$ for the next object: the top score gets the biggest share, but none gets zero.</p>
 </div>
-<p>A neural-network classifier often produces logits <span>$z_1,\ldots,z_K$</span> and converts them to probabilities with softmax:</p>
+<p>A neural-network classifier often produces one raw score per class, $z_1,\ldots,z_K$, called <i>logits</i>, and converts them to probabilities with softmax:</p>
 <div class="explanation-expansion-v11 editorial-v29">
 <h4>Start with three raw scores and turn them into shares</h4>
 <p>Suppose a classifier gives three classes raw scores $(2,1,0)$. These are <em>not probabilities</em>: they do not lie between 0 and 1 and they do not sum to 1. Softmax first exponentiates them, giving approximately $(7.39,2.72,1.00)$. Exponentiation keeps the ordering—class 1 is still largest—but makes every weight positive.</p>

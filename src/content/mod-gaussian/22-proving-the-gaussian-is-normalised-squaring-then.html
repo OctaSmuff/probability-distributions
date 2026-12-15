@@ -1,13 +1,4 @@
 <h3 class="deep-h" data-lesson-break="true">Proving the Gaussian is normalised: squaring, then polar coordinates</h3>
-<p class="lead-in">A summary of the proof and a picture of why we square the integral come first. The numbered steps then give the full proof.</p>
-<div class="analogy-box">
-<div class="box-label">Signpost and derivation at a glance</div>
-<p>Optional on a first pass. The result: the constant $1/\sqrt{2\pi\sigma^2}$ is exactly right.</p>
-<p><b>Step 1 ·</b> Let $I=\int e^{-x^2/2}\,dx$. This is the area we cannot do directly.</p>
-<p><b>Step 2 ·</b> Square it: $I^2=\iint e^{-(x^2+y^2)/2}\,dx\,dy$, a round hill in 2-D.</p>
-<p><b>Step 3 ·</b> Switch to polar coordinates ($x^2+y^2=r^2$, $dx\,dy=r\,dr\,d\theta$): $I^2=\int_0^{2\pi}\!d\theta\int_0^\infty r e^{-r^2/2}dr=2\pi\cdot1$.</p>
-<p><b>Step 4 ·</b> So $I=\sqrt{2\pi}$. Rescaling by $\sigma$ and shifting by $\mu$ gives $\int e^{-(x-\mu)^2/2\sigma^2}dx=\sigma\sqrt{2\pi}$.</p>
-</div>
 <div class="analogy-box">
 <div class="box-label">Analogy · Why square the integral?</div>
 <p>The area under one bell is hard to find directly. Multiply two copies and you get the volume under a 2-D hill, $e^{-(x^2+y^2)/2}$, which looks the same in every direction. A round hill is easy in polar coordinates (radius and angle), so find that volume, then take its square root to get back the original area.</p>
@@ -61,6 +52,14 @@
 <div class="teaching-step-v11"><div class="ts11-kicker">Step 4 · do the easy integrals</div><h4>Substitute $w=r^2/2$</h4><p>The inner integral becomes elementary: with $w=r^2/2$, $dw=r\,dr$, so $\int_0^\infty e^{-w}dw=1$. What remains is:</p><div class="mini-math-v11">$\displaystyle I^2=\int_0^{2\pi}1\,d\theta=2\pi\quad\Longrightarrow\quad I=\sqrt{2\pi}$</div></div>
 <div class="teaching-step-v11"><div class="ts11-kicker">Step 5 · extend to general $\mu$ and $\sigma$</div><h4>Substitute $u=(x-\mu)/\sigma$</h4><p>With $dx=\sigma\,du$:</p><div class="mini-math-v11">$\displaystyle \int \mathcal N(x\mid\mu,\sigma^2)\,dx=\frac{1}{\sqrt{2\pi\sigma^2}}\int e^{-u^2/2}\,\sigma\,du=\frac{\sigma}{\sqrt{2\pi\sigma^2}}\cdot\sqrt{2\pi}=1$</div><p class="check-v11"><b>Result:</b> the familiar constant $1/\sqrt{2\pi\sigma^2}$ is exactly right, for any $\mu$ and any $\sigma^2&gt;0$.</p></div>
 <div class="teaching-step-v11"><div class="ts11-kicker">Step 6 · a by-product</div><h4>Get the variance from the same integral</h4><p>Differentiate the un-normalised identity $\int e^{-(x-\mu)^2/(2\sigma^2)}dx=\sqrt{2\pi\sigma^2}$ with respect to $\sigma^2$, swapping differentiation and integration on the left. After simplifying this gives exactly $\int(x-\mu)^2\mathcal N(x\mid\mu,\sigma^2)\,dx=\sigma^2$: the variance, with no fresh integral.</p><p class="why-v11"><b>The same idea for the mean:</b> differentiate a normalisation identity with respect to $\mu$ instead. It is the “differentiate what you already trust” move used to get the Binomial’s mean.</p></div>
+</div>
+<div class="analogy-box">
+<div class="box-label">Recap · the derivation in short</div>
+<p>Optional on a first pass. The result: the constant $1/\sqrt{2\pi\sigma^2}$ is exactly right.</p>
+<p><b>Step 1 ·</b> Let $I=\int e^{-x^2/2}\,dx$. This is the area we cannot do directly.</p>
+<p><b>Step 2 ·</b> Square it: $I^2=\iint e^{-(x^2+y^2)/2}\,dx\,dy$, a round hill in 2-D.</p>
+<p><b>Step 3 ·</b> Switch to polar coordinates ($x^2+y^2=r^2$, $dx\,dy=r\,dr\,d\theta$): $I^2=\int_0^{2\pi}\!d\theta\int_0^\infty r e^{-r^2/2}dr=2\pi\cdot1$.</p>
+<p><b>Step 4 ·</b> So $I=\sqrt{2\pi}$. Rescaling by $\sigma$ and shifting by $\mu$ gives $\int e^{-(x-\mu)^2/2\sigma^2}dx=\sigma\sqrt{2\pi}$.</p>
 </div>
 <details class="recap" data-for-ladder="ct-deep-gauss-15-normalization-proof"><summary><span class="rc-kicker">Recap</span><span class="rc-title">Proving the Gaussian is normalised</span><span class="rc-count">5 key points</span></summary><div class="recap-body">
 

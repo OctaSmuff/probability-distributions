@@ -1,15 +1,7 @@
 <h3 class="deep-h" data-lesson-break="true">Inside the covariance matrix: eigenvectors, eigenvalues, and why contours are ellipses</h3>
-<p class="lead-in">Three short aids come first: the rover link, a summary of the derivation and a rugby-ball picture. The numbered steps then do the maths.</p>
 <div class="analogy-box">
 <div class="box-label">In the rover story</div>
 <p>The (laser, radar) cloud is an oval tilted along the 45° line, because the two readings rise and fall together. The long axis is the shared error in the true distance; the short axis is the disagreement between instruments.</p>
-</div>
-<div class="analogy-box">
-<div class="box-label">Derivation at a glance</div>
-<p><b>Step 1 ·</b> Decompose $\Sigma=U\Lambda U^{\mathsf T}$: the columns $\mathbf u_i$ of $U$ are perpendicular axes, $\Lambda$ holds the eigenvalues $\lambda_i$.</p>
-<p><b>Step 2 ·</b> Invert: $\Sigma^{-1}=U\Lambda^{-1}U^{\mathsf T}$.</p>
-<p><b>Step 3 ·</b> Then $q=(\mathbf x-\boldsymbol\mu)^{\mathsf T}\Sigma^{-1}(\mathbf x-\boldsymbol\mu)=\sum_i\dfrac{\bigl(\mathbf u_i^{\mathsf T}(\mathbf x-\boldsymbol\mu)\bigr)^2}{\lambda_i}$: rotate to the axes, and each axis is its own 1-D $z^2$ with variance $\lambda_i$.</p>
-<p><b>Step 4 ·</b> The contour $q=c$ is an ellipse with axes along the $\mathbf u_i$ and half-lengths $\sqrt{c\lambda_i}$.</p>
 </div>
 <div class="analogy-box">
 <div class="box-label">Analogy · A rugby ball seen from above</div>
@@ -66,6 +58,13 @@
 <p>Earlier we used $\Sigma$ as the covariance matrix before having the tools to prove it. We now have those tools. Write the centred vector as $\mathbf z=\mathbf x-\boldsymbol\mu$ and express it along the orthonormal eigenvector directions of $\Sigma$. Along eigenvector $\mathbf u_i$, the Gaussian has variance $\lambda_i$; different eigen-directions are uncorrelated.</p>
 <p>Therefore the covariance assembled from those independent principal directions is $\sum_i \lambda_i\mathbf u_i\mathbf u_i^{\mathsf T}$. But the spectral decomposition of the covariance matrix is exactly $\Sigma=\sum_i \lambda_i\mathbf u_i\mathbf u_i^{\mathsf T}$. Hence $\operatorname{Cov}(\mathbf x)=\Sigma$.</p>
 <p>The important connection is conceptual: <strong>eigenvectors tell us the natural directions of the probability cloud, and eigenvalues tell us the variance along those directions.</strong> Reassembling those directional variances returns the covariance matrix we started with.</p>
+</div>
+<div class="analogy-box">
+<div class="box-label">Recap · the derivation in short</div>
+<p><b>Step 1 ·</b> Decompose $\Sigma=U\Lambda U^{\mathsf T}$: the columns $\mathbf u_i$ of $U$ are perpendicular axes, $\Lambda$ holds the eigenvalues $\lambda_i$.</p>
+<p><b>Step 2 ·</b> Invert: $\Sigma^{-1}=U\Lambda^{-1}U^{\mathsf T}$.</p>
+<p><b>Step 3 ·</b> Then $q=(\mathbf x-\boldsymbol\mu)^{\mathsf T}\Sigma^{-1}(\mathbf x-\boldsymbol\mu)=\sum_i\dfrac{\bigl(\mathbf u_i^{\mathsf T}(\mathbf x-\boldsymbol\mu)\bigr)^2}{\lambda_i}$: rotate to the axes, and each axis is its own 1-D $z^2$ with variance $\lambda_i$.</p>
+<p><b>Step 4 ·</b> The contour $q=c$ is an ellipse with axes along the $\mathbf u_i$ and half-lengths $\sqrt{c\lambda_i}$.</p>
 </div>
 <details class="recap" data-for-ladder="ct-deep-gauss-17-eigenspace"><summary><span class="rc-kicker">Recap</span><span class="rc-title">Eigenvectors, eigenvalues, and the shape of the ellipse</span><span class="rc-count">5 key points</span></summary><div class="recap-body">
 

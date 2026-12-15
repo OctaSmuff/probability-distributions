@@ -40,20 +40,6 @@
 <p class="moved-widget">The demo from the start of this module, here so you can try this idea on it.</p>
 <div class="bridge-box"><div class="bridge-label">Where this leads</div><p>So far, P(H) has been a single number. But what if the thing you are unsure about is <b>itself a probability</b>, such as how often a bent coin lands heads? Then one number is not enough: you need a whole distribution over its possible values, from 0 to 1, and Bayes’ rule to update it as flips come in. Later modules build exactly that.</p></div>
 <div class="intuition-check" data-check-id="check-f4-1" data-concept="marginal"><div class="check-kicker">Pause and predict</div><div class="check-question">Why can a positive medical test fail to imply a high probability of disease?</div><div class="check-options"><button class="check-option" data-correct="false">Because Bayes ignores test accuracy</button><button class="check-option" data-correct="true">Because the prior prevalence and false-positive rate also affect how many positive tests come from healthy people</button></div><div class="check-explanation">The posterior depends on both the test likelihood and the prior base rate. If a disease is extremely rare, even a modest false-positive rate can generate many more false positives than true positives.</div></div>
-<h3 class="deep-h" data-lesson-break="true">Bayes' theorem comes from writing the same joint probability two ways</h3>
-<p>The joint event <span>$A\cap B$</span> can be written either as <span>$P(A\mid B)P(B)$</span> or as <span>$P(B\mid A)P(A)$</span>. Set them equal and solve for the conditional you want:</p>
-<div class="deep-formula recall-formula"><div class="df-label">Bayes' theorem</div><span>$$P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}.$$</span></div>
-<div class="formula-walkthrough"><div class="fw-kicker">Read the formula</div>
-<p class="fw-read"><b>Read it in words.</b> Read this in three stages. Start with the prior probability of <span>$A$</span>. Multiply by the probability of seeing <span>$B$</span> if <span>$A$</span> were true. Then divide by the overall probability of <span>$B$</span> to obtain the updated probability of <span>$A$</span>.</p>
-<div class="fw-grid"><div class="fw-part"><div class="fw-title">What each part means</div><ul>
-<li><strong><span>$P(A\mid B)$</span></strong> — the updated or conditional probability of <span>$A$</span> after <span>$B$</span> is known.</li>
-<li><strong><span>$P(B\mid A)$</span></strong> — how likely the observed condition <span>$B$</span> would be if <span>$A$</span> were true.</li>
-<li><strong><span>$P(A)$</span></strong> — the probability of <span>$A$</span> before using <span>$B$</span>.</li>
-<li><strong><span>$P(B)$</span></strong> — the overall probability of seeing <span>$B$</span>.</li>
-<li><strong><span>$\mid$</span></strong> — reads “given.”</li></ul></div>
-<div class="fw-part"><div class="fw-title">What the formula is doing</div><p>Bayes’ theorem reverses the direction of conditioning. It lets us move from “how likely is the evidence if <span>$A$</span> is true?” to “how plausible is <span>$A$</span> after seeing the evidence?”</p></div></div>
-<div class="fw-check"><b>Tiny check.</b> If an observation is common whether or not <span>$A$</span> is true, then it provides little evidence for <span>$A$</span>.</div></div>
-<p>No new probability rule is needed. Bayes reverses the direction of a conditional probability. It does this by using the shared joint event and a normalising denominator.</p>
 <div class="analogy-box">
 <div class="box-label">Analogy · Smoke and fire</div>
 <p>Almost every big fire makes smoke, so $P(\text{smoke}\mid\text{fire})$ is close to 1. But seeing smoke does not make a fire certain: toast, cooking and incense also make smoke, so $P(\text{fire}\mid\text{smoke})$ may be small. The two questions point in opposite directions and can have very different answers. Bayes’ theorem is the bridge: it takes how often fires cause smoke and corrects it for how rare fires are compared with everything else that makes smoke.</p>

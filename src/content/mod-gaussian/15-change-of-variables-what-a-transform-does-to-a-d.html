@@ -1,15 +1,7 @@
 <h3 class="deep-h" data-lesson-break="true">Change of variables: what a transform does to a density (the Jacobian)</h3>
-<p class="lead-in">Three short aids come first: the rover link, a summary of the derivation and a rubber-band picture. The numbered steps then do the maths.</p>
 <div class="analogy-box">
 <div class="box-label">In the rover story</div>
 <p>Convert the laser reading from km to metres: $y=1000x$. The bell becomes 1000 times wider and its density per metre 1000 times lower; mean 50 km becomes 50,000 m, SD 0.5 km becomes 500 m.</p>
-</div>
-<div class="analogy-box">
-<div class="box-label">Derivation at a glance</div>
-<p><b>Step 1 ·</b> One variable, $Y=g(X)$ increasing: $p_Y(y)=p_X(x)\,\left|\tfrac{dx}{dy}\right|$ with $x=g^{-1}(y)$.</p>
-<p><b>Step 2 ·</b> Several variables: replace $|dx/dy|$ by the absolute determinant of the Jacobian of $\mathbf x$ with respect to $\mathbf y$.</p>
-<p><b>Step 3 ·</b> For a linear map $\mathbf y=A\mathbf x+\mathbf b$ that determinant is $1/|\det A|$, a constant.</p>
-<p><b>Step 4 ·</b> So a Gaussian in gives a Gaussian out, with mean $A\boldsymbol\mu+\mathbf b$ and covariance $A\Sigma A^{\mathsf T}$.</p>
 </div>
 <div class="analogy-box">
 <div class="box-label">Analogy · Ink on a rubber band</div>
@@ -54,6 +46,13 @@
 <div class="teaching-step-v11"><div class="ts11-kicker">Step 2 · read the factor as a stretch correction</div><h4>Many dimensions: the Jacobian determinant</h4><p>The factor $|dx/dy|$ is a local “stretch correction”: where the transform spreads $x$-values over a wider range of $y$-values the density drops, and where it compresses them the density piles up.</p><p>For an invertible differentiable $\mathbf y=g(\mathbf x)$, define the <b>Jacobian matrix</b> $J$ with entries $J_{ij}=\partial y_i/\partial x_j$, the multivariate version of a derivative. Then:</p><div class="mini-math-v11">$\displaystyle p_Y(\mathbf y)=\frac{p_X(\mathbf x)}{|\det J|}$</div><p class="why-v11"><b>Why the determinant:</b> it measures how much a small patch of volume grows or shrinks under the transform, whatever the direction.</p></div>
 <div class="teaching-step-v11"><div class="ts11-kicker">Step 3 · apply it to an affine transform of a Gaussian</div><h4>$\mathbf y=A\mathbf x+\mathbf b$ keeps you in the family</h4><p>Let $\mathbf x\sim \mathcal N(\boldsymbol\mu,\Sigma)$ and $\mathbf y=A\mathbf x+\mathbf b$ for a fixed invertible $A$. The map is linear, so its Jacobian is simply $A$ everywhere and $|\det J^{-1}|=1/|\det A|$.</p><p>Substituting $\mathbf x=A^{-1}(\mathbf y-\mathbf b)$ into the Gaussian density and simplifying shows that $\mathbf y$ is <i>also</i> Gaussian:</p><div class="mini-math-v11">$\displaystyle E[\mathbf y]=A\boldsymbol\mu+\mathbf b\qquad\text{Cov}(\mathbf y)=A\Sigma A^{\mathsf T}$</div><p class="check-v11"><b>Takeaway:</b> any affine transform of a Gaussian is another Gaussian. Only the mean and covariance change.</p></div>
 <div class="teaching-step-v11"><div class="ts11-kicker">Step 4 · a worked example</div><h4>Stretch one axis by 2 and shift</h4><p>Let $\mathbf x$ be a 2-D Gaussian with $\boldsymbol\mu=(0,0)$ and $\Sigma=I$. Take $A=\begin{pmatrix}2&amp;0\\0&amp;1\end{pmatrix}$ and $\mathbf b=(1,3)$.</p><p>Then $\mathbf y=A\mathbf x+\mathbf b$ has mean $(1,3)$ and covariance $A\Sigma A^{\mathsf T}=\begin{pmatrix}4&amp;0\\0&amp;1\end{pmatrix}$.</p><p class="check-v11"><b>Reading:</b> the variance along the stretched axis becomes $4=2^2$, as you would expect from stretching a coordinate by 2, while the untouched axis keeps variance 1.</p></div>
+</div>
+<div class="analogy-box">
+<div class="box-label">Recap · the derivation in short</div>
+<p><b>Step 1 ·</b> One variable, $Y=g(X)$ increasing: $p_Y(y)=p_X(x)\,\left|\tfrac{dx}{dy}\right|$ with $x=g^{-1}(y)$.</p>
+<p><b>Step 2 ·</b> Several variables: replace $|dx/dy|$ by the absolute determinant of the Jacobian of $\mathbf x$ with respect to $\mathbf y$.</p>
+<p><b>Step 3 ·</b> For a linear map $\mathbf y=A\mathbf x+\mathbf b$ that determinant is $1/|\det A|$, a constant.</p>
+<p><b>Step 4 ·</b> So a Gaussian in gives a Gaussian out, with mean $A\boldsymbol\mu+\mathbf b$ and covariance $A\Sigma A^{\mathsf T}$.</p>
 </div>
 <details class="recap" data-for-ladder="ct-deep-gauss-16-jacobian-change-of-vars"><summary><span class="rc-kicker">Recap</span><span class="rc-title">Change of variables and the Jacobian</span><span class="rc-count">5 key points</span></summary><div class="recap-body">
 

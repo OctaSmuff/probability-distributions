@@ -571,6 +571,27 @@ def t_content_cleanups(browser, url):
             if (/standard deviation|\\\\sqrt|√|68\\s?%/i.test(t)) out.push(a.dataset.lesson); }
         return out; })()""")
     c.ok(not early, f"lessons before the spread module use spread or square roots: {early}")
+    # Teach before use: no lesson names a distribution or technique before the module
+    # that teaches it ("the Gaussian module" as a signpost is allowed). True stories,
+    # woven facts and spaced-recall cards are left out: they quote history or past lessons.
+    untaught = page.evaluate("""(() => {
+        const rules = [[/\\bBinomial\\b/, 'mod-binomial/'],
+            [/\\bMultinomial\\b|\\bCategorical\\b/, 'mod-multinomial/'],
+            [/\\bDirichlet\\b|\\bsimplex\\b/, 'mod-dirichlet/'],
+            [/\\bBeta\\s*(distribution|prior|posterior|\\()/, 'mod-beta/'],
+            [/\\bGaussian\\b(?! module)|Central Limit|z-score/, 'mod-gaussian/'],
+            [/\\bMLE\\b|maximum[- ]likelihood/i, 'mod-bernoulli/'],
+            [/\\bcovarian/i, 'mod-multinomial/']];
+        const arts = [...document.querySelectorAll('article.lesson')], out = [];
+        for (const [rx, mod] of rules) {
+            for (const a of arts) {
+                if (a.dataset.lesson.startsWith(mod)) break;
+                const b = a.cloneNode(true);
+                b.querySelectorAll('.lesson-story, .ls-turn, .woven, .anki-review').forEach(x => x.remove());
+                const m = b.textContent.match(rx);
+                if (m) out.push(a.dataset.lesson + ': ' + m[0]); } }
+        return out; })()""")
+    c.ok(not untaught, f"lessons name something before it is taught: {untaught[:8]}")
     # Short facts woven into lesson prose: each sits inside an ordinary paragraph or list
     # item of the lesson it was written for, never in practice, worked examples or recaps.
     weaves = json.loads((ROOT / "src" / "data" / "weaves.json").read_text(encoding="utf-8"))

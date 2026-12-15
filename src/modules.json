@@ -384,7 +384,7 @@
       },
       {
         "file": "08-many-bernoulli-observations-lead-naturally-to-th.html",
-        "title": "Many Bernoulli observations lead naturally to the Binomial and to cross-entropy",
+        "title": "Many Bernoulli observations: multiply, then take logs",
         "optional": false
       },
       {
