@@ -137,11 +137,16 @@ def t_lesson_flow(browser, url):
     page.click(".mission-card-eg .choice >> nth=1")
     c.ok(state(page)["missions"].get("mod-f0", {}).get("pick") == 1, "mission guess not stored")
     shot(page, "02-lesson1-start-here")
+    # count confetti canvases as they are added: each removes itself after 1.9 s,
+    # which a slow machine can outlast before the check below runs
+    page.evaluate("""() => { window.__confetti = 0; new MutationObserver(ms => ms.forEach(m =>
+        m.addedNodes.forEach(n => { if (n.classList && n.classList.contains('eg-confetti')) window.__confetti++; })))
+        .observe(document.body, {childList: true}); }""")
     # lesson 2 has a ladder: answer wrong, see hint, retry correct
     page.click(".lf-actions .eg-btn:not(.ghost)")
     page.wait_for_timeout(400)
     c.ok(page.is_visible(".win-card"), "win card not shown after finishing lesson 1")
-    c.ok(page.locator(".eg-confetti").count() == 1, "confetti did not fire")
+    c.ok(page.evaluate("window.__confetti") == 1, "confetti did not fire")
     st = state(page)
     c.ok("mod-f0/1" in st["done"], "lesson 1 not recorded as done")
     c.ok(len(st["days"]) == 1, "activity day not recorded")
