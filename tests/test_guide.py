@@ -522,6 +522,8 @@ def t_content_cleanups(browser, url):
     extra = page.evaluate("""(() => { const d = document.querySelector('details.more-practice');
         const lad = d.closest('.toy-ladder'); return [d.querySelectorAll('.toy-step').length, lad.querySelectorAll(':scope > .toy-step').length]; })()""")
     c.ok(extra[0] >= 1 and extra[1] == 3, f"more-practice fold wrong: {extra}")
+    page.evaluate("window.__guide.showLesson('mod-f0', 1)")  # typesets the lesson's maths
+    page.wait_for_timeout(300)
     omega = page.evaluate("document.querySelector('#lesson-mod-f0-1').innerText")
     c.ok("S = {1" not in omega and "Ω" in omega, "f0 opener should use Ω, not S")
     # The guide is modules of lessons now; nothing should point at the old page's
@@ -855,6 +857,13 @@ def t_math_fallback(browser, url):
             probe.textContent = 'x'; m.after(probe); const q = probe.getBoundingClientRect(); probe.remove();
             return Math.round(q.bottom - r.bottom); })()""")
         c.ok(abs(lift) <= 6, f"fallback maths sits {lift}px off the text line")
+    # Money inside a formula ("=\$2.60") must not end the formula early in the fallback.
+    page.evaluate("window.__guide.showLesson('mod-f3', 2)")
+    page.wait_for_timeout(400)
+    cut = page.evaluate("""[...document.querySelectorAll('#lesson-mod-f3-2 .math-fallback')]
+        .map(m => m.dataset.texSource || '').filter(t => /\\\\$/.test(t))""")
+    c.ok(page.locator("#lesson-mod-f3-2 .math-fallback").count() > 0, "no fallback maths in mod-f3/2 while KaTeX is held back")
+    c.ok(not cut, f"fallback formulas cut at an escaped dollar: {cut[:3]}")
     page.evaluate("window.__guide.showLesson('mod-f2', 3)")
     gate["open"] = True
     for r in held:
@@ -865,6 +874,10 @@ def t_math_fallback(browser, url):
     left = page.locator("#lesson-mod-f2-2 .math-fallback").count()
     c.ok(left == 0, f"{left} fallback formulas were never upgraded after KaTeX arrived")
     c.ok(page.locator("#lesson-mod-f2-2 .katex").count() > 0, "lesson 2 maths not typeset after returning")
+    page.evaluate("window.__guide.showLesson('mod-f3', 2)")
+    page.wait_for_timeout(500)
+    bad = page.locator("#lesson-mod-f3-2 .katex-error").count()
+    c.ok(bad == 0, f"{bad} formulas in mod-f3/2 failed to render after the fallback upgrade")
     c.ok(not errors, "page errors: " + "; ".join(errors[:5]))
     ctx.close()
     return c
@@ -966,12 +979,91 @@ def t_layout(browser, url):
     return c
 
 
+# Maths written as plain text instead of $...$ (rendered by KaTeX). "·" separators and
+# word arrows such as "prior → posterior" are prose and are allowed.
+PLAIN_MATH = re.compile(
+    r"[α-ωΓΔΘΛΞΠΣΦΨΩ≤≥≠≈∝∑∏∫√∞∈∩∪±⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ₀₁₂₃₄₅₆₇₈₉ₖ]"
+    r"|(?<![A-Za-z])(?:[A-Za-z]|Beta|Dir|Bin|Bern|Mult|Var|Cov|SD)\([^()\s]{1,16}\)"
+    r"|(?<![A-Za-z])[A-Za-z]\s?[=<>]\s?[-−]?[\dA-Za-z(]")
+MATH_SEG = re.compile(r"(?<!\\)\$\$(?:\\.|[^$\\])+?\$\$|(?<!\\)\$(?:\\.|[^$\\])+?(?<!\\)\$", re.S)
+
+
+def plain_math_hits(text):
+    return [m.group(0) for m in PLAIN_MATH.finditer(MATH_SEG.sub(" ", text))]
+
+
+def t_plain_math(browser, url):
+    c = Check("no plain-text maths")
+    html = (DIST / "index.html").read_text(encoding="utf-8")
+    # 1. Text attributes that the runtime shows in repair panels, notes and recaps.
+    attr_re = re.compile(r'\s(data-explanation|data-v10-(?:question|correct|rule|idea|example|trap|prereqs)'
+                         r'|data-v27-insight|data-check-title)="([^"]*)"')
+    bad = []
+    import html as htmllib
+    for m in attr_re.finditer(html):
+        val = htmllib.unescape(m.group(2))
+        hits = plain_math_hits(re.sub(r"<[^>]+>", " ", val))
+        # A raw < or > inside $...$ is read as an HTML tag when the note is inserted, cutting the formula off.
+        hits += [s for s in MATH_SEG.findall(val) if re.search(r"[<>]", s)]
+        if hits:
+            bad.append(f"{m.group(1)}: {hits[0]!r} in {val[:70]!r}")
+    c.ok(not bad, f"{len(bad)} text attributes hold plain maths, e.g. {bad[:3]}")
+    # 2. Rendered lesson text (including the JS-built example and practice lists).
+    ctx, page, errors = open_page(browser, url)
+    # Lessons typeset their maths when first opened; do it for every module now, as the app would.
+    page.wait_for_function("typeof window.renderLessonMath === 'function' && typeof window.renderMathInElement === 'function'")
+    page.evaluate("document.querySelectorAll('section.module, [data-module]').forEach(s => window.renderLessonMath(s))")
+    page.evaluate("document.querySelectorAll('article.lesson').forEach(a => { if (!a.querySelector('.katex')) window.renderDynamicMath(a); })")
+    found = page.evaluate(r"""(() => {
+        const skip = 'script,style,svg,canvas,code,pre,kbd,select,option,textarea,input,.katex,.math-fallback';
+        const answer = 'toy-option check-option sp-option mission-option'.split(' ');
+        const out = [];
+        document.querySelectorAll('article.lesson').forEach(a => {
+            const w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
+            let t;
+            while ((t = w.nextNode())) {
+                const el = t.parentElement;
+                if (!t.nodeValue.trim() || el.closest(skip)) continue;
+                const btn = el.closest('button');
+                if (btn && !answer.some(k => btn.classList.contains(k))) continue;
+                if (el.closest('[data-live-readout], .widget-readout')) continue;
+                out.push([a.dataset.lesson, t.nodeValue]);
+            }
+        });
+        return out;
+    })()""")
+    bad = [(k, h[0], v.strip()[:70]) for k, v in found for h in [plain_math_hits(v)] if h]
+    c.ok(not bad, f"{len(bad)} lesson text nodes hold plain maths, e.g. {bad[:4]}")
+    # Maths that failed to render: KaTeX errors, or TeX left showing (a stray $ or \command).
+    raw = [(k, v.strip()[:70]) for k, v in found if re.search(r"\$(?![\d.,])\S|\\[a-zA-Z]{2,}", v)]
+    c.ok(not raw, f"{len(raw)} lesson text nodes show unrendered TeX, e.g. {raw[:4]}")
+    errs = page.evaluate("document.querySelectorAll('article.lesson .katex-error').length")
+    c.ok(errs == 0, f"{errs} KaTeX render errors in lessons")
+    ctx.close()
+    # 3. Question strings of the runtime repair drills.
+    js = (ROOT / "src" / "scripts" / "guide-runtime.js").read_text(encoding="utf-8")
+    bad = []
+    for line in js.splitlines():
+        if not re.search(r"\b(?:Rmc|Rnum|RP)\(", line):
+            continue
+        for m in re.finditer(r"'((?:\\.|[^'\\])*)'", line):
+            s = m.group(1).encode().decode("unicode_escape", "ignore") if "\\u" in m.group(1) else m.group(1)
+            if re.search(r"\.includes\(\s*$", line[:m.start()]):
+                continue
+            hits = plain_math_hits(s.replace("\\\\", "\\"))
+            if hits:
+                bad.append(f"{hits[0]!r} in {s[:60]!r}")
+    c.ok(not bad, f"{len(bad)} repair-drill strings hold plain maths, e.g. {bad[:3]}")
+    return c
+
+
 TESTS = {
     "home": t_home_first_visit, "lesson": t_lesson_flow, "resume": t_resume, "review": t_review_queue,
     "puzzle": t_puzzle_and_placement, "module": t_module_complete, "toolkit": t_toolkit_detour,
     "skills": t_skills_and_scoring, "game": t_game, "content": t_content_cleanups,
     "widgets": t_widgets_still_work, "mobile": t_mobile, "offline": t_offline, "all-lessons": t_every_lesson,
     "recommendations": t_recommendations, "math-fallback": t_math_fallback, "layout": t_layout,
+    "plain-math": t_plain_math,
 }
 
 

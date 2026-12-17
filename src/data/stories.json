@@ -133,7 +133,7 @@
  },
  {
   "lesson": "mod-f3/02-expectation-a-probability-weighted-average.html",
-  "after": "the symbol ∑ means “add over all relevant values.” for expectation",
+  "after": "means “add over all relevant values.” For expectation",
   "dateline": "Paris · 1729",
   "title": "Voltaire buys the lottery",
   "body": [
@@ -541,7 +541,7 @@
   "dateline": "Brussels, 1830s · Minnesota, 1972",
   "title": "Weight divided by height squared",
   "body": [
-   "In the 1830s the Belgian astronomer Adolphe Quetelet, measuring men for his studies of the “average man”, noticed that among adults of normal build, weight grew roughly in proportion to the square of height rather than to height itself. So the quantity weight ÷ height² stayed about the same across short and tall people. He published it as a curiosity.",
+   "In the 1830s the Belgian astronomer Adolphe Quetelet, measuring men for his studies of the “average man”, noticed that among adults of normal build, weight grew roughly in proportion to the square of height rather than to height itself. So the quantity $\\text{weight}\\div\\text{height}^2$ stayed about the same across short and tall people. He published it as a curiosity.",
    "It sat in the literature for 140 years. In 1972 the American physiologist Ancel Keys, the man behind the wartime K-ration and the Minnesota starvation experiment, compared several ways of turning height and weight into a single measure of fatness. Quetelet's ratio did best, and Keys gave it the name it has had since: the body mass index.",
    "Keys was clear that it suited studies of populations, not the diagnosis of individuals. Within a few decades it was printed on medical charts everywhere."
   ],
@@ -991,7 +991,7 @@
  },
  {
   "lesson": "mod-gaussian/10-learning-and-from-data.html",
-  "after": "Gaussian maximum likelihood, μ̂ = average and σ̂² = average squared deviation",
+  "after": "Gaussian maximum likelihood, $\\hat{\\mu}$ = average and $\\hat{\\sigma}^2$ = average squared deviation",
   "dateline": "Annapolis, Maryland · 1879",
   "title": "A hundred measurements of light",
   "body": [
@@ -1091,6 +1091,6 @@
    "In 1901 an Italian mathematician, Mario Lazzarini, reported doing exactly that. From 3,408 throws he got 355/113, correct to six decimal places. Later readers noticed that the number of throws was just right to produce that famous fraction, and concluded the experiment had been stopped, or reported, at a very convenient moment."
   ],
   "turn": "Buffon's puzzle is a double integral: accumulate over every position and every angle, weighting each little patch of the two-dimensional grid. That is the calculation this lesson builds, height times tiny area, summed over the whole region.",
-  "source": "G.-L. L. de Buffon, Essai d'arithmétique morale (1777); L. Badger, “Lazzarini's Lucky Approximation of π”, Mathematics Magazine 67 (1994)."
+  "source": "G.-L. L. de Buffon, Essai d'arithmétique morale (1777); L. Badger, “Lazzarini's Lucky Approximation of $\\pi$”, Mathematics Magazine 67 (1994)."
  }
 ]

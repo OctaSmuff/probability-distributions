@@ -7,40 +7,40 @@
 <tr><td>Outcome</td><td>One specific possible result of a trial</td></tr>
 <tr><td>Sample space</td><td>The complete set of possible outcomes</td></tr>
 <tr><td>Event</td><td>A yes/no condition represented by one or more outcomes</td></tr>
-<tr><td>Complement</td><td>“Not A” — everything in the sample space outside event A; P(not A)=1−P(A)</td></tr>
+<tr><td>Complement</td><td>“Not $A$” — everything in the sample space outside event $A$; $P(\text{not }A)=1-P(A)$</td></tr>
 <tr><td>Independence</td><td>Knowing one event occurred does not change the probability of the other</td></tr>
-<tr><td>Conditional probability</td><td>P(B|A): the probability of B after restricting attention to cases where A is known to be true</td></tr>
+<tr><td>Conditional probability</td><td>$P(B\mid A)$: the probability of $B$ after restricting attention to cases where $A$ is known to be true</td></tr>
 <tr><td>Random variable</td><td>A rule attaching a number to an uncertain outcome</td></tr>
 <tr><td>PMF</td><td>Probability mass function — for discrete variables; height = probability directly</td></tr>
 <tr><td>PDF</td><td>Probability density function — for continuous variables; height is density and area under an interval is probability</td></tr>
-<tr><td>CDF</td><td>Cumulative distribution function $F_{X}$(x)=P(X≤x) — probability accumulated up to a threshold</td></tr>
-<tr><td>E[X], $\mu$</td><td>Expectation / mean — the probability-weighted balance point</td></tr>
-<tr><td>Var(X), $\sigma^{2}$</td><td>Variance — average squared distance from the mean; $\sigma$ is its square root</td></tr>
+<tr><td>CDF</td><td>Cumulative distribution function $F_{X}(x)=P(X\le x)$ — probability accumulated up to a threshold</td></tr>
+<tr><td>$\mathbb E[X]$, $\mu$</td><td>Expectation / mean — the probability-weighted balance point</td></tr>
+<tr><td>$\operatorname{Var}(X)$, $\sigma^{2}$</td><td>Variance — average squared distance from the mean; $\sigma$ is its square root</td></tr>
 <tr><td>Prior / Likelihood / Posterior</td><td>Belief before evidence / probability of evidence given a hypothesis / belief after evidence (Bayes' theorem)</td></tr>
 <tr><td>Conjugate prior</td><td>A prior distribution family that, after being updated with matching-likelihood data, produces a posterior in that <i>same</i> family</td></tr>
-<tr><td>Simplex</td><td>The shape (triangle, for K=3) formed by every valid set of K probabilities that sum to 1</td></tr>
-<tr><td>Precision</td><td>Inverse variance, 1/$\sigma^{2}$. Larger precision means a narrower Gaussian. In the Gaussian conjugate-mean update used here, prior and data precisions add.</td></tr>
-<tr><td>z-score</td><td>(x−$\mu$)/$\sigma$ — distance from the mean, measured in standard deviations</td></tr>
-<tr><td>Integration by parts</td><td>∫u dv = uv − ∫v du; used to derive the Gamma recurrence $\Gamma$(z+1)=z$\Gamma$(z)</td></tr>
-<tr><td>Lagrange multiplier</td><td>A tool for maximising (or minimising) a function subject to a constraint, by requiring the gradients of the function and the constraint to be parallel: ∇f=$\lambda$∇g</td></tr>
-<tr><td>Jacobian</td><td>The matrix of partial derivatives of a transform y=g(x); its determinant tells you how much a small volume element stretches or shrinks — needed whenever you change variables inside a density</td></tr>
-<tr><td>Eigenvector / eigenvalue</td><td>A direction u a matrix $\Sigma$ leaves unrotated ($\Sigma$u=$\lambda$u), only rescaling it by $\lambda$; for a covariance matrix, eigenvectors are the axes of its ellipse-shaped density contours</td></tr>
-<tr><td>Whitening</td><td>Transforming correlated data by Λ⁻¹ᐟ²Uᵀ to remove correlation and rescale every axis to variance 1</td></tr>
-<tr><td>Entropy, H[p]</td><td>−∫p(x)log p(x)dx (or −$\Sigma$p log p); a measure of how spread out / unpredictable a single distribution is. Not the same as cross-entropy, which compares two distributions.</td></tr>
+<tr><td>Simplex</td><td>The shape (triangle, for $K=3$) formed by every valid set of $K$ probabilities that sum to 1</td></tr>
+<tr><td>Precision</td><td>Inverse variance, $1/\sigma^{2}$. Larger precision means a narrower Gaussian. In the Gaussian conjugate-mean update used here, prior and data precisions add.</td></tr>
+<tr><td>z-score</td><td>$(x-\mu)/\sigma$ — distance from the mean, measured in standard deviations</td></tr>
+<tr><td>Integration by parts</td><td>$\int u\,dv=uv- \int v\,du$; used to derive the Gamma recurrence $\Gamma(z+1)=z\Gamma(z)$</td></tr>
+<tr><td>Lagrange multiplier</td><td>A tool for maximising (or minimising) a function subject to a constraint, by requiring the gradients of the function and the constraint to be parallel: $\nabla f=\lambda\nabla g$</td></tr>
+<tr><td>Jacobian</td><td>The matrix of partial derivatives of a transform $y=g(x)$; its determinant tells you how much a small volume element stretches or shrinks — needed whenever you change variables inside a density</td></tr>
+<tr><td>Eigenvector / eigenvalue</td><td>A direction $u$ a matrix $\Sigma$ leaves unrotated $(\Sigma u=\lambda u)$, only rescaling it by $\lambda$; for a covariance matrix, eigenvectors are the axes of its ellipse-shaped density contours</td></tr>
+<tr><td>Whitening</td><td>Transforming correlated data by $\Lambda^{-1/2}U^{\top}$ to remove correlation and rescale every axis to variance 1</td></tr>
+<tr><td>Entropy, $H[p]$</td><td>$-\int p(x)\log p(x)\,dx$ (or $-\Sigma p$ log p); a measure of how spread out / unpredictable a single distribution is. Not the same as cross-entropy, which compares two distributions.</td></tr>
 <tr><td>Maximum-entropy distribution</td><td>Among all distributions satisfying a given set of constraints (e.g. a fixed mean and variance), the one with the highest entropy — the Gaussian is the maximum-entropy distribution for a fixed mean and variance</td></tr>
-<tr><td>Laplace / additive smoothing</td><td>Laplace smoothing is the add-one special case: a symmetric Dirichlet(1,…,1) adds one unit of prior concentration to every category before normalising. General symmetric Dirichlet($\alpha$,…,$\alpha$) priors give add-$\alpha$ (often called Lidstone or additive) smoothing. These are prior concentration weights, not necessarily literal past observations.</td></tr>
+<tr><td>Laplace / additive smoothing</td><td>Laplace smoothing is the add-one special case: a symmetric $\operatorname{Dirichlet}(1,\ldots,1)$ adds one unit of prior concentration to every category before normalising. General symmetric $\operatorname{Dirichlet}(\alpha,\ldots,\alpha)$ priors give add-$\alpha$ (often called Lidstone or additive) smoothing. These are prior concentration weights, not necessarily literal past observations.</td></tr>
 <tr><td>Euler–Lagrange theorem</td><td>The formal rule for optimising over an entire unknown function rather than a handful of numbers; differentiate with respect to the function's value at each point and set it to zero</td></tr>
-<tr><td>Law of total variance</td><td>var[$\theta$] = E[var[$\theta$|D]] + var[E[$\theta$|D]]; splits a prior's variance into average posterior variance plus how much the posterior mean moves — proves posteriors sharpen with data, on average, for any prior</td></tr>
+<tr><td>Law of total variance</td><td>$\text{var}[\theta]=\mathbb E[\text{var}[\theta\mid D]]+\text{var}[\mathbb E[\theta\mid D]]$; splits a prior's variance into average posterior variance plus how much the posterior mean moves — proves posteriors sharpen with data, on average, for any prior</td></tr>
 <tr><td>Proof by induction</td><td>Establishing a base case, then showing each case follows from the previous one — used here to prove Multinomial and Dirichlet normalisation without a direct high-dimensional integral</td></tr>
 </tbody></table></div>
 <h2>Formula cheat-sheet</h2>
 <p class="lead-in">Use this as a lookup. Find the distribution in the left column, then read across for its PMF or PDF, mean and variance.</p>
 <div class="table-scroll"><table class="glossary"><tbody><tr><th>Distribution</th><th>Standard PMF / PDF</th><th>Mean</th><th>Variance / spread</th></tr>
-<tr><td>Bernoulli</td><td><span class="inline-math">p(x|$\mu$)=$\mu^{x}$(1−$\mu$)<sup>1−x</sup>, x∈{0,1}</span></td><td>E[X]=$\mu$</td><td>Var(X)=$\mu$(1−$\mu$)</td></tr>
-<tr><td>Binomial</td><td>p(m|N,$\mu$)=C(N,m)$\mu^{m}$(1−$\mu$)<sup>N−m</sup></td><td>E[M]=N$\mu$</td><td>Var(M)=N$\mu$(1−$\mu$)</td></tr>
-<tr><td>Beta</td><td>p($\mu$|a,b)=$\Gamma$(a+b)/[$\Gamma$(a)$\Gamma$(b)] · $\mu$<sup>a−1</sup>(1−$\mu$)<sup>b−1</sup></td><td>E[$\mu$]=a/(a+b)</td><td>ab/[(a+b)<sup>2</sup>(a+b+1)]</td></tr>
-<tr><td>Categorical (1-of-K)</td><td>$p(\mathbf x\mid\boldsymbol\mu)=\prod_{k=1}^{K}\mu_k^{x_k}$</td><td>E[$X_{k}$]=$\mu_{k}$</td><td>Var($X_{k}$)=$\mu_{k}$(1−$\mu_{k}$)</td></tr>
-<tr><td>Multinomial</td><td>$p(\mathbf m\mid N,\boldsymbol\mu)=\dfrac{N!}{\prod_k m_k!}\prod_k\mu_k^{m_k}$</td><td>E[$M_{k}$]=N$\mu_{k}$</td><td>Var($M_{k}$)=N$\mu_{k}$(1−$\mu_{k}$)</td></tr>
-<tr><td>Dirichlet</td><td>$p(\boldsymbol\mu\mid\boldsymbol\alpha)=\dfrac{\Gamma(\alpha_0)}{\prod_k\Gamma(\alpha_k)}\prod_k\mu_k^{\alpha_k-1}$</td><td>E[$\mu_{k}$]=$\alpha_{k}$/$\alpha_{0}$</td><td>$\alpha_0=\sum_k\alpha_k$ controls concentration</td></tr>
-<tr><td>Gaussian (normal distribution)</td><td>p(x|$\mu$,$\sigma^{2}$)=[1/√(2$\pi$$\sigma^{2}$)] exp[−(x−$\mu$)<sup>2</sup>/(2$\sigma^{2}$)]</td><td>E[X]=$\mu$</td><td>Var(X)=$\sigma^{2}$, SD=$\sigma$</td></tr></tbody></table></div>
+<tr><td>Bernoulli</td><td><span class="inline-math">$p(x\mid\mu)=\mu^{x}(1-\mu)^{1-x}$, $x\in\{0,1\}$</span></td><td>$\mathbb E[X]=\mu$</td><td>$\operatorname{Var}(X)=\mu(1-\mu)$</td></tr>
+<tr><td>Binomial</td><td>$p(m\mid N,\mu)=\binom{N}{m}\mu^{m}(1-\mu)^{N-m}$</td><td>$\mathbb E[M]=N\mu$</td><td>$\operatorname{Var}(M)=N\mu(1-\mu)$</td></tr>
+<tr><td>Beta</td><td>$p(\mu\mid a,b)=\dfrac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}\,\mu^{a-1}(1-\mu)^{b-1}$</td><td>$\mathbb E[\mu]=a/(a+b)$</td><td>$\dfrac{ab}{(a+b)^{2}(a+b+1)}$</td></tr>
+<tr><td>Categorical (1-of-K)</td><td>$p(\mathbf x\mid\boldsymbol\mu)=\prod_{k=1}^{K}\mu_k^{x_k}$</td><td>$\mathbb E[X_{k}]=\mu_{k}$</td><td>$\operatorname{Var}(X_{k})=\mu_{k}(1-\mu_{k})$</td></tr>
+<tr><td>Multinomial</td><td>$p(\mathbf m\mid N,\boldsymbol\mu)=\dfrac{N!}{\prod_k m_k!}\prod_k\mu_k^{m_k}$</td><td>$\mathbb E[M_{k}]=N\mu_{k}$</td><td>$\operatorname{Var}(M_{k})=N\mu_{k}(1-\mu_{k})$</td></tr>
+<tr><td>Dirichlet</td><td>$p(\boldsymbol\mu\mid\boldsymbol\alpha)=\dfrac{\Gamma(\alpha_0)}{\prod_k\Gamma(\alpha_k)}\prod_k\mu_k^{\alpha_k-1}$</td><td>$\mathbb E[\mu_{k}]=\alpha_{k}/\alpha_{0}$</td><td>$\alpha_0=\sum_k\alpha_k$ controls concentration</td></tr>
+<tr><td>Gaussian (normal distribution)</td><td>$p(x\mid\mu,\sigma^{2})=\dfrac{1}{\sqrt{2\pi\sigma^{2}}}\exp\!\left[-\dfrac{(x-\mu)^{2}}{2\sigma^{2}}\right]$</td><td>$\mathbb E[X]=\mu$</td><td>$\operatorname{Var}(X)=\sigma^{2}$, $\operatorname{SD}=\sigma$</td></tr></tbody></table></div>
 <div class="book-note"><span class="book-icon"><svg aria-hidden="true" class="ico ico-trophy" focusable="false"><use href="#i-trophy"></use></svg></span><div>The interactives, checks, examples, and mastery problems give you repeated practice with the core ideas from Chapter 2 of <i>Pattern Recognition and Machine Learning</i>. Use the mastery scores to identify any module that still needs review.</div></div>
